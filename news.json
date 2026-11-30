@@ -44,6 +44,14 @@
   {
    "feed": "new",
    "source": "Νέα & Ειδήσεις",
+   "title": "Το σχόλιο της Δευτέρας - «Ο λογιστής στο κάδρο»",
+   "summary": "",
+   "link": "https://www.taxheaven.gr/news/75267/to-sxolio-ths-deyteras-o-logisths-sto-kadro",
+   "date": "2026-11-29"
+  },
+  {
+   "feed": "new",
+   "source": "Νέα & Ειδήσεις",
    "title": "Κακοκαιρία 28.11.2026. Υποχρεωτική παύση υπαίθριων εργασιών, σύσταση για τηλεργασία και ευελιξία στο ΕΡΓΑΝΗ",
    "summary": "",
    "link": "https://www.taxheaven.gr/news/75266/kakokairia-28112026-ypoxrewtikh-paysh-ypaioriwn-ergasiwn-systash-gia-thlergasia-kai-eyelixia-sto-erganh",
@@ -71,14 +79,6 @@
    "title": "ΕΛΦΕΕ Ν. Αχαΐας: Αίτημα παράτασης υποβολής τροποποιητικών φορολογικών δηλώσεων για χορήγηση ενίσχυσης μέσω επιστροφής ενοικίου",
    "summary": "",
    "link": "https://www.taxheaven.gr/news/75263/elfee-n-axaias-aithma-paratashs-ypobolhs-tropopoihtikwn-forologikwn-dhlwsewn-gia-xorhghsh-enisxyshs-mesw-epistrofhs-enoikioy",
-   "date": "2026-11-27"
-  },
-  {
-   "feed": "new",
-   "source": "Νέα & Ειδήσεις",
-   "title": "Ιταλία: Η Ευρωπαϊκή Εισαγγελία ερευνά μεγάλης κλίμακας απάτη στον τομέα του ΦΠΑ στον κλάδο των τηλεπικοινωνιών",
-   "summary": "",
-   "link": "https://www.taxheaven.gr/news/75262/italia-h-eyrwpaikh-eisaggelia-ereyna-megalhs-klimakas-apath-ston-tomea-toy-fpa-ston-klado-twn-thlepikoinwniwn",
    "date": "2026-11-27"
   },
   {
@@ -122,5 +122,5 @@
    "date": "2026-11-27"
   }
  ],
- "updated": "2026-11-27 21:20 UTC"
+ "updated": "2026-11-30 08:17 UTC"
 }
