@@ -67,16 +67,16 @@ async function health(env) {
   return ok;
 }
 
-async function graphSend(env, subject, text, replyTo) {
-  const tok = await graphToken(env);
+async function graphSend(env, subject, text, replyTo, o = {}) {
+  const tok = o.tok || await graphToken(env);
   if (!tok) return false;
   const message = {
     subject,
     body: { contentType: 'Text', content: text },
-    toRecipients: [{ emailAddress: { address: env.MAIL_TO } }],
+    toRecipients: [{ emailAddress: { address: o.to || env.MAIL_TO } }],
   };
   if (replyTo) message.replyTo = [{ emailAddress: { address: replyTo } }];
-  const r = await fetch(`https://graph.microsoft.com/v1.0/users/${encodeURIComponent(env.MAIL_FROM)}/sendMail`, {
+  const r = await fetch(`https://graph.microsoft.com/v1.0/users/${encodeURIComponent(o.from || env.MAIL_FROM)}/sendMail`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${tok}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ message, saveToSentItems: false }),
@@ -85,8 +85,26 @@ async function graphSend(env, subject, text, replyTo) {
   return r.status === 202;
 }
 
+/* Αυτόματη απάντηση στον επισκέπτη. Σταθερό κείμενο (καμία τιμή της φόρμας δεν μπαίνει μέσα), ώστε να μη χρησιμοποιηθεί
+   η φόρμα για αποστολή δικού τους κειμένου σε τρίτους. Στέλνεται μόνο αφού περάσουν Turnstile, όριο αποστολών και
+   η κανονική αποστολή στο γραφείο. Σφάλμα εδώ δεν επηρεάζει την επιτυχία της φόρμας. */
+const AUTOREPLY_SUBJECT = 'Λάβαμε το μήνυμά σας – ACBO';
+const AUTOREPLY_TEXT = `Ευχαριστούμε που επικοινωνήσατε μαζί μας. Λάβαμε το μήνυμά σας και θα σας απαντήσουμε το συντομότερο δυνατό.
+
+Αν το θέμα είναι επείγον, καλέστε μας: 210 49 49 109 (Αθήνα) / 2310 664 960 (Θεσσαλονίκη).
+
+Αυτό είναι αυτόματο μήνυμα. Αν θέλετε να προσθέσετε κάτι, μπορείτε να απαντήσετε σε αυτό το email και η απάντηση θα φτάσει στο γραφείο μας.
+
+ACBO – Λογιστικό Γραφείο
+www.acbo.gr`;
+async function autoReply(env, to) {
+  try {
+    await graphSend(env, AUTOREPLY_SUBJECT, AUTOREPLY_TEXT, env.MAIL_TO, { from: env.MAIL_AUTOREPLY_FROM, to });
+  } catch (e) { console.log('ACBO form: autoreply error', String(e)); }
+}
+
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const allowed = env.ALLOWED_ORIGINS ? env.ALLOWED_ORIGINS.split(',').map((s) => s.trim()) : DEFAULT_ORIGINS;
     const origin = req.headers.get('Origin') || '';
     const okOrigin = allowed.includes(origin) ? origin : '';
@@ -146,6 +164,10 @@ export default {
     }
 
     const sent = await graphSend(env, subject, text, replyTo);
+    if (sent && replyTo && env.MAIL_AUTOREPLY_FROM) {
+      const job = autoReply(env, replyTo);
+      if (ctx && ctx.waitUntil) ctx.waitUntil(job); else await job;
+    }
     return sent ? json({ ok: true }, 200, okOrigin)
                 : json({ ok: false, error: `Δεν ήταν δυνατή η αποστολή. ${PHONES}` }, 500, okOrigin);
   },

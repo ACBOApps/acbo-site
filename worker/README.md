@@ -35,3 +35,8 @@ Cloudflare dashboard → Turnstile → Add widget. Hostnames: `acbo.gr`, `www.ac
 `node worker/test.mjs`: ελέγχει όλους τους κανόνες (spam, ασφάλεια, αποστολή) χωρίς πραγματική αποστολή.
 
 Ανέβασμα: γίνεται αυτόματα από το GitHub Actions (.github/workflows/deploy-worker.yml) όταν αλλάζει κάτι στον φάκελο worker/. Το κλειδί CLOUDFLARE_API_TOKEN (λήγει 15/11/2027) είναι στα Secrets του GitHub.
+
+## Αυτόματη απάντηση στον επισκέπτη
+- Όταν η φόρμα έχει έγκυρο email, ο επισκέπτης λαμβάνει σταθερό μήνυμα από `MAIL_AUTOREPLY_FROM` (`no-reply@acbo.gr`). Το Reply-To είναι το `info@acbo.gr`. Το κείμενο δεν περιέχει τίποτα από τη φόρμα.
+- Απαιτεί στο Microsoft 365: κοινόχρηστο γραμματοκιβώτιο `no-reply@acbo.gr` (χωρίς άδεια χρήσης) και προσθήκη του στην ομάδα της ApplicationAccessPolicy (`acbo-forms@acbo.gr`). Έλεγχος: `Test-ApplicationAccessPolicy -Identity no-reply@acbo.gr -AppId <client ID>` → Granted.
+- Αν η μεταβλητή `MAIL_AUTOREPLY_FROM` λείπει ή το γραμματοκιβώτιο δεν είναι έτοιμο, η φόρμα δουλεύει κανονικά και απλώς δεν στέλνεται η απάντηση (καταγράφεται σφάλμα στο Cloudflare).

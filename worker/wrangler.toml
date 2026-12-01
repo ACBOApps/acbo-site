@@ -16,4 +16,6 @@ namespace_id = "1001"
 [vars]
 MAIL_TO = "info@acbo.gr"
 MAIL_FROM = "social@acbo.gr"
+# Αυτόματη απάντηση στον επισκέπτη (αν δεν οριστεί, δεν στέλνεται). Το γραμματοκιβώτιο πρέπει να υπάρχει στο Microsoft 365.
+MAIL_AUTOREPLY_FROM = "no-reply@acbo.gr"
 # Μυστικά (ορίζονται στο Cloudflare, ΟΧΙ εδώ): TURNSTILE_SECRET, MS_TENANT_ID, MS_CLIENT_ID, MS_CLIENT_SECRET

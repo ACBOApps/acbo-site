@@ -37,4 +37,17 @@ r=await post({form:'notify',channel:'email',contact:'a@b.gr',elapsed:'4000',cf_t
 r=await post({...base,form:'other'});assert.equal(r.status,400);
 calls=[];graph=400;r=await worker.fetch(new Request('https://w.test/health'),env);assert.equal(r.status,200);assert.equal((await r.json()).ok,true);
 const hb=JSON.parse(calls.find(c=>c[0].includes('sendMail'))[1].body);assert.equal(hb.message.toRecipients.length,0);graph=202;
+// Αυτόματη απάντηση
+{const e2={...env,MAIL_AUTOREPLY_FROM:'no-reply@acbo.gr'};
+ calls=[];r=await post(base,{e:e2});assert.equal(r.status,200);
+ const sm=calls.filter(c=>c[0].includes('sendMail'));assert.equal(sm.length,2);
+ const ar=sm.find(c=>c[0].includes('no-reply%40acbo.gr'));const ab=JSON.parse(ar[1].body);
+ assert.equal(ab.message.toRecipients[0].emailAddress.address,'g@example.com');assert.equal(ab.message.replyTo[0].emailAddress.address,'info@acbo.gr');
+ assert.ok(!ab.message.body.content.includes('Γιάννης')&&!ab.message.body.content.includes('Γεια'));
+ calls=[];r=await post({...base,email:''},{e:e2});assert.equal(r.status,200);assert.equal(calls.filter(c=>c[0].includes('sendMail')).length,1);
+ calls=[];r=await post({...base,email:'not-an-email'},{e:e2});assert.equal(calls.filter(c=>c[0].includes('sendMail')).length,1);
+ calls=[];r=await post(base);assert.equal(calls.filter(c=>c[0].includes('sendMail')).length,1);
+ graph=500;calls=[];r=await post(base,{e:e2});assert.equal(calls.filter(c=>c[0].includes('sendMail')).length,1);graph=202;
+ const bad=async(u,o)=>{if(String(u).includes('no-reply'))throw new Error('boom');return globalThis.__f(u,o)};globalThis.__f=globalThis.fetch;globalThis.fetch=bad;
+ r=await post(base,{e:e2});assert.equal(r.status,200);globalThis.fetch=globalThis.__f}
 console.log('ΟΛΑ ΤΑ ΤΕΣΤ ΠΕΡΑΣΑΝ');
