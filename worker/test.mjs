@@ -43,7 +43,7 @@ const hb=JSON.parse(calls.find(c=>c[0].includes('sendMail'))[1].body);assert.equ
  const sm=calls.filter(c=>c[0].includes('sendMail'));assert.equal(sm.length,2);
  const ar=sm.find(c=>c[0].includes('no-reply%40acbo.gr'));const ab=JSON.parse(ar[1].body);
  assert.equal(ab.message.toRecipients[0].emailAddress.address,'g@example.com');assert.equal(ab.message.replyTo[0].emailAddress.address,'info@acbo.gr');
- assert.ok(!ab.message.body.content.includes('Γιάννης')&&!ab.message.body.content.includes('Γεια'));
+ assert.match(ab.message.body.content,/αυτοματοποιημένη διεύθυνση/);assert.ok(!ab.message.body.content.includes('Γιάννης')&&!ab.message.body.content.includes('Γεια'));
  calls=[];r=await post({...base,email:''},{e:e2});assert.equal(r.status,200);assert.equal(calls.filter(c=>c[0].includes('sendMail')).length,1);
  calls=[];r=await post({...base,email:'not-an-email'},{e:e2});assert.equal(calls.filter(c=>c[0].includes('sendMail')).length,1);
  calls=[];r=await post(base);assert.equal(calls.filter(c=>c[0].includes('sendMail')).length,1);

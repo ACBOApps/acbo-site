@@ -91,12 +91,23 @@ async function graphSend(env, subject, text, replyTo, o = {}) {
 const AUTOREPLY_SUBJECT = 'Λάβαμε το μήνυμά σας – ACBO';
 const AUTOREPLY_TEXT = `Ευχαριστούμε που επικοινωνήσατε μαζί μας. Λάβαμε το μήνυμά σας και θα σας απαντήσουμε το συντομότερο δυνατό.
 
-Αν το θέμα είναι επείγον, καλέστε μας: 210 49 49 109 (Αθήνα) / 2310 664 960 (Θεσσαλονίκη).
+Το παρόν μήνυμα στάλθηκε από αυτοματοποιημένη διεύθυνση (no-reply) και δεν παρακολουθείται.
+Τα email επικοινωνίας θα τα βρείτε στην υπογραφή παρακάτω.
 
-Αυτό είναι αυτόματο μήνυμα. Αν θέλετε να προσθέσετε κάτι, μπορείτε να απαντήσετε σε αυτό το email και η απάντηση θα φτάσει στο γραφείο μας.
+Με εκτίμηση
+ACBO - Accounting & Bookkeeping
 
-ACBO – Λογιστικό Γραφείο
-www.acbo.gr`;
+Τηλ. Αθήνας: 210 49 49 109 & 210 49 49 491
+Τηλ. Θεσ/νίκης: 2310 664 960
+
+Έδρα:  Ηπείρου 143 Κορυδαλλός – Αθήνα
+Υπ/στημα:  Υδραγωγείου 4 Πολίχνη – Θεσσαλονίκη
+
+
+
+Το περιεχόμενο αυτού του email είναι εμπιστευτικό και προορίζεται μόνο για τον παραλήπτη που καθορίζεται στο μήνυμα. Απαγορεύεται αυστηρά η κοινοποίηση οποιουδήποτε μέρους αυτού του μηνύματος με οποιονδήποτε τρίτο, χωρίς τη γραπτή συγκατάθεση του αποστολέα. Εάν λάβατε αυτό το μήνυμα κατά λάθος, απαντήστε σε αυτό το μήνυμα και ακολουθήστε τη διαγραφή του, ώστε να διασφαλίσουμε ότι δεν θα συμβεί τέτοιο λάθος στο μέλλον.
+
+The content of this email is confidential and intended for the recipient specified in message only. It is strictly forbidden to share any part of this message with any third party, without a written consent of the sender. If you received this message by mistake, please reply to this message and follow with its deletion, so that we can ensure such a mistake does not occur in the future.`;
 async function autoReply(env, to) {
   try {
     await graphSend(env, AUTOREPLY_SUBJECT, AUTOREPLY_TEXT, env.MAIL_TO, { from: env.MAIL_AUTOREPLY_FROM, to });
