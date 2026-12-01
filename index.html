@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><title>ACBO Accounting & Bookkeeping | Λογιστικές και φοροτεχνικές υπηρεσίες σε Αθήνα και Θεσσαλονίκη</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8t37mbzcd7KKTQu3WfGB7WjLDFY1jjYhkmh4u5E01PM=' 'sha256-C/lILVkJ8A4NDSkfPZ6F9PdGpOiIbplw1jKyX9a/cbc=' 'sha256-I4fWOieusOexXKqRq+xd/nrvIEoZEfnCyJUP51zoesU=' https://challenges.cloudflare.com https://www.clarity.ms https://scripts.clarity.ms; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://*.clarity.ms https://c.bing.com; font-src 'self'; connect-src 'self' https://acbo-forms.cold-poetry-1424.workers.dev https://*.clarity.ms https://c.bing.com; frame-src https://challenges.cloudflare.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-C/lILVkJ8A4NDSkfPZ6F9PdGpOiIbplw1jKyX9a/cbc=' 'sha256-I4fWOieusOexXKqRq+xd/nrvIEoZEfnCyJUP51zoesU=' 'sha256-MP4OWXRy5Qc8J2eA7DsWCl8e3eA0jppWpxuZXADxg2w=' https://challenges.cloudflare.com https://www.clarity.ms https://scripts.clarity.ms; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://*.clarity.ms https://c.bing.com; font-src 'self'; connect-src 'self' https://acbo-forms.cold-poetry-1424.workers.dev https://*.clarity.ms https://c.bing.com; frame-src https://challenges.cloudflare.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="Λογιστικές και φοροτεχνικές υπηρεσίες σε Αθήνα και Θεσσαλονίκη: τήρηση βιβλίων, ΦΠΑ, μισθοδοσία, myDATA και φορολογικές δηλώσεις. ACBO Accounting & Bookkeeping και TAXExpert T.P.M.">
 <meta property="og:type" content="website">
@@ -440,10 +440,18 @@ footer.site{border-top:1px solid var(--line);padding-block:var(--s8) var(--s7);m
 .trio-out.shake{animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 /* testimonials */
-.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5)}
-@media (max-width:900px){.quotes{grid-template-columns:1fr}}
-.quote{display:grid;gap:var(--s4);align-content:space-between;padding:var(--s6);border-radius:20px;background:var(--surface);border:1px solid var(--line)}
-.quote p{font-family:var(--f-display);font-size:21px;line-height:1.4}
+.qwrap{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s4)}
+.quotes{display:flex;gap:var(--s5);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding:4px 2px 14px;margin:0 -2px}
+.quotes::-webkit-scrollbar{display:none}
+.quotes:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:20px}
+.quote{flex:0 0 calc((100% - 2 * var(--s5)) / 3);scroll-snap-align:start;display:grid;gap:var(--s4);align-content:space-between;padding:var(--s6);border-radius:20px;background:var(--surface);border:1px solid var(--line)}
+@media (max-width:900px){.quote{flex-basis:86%}}
+.qnav{display:flex;justify-content:flex-end;gap:10px}
+.qbtn{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--surface);color:var(--fg);border:1px solid var(--line);cursor:pointer;transition:background .2s,border-color .2s,opacity .2s}
+.qbtn:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+.qbtn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.qbtn:disabled{opacity:.35;cursor:default}
+.quote p{font-family:var(--f-display);font-size:19px;line-height:1.45}
 .quote p::before{content:"«";color:var(--accent)}.quote p::after{content:"»";color:var(--accent)}
 .quote span{font-size:14px;color:var(--muted)}
 .stars{color:var(--warm);letter-spacing:3px;font-size:15px}
@@ -953,10 +961,30 @@ header.site::after{content:"";position:absolute;left:0;right:0;bottom:-1px;heigh
   <section class="band" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head rv"><span class="eyebrow">Είπαν για εμάς</span><h2 class="display">Συνεργάτες, <em>όχι απλώς λογιστήριο.</em></h2></div>
-      <div class="quotes rv">
+      <div class="qwrap rv">
+      <div class="quotes" id="quotes" role="region" aria-label="Κριτικές πελατών" tabindex="0">
         <figure class="quote" style="margin:0"><p>Δεν είναι απλά λογιστήριο, είναι συνεργάτες! Με κορυφαία γνώση πάνω στο αντικείμενο και συνεχή εξέλιξη.</p><span class="stars" aria-label="5 αστέρια">★★★★★</span></figure>
         <figure class="quote" style="margin:0"><p>Επαγγελματισμός, άψογη εξυπηρέτηση, άμεση ηλεκτρονική ενημέρωση.</p><span class="stars" aria-label="5 αστέρια">★★★★★</span></figure>
         <figure class="quote" style="margin:0"><p>Ένα μεγάλο ευχαριστώ που τόσα χρόνια είσαστε δίπλα μου, με τις γνώσεις μα πάνω απ' όλα την κατανόησή σας.</p><span class="stars" aria-label="5 αστέρια">★★★★★</span></figure>
+        <figure class="quote" style="margin:0"><p>Άψογη συνεργασία με όλα τα παιδιά, επαγγελματίες με ανοιχτό μυαλό που σου κάνουν προτάσεις.</p><span class="stars" aria-label="5 αστέρια">★★★★★</span></figure>
+        <figure class="quote" style="margin:0"><p>Λογιστικό γραφείο που εμπνέει εμπιστοσύνη, επαγγελματίες που αφιερώνουν χρόνο για εσένα. Συνεργάζομαι μαζί τους 15 χρόνια. Φοβερή ομάδα! Τους συνιστώ!</p><span class="stars" aria-label="5 αστέρια">★★★★★</span></figure>
+        <figure class="quote" style="margin:0"><p>Εξαιρετικά οργανωμένοι, επαγγελματίες, με συνέπεια και ανθρώπινη προσέγγιση.</p><span class="stars" aria-label="5 αστέρια">★★★★★</span></figure>
+        <figure class="quote" style="margin:0"><p>Πολύ εξυπηρετικοί επαγγελματίες, με διάθεση να σε εξυπηρετήσουν, πλήρως καταρτισμένοι. Συνιστώ ανεπιφύλακτα.</p><span class="stars" aria-label="5 αστέρια">★★★★★</span></figure>
+        <figure class="quote" style="margin:0"><p>Συνεργάζομαι μαζί τους για πάνω από είκοσι συναπτά έτη. Είναι άψογοι επαγγελματίες, άρτια καταρτισμένοι σε αυτό που κάνουν και πάντα πρόθυμοι να εξυπηρετήσουν. Συστήνω ανεπιφύλακτα.</p><span class="stars" aria-label="5 αστέρια">★★★★★</span></figure>
+        <figure class="quote" style="margin:0"><p>Άψογη συνεργασία και πάντα με διάθεση να σε εξυπηρετήσουν. Άρτια κατάρτιση στο αντικείμενό τους. Συστήνω ανεπιφύλακτα.</p><span class="stars" aria-label="5 αστέρια">★★★★★</span></figure>
+        <figure class="quote" style="margin:0"><p>Είναι πολύ συνεργάσιμοι, πάντα πρόθυμοι, και τους βρίσκεις 24 ώρες το 24ωρο.</p><span class="stars" aria-label="5 αστέρια">★★★★★</span></figure>
+        <figure class="quote" style="margin:0"><p>Άψογη συνεργασία, με κατανόηση και ευγενέστατη εξυπηρέτηση.</p><span class="stars" aria-label="5 αστέρια">★★★★★</span></figure>
+        <figure class="quote" style="margin:0"><p>Πολύτιμος συνεργάτης με βαθιά γνώση, υποδειγματική εξυπηρέτηση και μεγάλη ποικιλία στις συμβουλευτικές υπηρεσίες.</p><span class="stars" aria-label="5 αστέρια">★★★★★</span></figure>
+        <figure class="quote" style="margin:0"><p>Πραγματικά πολύ εντάξει άνθρωποι! Καθαρό περιβάλλον και άμεση εξυπηρέτηση. Είμαστε πολύ ευχαριστημένοι.</p><span class="stars" aria-label="5 αστέρια">★★★★★</span></figure>
+        <figure class="quote" style="margin:0"><p>Είναι επαγγελματίες σε αυτό που κάνουν. Σωστή ενημέρωση και άψογη συνεργασία.</p><span class="stars" aria-label="5 αστέρια">★★★★★</span></figure>
+        <figure class="quote" style="margin:0"><p>Πολύ καλή εξυπηρέτηση και με όλες τις απαραίτητες γνώσεις.</p><span class="stars" aria-label="5 αστέρια">★★★★★</span></figure>
+        <figure class="quote" style="margin:0"><p>Εξαιρετική εξυπηρέτηση!</p><span class="stars" aria-label="5 αστέρια">★★★★★</span></figure>
+        <figure class="quote" style="margin:0"><p>Εξαιρετικοί επαγγελματίες, με άρτια κατάρτιση, συνέπεια και πραγματικό ενδιαφέρον για τον πελάτη.</p><span class="stars" aria-label="5 αστέρια">★★★★★</span></figure>
+        <figure class="quote" style="margin:0"><p>Έμπειρη ομάδα, ξέρουν άψογα τη δουλειά τους. Τους συστήνω ανεπιφύλακτα.</p><span class="stars" aria-label="5 αστέρια">★★★★★</span></figure>
+        <figure class="quote" style="margin:0"><p>Αξιοπιστία και άριστη γνώση του αντικειμένου, και πάντα πρόθυμοι για βοήθεια.</p><span class="stars" aria-label="5 αστέρια">★★★★★</span></figure>
+        <figure class="quote" style="margin:0"><p>Από τις καλύτερες συνεργασίες που θα μπορούσε να έχει κανείς! Ένα λογιστικό γραφείο που πραγματικά κάνει τη διαφορά, με κορυφαία επαγγελματική κατάρτιση, άμεση εξυπηρέτηση, συνέπεια και προσωπικό ενδιαφέρον για κάθε πελάτη.</p><span class="stars" aria-label="5 αστέρια">★★★★★</span></figure>
+      </div>
+      <div class="qnav"><button type="button" class="qbtn" id="qPrev" aria-label="Προηγούμενες κριτικές"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="qbtn" id="qNext" aria-label="Επόμενες κριτικές"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
       </div>
     </div>
   </section>
@@ -1921,6 +1949,18 @@ function draw(t){
 addEventListener('resize',size);
 $('.hero').addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5});
 size();requestAnimationFrame(draw);
+})();
+(function(){
+const t=document.getElementById('quotes'),pv=document.getElementById('qPrev'),nx=document.getElementById('qNext');
+if(!t||!pv||!nx)return;
+const stepW=()=>{const c=t.querySelector('.quote');return c?c.getBoundingClientRect().width+(parseFloat(getComputedStyle(t).columnGap)||0):320};
+const page=()=>Math.max(1,Math.round(t.clientWidth/stepW()))*stepW();
+const upd=()=>{pv.disabled=t.scrollLeft<=2;nx.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-2};
+const go=d=>t.scrollBy({left:d*page(),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+pv.addEventListener('click',()=>go(-1));nx.addEventListener('click',()=>go(1));
+t.addEventListener('scroll',upd,{passive:true});
+if('ResizeObserver'in window)new ResizeObserver(upd).observe(t);else addEventListener('resize',upd);
+upd();
 })();
 </script>
 <script>
