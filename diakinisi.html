@@ -107,6 +107,10 @@ dialog::backdrop{background:rgba(20,16,40,.55)}
 .steps{margin:0;padding-left:22px;display:grid;gap:6px}
 .red{background:rgba(192,57,43,.1);color:#B3261E;border-left:4px solid #C0392B;border-radius:8px;padding:10px 12px;font-weight:700;font-size:15.5px}
 .doc ul{margin:6px 0 0;padding-left:20px;display:grid;gap:3px}
+.notice{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:start;background:var(--accent-soft);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:14px 16px;margin:18px 0 4px;color:var(--fg);font-size:15.5px;line-height:1.6}
+.notice .ic{font-size:22px;line-height:1.3}
+.notice b{display:block;font:700 17px/1.3 var(--f-d);color:var(--accent-strong);margin-bottom:4px}
+.notice p{margin:0}.notice p+p{margin-top:6px}
 .warn{background:var(--warn-soft);color:var(--fg);border-left:4px solid var(--warn);border-radius:8px;padding:10px 12px;font-size:15.5px}
 .ref{font-size:13.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
 .flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:600}
@@ -250,6 +254,15 @@ h2.sec{font-size:22px;margin:30px 0 4px}
 <main>
 <div class="wrap">
 
+<aside class="notice" role="note" aria-label="Σημαντική σημείωση">
+  <span class="ic" aria-hidden="true">⚖️</span>
+  <div>
+    <b>Πριν βασιστείτε στον οδηγό</b>
+    <p>Η νομοθεσία για τα ψηφιακά παραστατικά διακίνησης αλλάζει συχνά. Νέες αποφάσεις και εγκύκλιοι εκδίδονται, και οι κανόνες ή οι ημερομηνίες μπορεί να τροποποιηθούν χωρίς προειδοποίηση.</p>
+    <p>Ο οδηγός είναι ενημερωτικός και απλοποιεί τους κανόνες για να είναι κατανοητός. Δεν αποτελεί νομική ή φορολογική συμβουλή και δεν αντικαθιστά τη συμβουλή του λογιστή σας. Ελέγχετε πάντα την ισχύουσα νομοθεσία και τις ανακοινώσεις της ΑΑΔΕ και ενημερώνεστε για κάθε αλλαγή πριν προχωρήσετε σε ενέργειες. Προσπαθούμε να τον επικαιροποιούμε, όμως η ACBO δεν φέρει ευθύνη για ενέργειες ή παραλείψεις που βασίζονται αποκλειστικά σε αυτόν.</p>
+  </div>
+</aside>
+
 <!-- ========== ΟΔΗΓΟΣ ========== -->
 <section class="panel" id="odigos" role="tabpanel">
   <div class="find">
@@ -331,6 +344,7 @@ h2.sec{font-size:22px;margin:30px 0 4px}
   <div class="wrap">
     <p><b>ACBO Accounting &amp; Bookkeeping</b> · Αθήνα: Ηπείρου 143, Κορυδαλλός · Θεσσαλονίκη: Υδραγωγείου 4Β, Πολίχνη</p>
     <p>Ο οδηγός απλοποιεί τους κανόνες για να είναι κατανοητός και δεν αντικαθιστά τη συμβουλή του λογιστή σας. Βασίζεται στις αποφάσεις Α.1122/2024 (όπως ισχύει), Α.1123/2024 (όπως τροποποιήθηκε με την Α.1233/2026), στις εγκυκλίους Ε.2030/2025, Ε.2016/2026 και Ε.2038/2026 και στον ΚΦΔ (ν. 5104/2024, όπως ισχύει). Τελευταία ενημέρωση: 25/11/2026.</p>
+    <p><a href="./#aporrito">Πολιτική απορρήτου</a> · Οι επιλογές της λίστας ετοιμότητας αποθηκεύονται μόνο στη συσκευή σας.</p>
   </div>
 </footer>
 
