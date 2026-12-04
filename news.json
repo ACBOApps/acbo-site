@@ -34,11 +34,19 @@
    "date": "2026-12-06"
   },
   {
+   "feed": "new",
+   "source": "Νέα & Ειδήσεις",
+   "title": "Πλήρης κωδικοποίηση ΔΛΠ και ΔΠΧΑ έως και το ΔΠΧΑ 18, με νέο τρόπο παρουσίασης",
+   "summary": "",
+   "link": "https://www.taxheaven.gr/news/75319/plhrhs-kwdikopoihsh-dlp-kai-dpxa-ews-kai-to-dpxa-18-me-neo-tropo-paroysiashs",
+   "date": "2026-12-04"
+  },
+  {
    "feed": "law",
    "source": "Αποφάσεις & Εγκύκλιοι",
-   "title": "ΣτΕ 1014/2026 - Παραγραφή εισφορών ΙΚΑ, η είσπραξη από το εκπλειστηρίασμα δεν ανατρέπει την κρίση του εφετείου χωρίς ειδικές νομικές αιτιάσεις",
-   "summary": "Παραγραφή εισφορών ΙΚΑ, η είσπραξη από το εκπλειστηρίασμα δεν ανατρέπει την κρίση του εφετείου χωρίς ειδικές νομικές αιτιάσεις",
-   "link": "https://www.taxheaven.gr/circulars/56141/ste-1014-2026",
+   "title": "32516/30-11-2026 - Τροποποίηση της υπ’ αρ. 3928/10.2.2026 απόφασης της Υπουργού Εργασίας και Κοινωνικής Ασφάλισης «Ολοκληρωμένο πρόγραμμα ενίσχυσης…",
+   "summary": "Τροποποίηση της υπ’ αρ. 3928/10.2.2026 απόφασης της Υπουργού Εργασίας και Κοινωνικής Ασφάλισης «Ολοκληρωμένο πρόγραμμα ενίσχυσης της νέας…",
+   "link": "https://www.taxheaven.gr/circulars/56144/32516-30-11-2026",
    "date": "2026-12-04"
   },
   {
@@ -112,15 +120,7 @@
    "summary": "",
    "link": "https://www.taxheaven.gr/news/75314/ereyna-promhoeas-mia-syllhpsh-kai-ereynes-se-kypro-kai-ellada-gia-to-ergo-toy-termatikoy-staomoy-eisagwghs-ygropoihmenoy-fysikoy-aerioy",
    "date": "2026-12-03"
-  },
-  {
-   "feed": "new",
-   "source": "Νέα & Ειδήσεις",
-   "title": "Κτηματολόγιο: Στο 90% η λειτουργία του - Σε πλήρη λειτουργία 14 ακόμη Περιφερειακές Ενότητες της χώρας",
-   "summary": "Επιπλέον 2.097.939 ιδιοκτησίες και 1.862.550 δικαιώματα εντάσσονται στην κτηματολογική βάση",
-   "link": "https://www.taxheaven.gr/news/75313/kthmatologio-sto-90-h-leitoyrgia-toy-se-plhrh-leitoyrgia-14-akomh-perifereiakes-enothtes-ths-xwras",
-   "date": "2026-12-03"
   }
  ],
- "updated": "2026-12-04 02:32 UTC"
+ "updated": "2026-12-04 09:40 UTC"
 }
