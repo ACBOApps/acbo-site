@@ -742,6 +742,18 @@ header.site::after{content:"";position:absolute;left:0;right:0;bottom:-1px;heigh
 @media (max-width:900px){.story{grid-template-columns:1fr}}
 
 .fmap{display:inline-block;margin-top:6px;font-size:13px;color:var(--accent);text-decoration:none}.fmap:hover{text-decoration:underline}
+
+/* ===== αισθητικές βελτιώσεις (Δεκ 2026) ===== */
+#ck{max-width:620px;padding:12px 16px;gap:10px 14px;font-size:13.5px;line-height:1.45;border-radius:16px}
+#ck .btn{padding:11px 18px;min-height:44px}
+@media (max-width:760px){#ck{left:10px;right:10px;padding:10px 12px;font-size:12.5px;line-height:1.4}#ck p{flex-basis:100%}#ck .bt{gap:8px}}
+@media (min-width:981px){#svcHome{grid-template-columns:repeat(2,minmax(0,1fr))}#svcHome>:last-child:nth-child(3n+1){grid-column:auto}}
+.nb-nav button{width:44px;height:44px}
+@media (max-width:1120px){nav.main a{min-height:44px;display:flex;align-items:center}nav.main a.nav-psd{display:block;min-height:44px}}
+.rv.in{animation-duration:.45s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.newsband{background:color-mix(in srgb,var(--bg) 82%,#000 18%);border-top:1px solid var(--line)}
+.nb-meta,.nb-sub{font-size:13px}
 </style>
 
 <a class="skip" href="#app">Μετάβαση στο περιεχόμενο</a>
