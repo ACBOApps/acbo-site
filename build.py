@@ -56,4 +56,15 @@ assert "<!--CSP-->" in _ps
 _ps = _ps.replace("<!--CSP-->", '<meta http-equiv="Content-Security-Policy" content="' + _pcsp + '">\n<meta name="referrer" content="strict-origin-when-cross-origin">', 1)
 open(os.path.join(here, "diakinisi.html"), "w", encoding="utf-8").write(_ps)
 
-print("OK:", len(posts), "άρθρα + οδηγός διακίνησης")
+# Οδηγός Ψηφιακής Κάρτας Εργασίας (ξεχωριστή σελίδα): ίδιος κανόνας ασφαλείας, μόνο δικά μας scripts.
+_ps = open(os.path.join(here, "karta.src.html"), encoding="utf-8").read()
+_ph = sorted({"'sha256-" + base64.b64encode(hashlib.sha256(m.encode("utf-8")).digest()).decode() + "'"
+              for m in _re.findall(r"<script>(.*?)</script>", _ps, _re.S)})
+_pcsp = "; ".join(["default-src 'self'", "script-src 'self' " + " ".join(_ph), "style-src 'self' 'unsafe-inline'",
+                   "img-src 'self' data:", "font-src 'self'", "connect-src 'self'", "object-src 'none'",
+                   "base-uri 'self'", "form-action 'self'", "upgrade-insecure-requests"])
+assert "<!--CSP-->" in _ps
+_ps = _ps.replace("<!--CSP-->", '<meta http-equiv="Content-Security-Policy" content="' + _pcsp + '">\n<meta name="referrer" content="strict-origin-when-cross-origin">', 1)
+open(os.path.join(here, "karta.html"), "w", encoding="utf-8").write(_ps)
+
+print("OK:", len(posts), "άρθρα + οδηγοί διακίνησης και κάρτας")

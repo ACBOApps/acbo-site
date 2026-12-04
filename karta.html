@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-nhmEJa1tob7npDCJ5MscKMuPs+tAbWElPMDkxEvp43g='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><title>Ψηφιακό Δελτίο Αποστολής: απλός οδηγός | ACBO</title>
+<title>Ψηφιακή Κάρτα Εργασίας: απλός οδηγός | ACBO</title>
+<meta name="description" content="Ψηφιακή Κάρτα Εργασίας με απλά λόγια: ποιοι είναι υπόχρεοι, πότε και πώς γίνεται η σήμανση, ωράριο, υπερωρίες, εξαιρέσεις, πρόστιμα. Πραγματικές περιπτώσεις και τεστ.">
+<link rel="canonical" href="https://www.acbo.gr/karta.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ψηφιακή Κάρτα Εργασίας: απλός οδηγός">
+<meta property="og:description" content="Επιλέξτε την περίπτωσή σας και δείτε πότε και πώς γίνεται η σήμανση. Από την ACBO.">
+<meta property="og:url" content="https://www.acbo.gr/karta.html">
+<meta property="og:image" content="https://www.acbo.gr/assets/og.jpg">
+<meta name="theme-color" content="#4F4378">
+<style>
+@font-face{font-family:'Commissioner';font-style:normal;font-display:swap;font-weight:400;src:url(assets/fonts/commissioner-greek-400-normal.woff2) format('woff2');unicode-range:U+0370-03FF}
+@font-face{font-family:'Commissioner';font-style:normal;font-display:swap;font-weight:400;src:url(assets/fonts/commissioner-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:'Commissioner';font-style:normal;font-display:swap;font-weight:600;src:url(assets/fonts/commissioner-greek-600-normal.woff2) format('woff2');unicode-range:U+0370-03FF}
+@font-face{font-family:'Commissioner';font-style:normal;font-display:swap;font-weight:600;src:url(assets/fonts/commissioner-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:'Commissioner';font-style:normal;font-display:swap;font-weight:700;src:url(assets/fonts/commissioner-greek-700-normal.woff2) format('woff2');unicode-range:U+0370-03FF}
+@font-face{font-family:'Commissioner';font-style:normal;font-display:swap;font-weight:700;src:url(assets/fonts/commissioner-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:'Manrope';font-style:normal;font-display:swap;font-weight:700;src:url(assets/fonts/manrope-greek-700-normal.woff2) format('woff2');unicode-range:U+0370-03FF}
+@font-face{font-family:'Manrope';font-style:normal;font-display:swap;font-weight:700;src:url(assets/fonts/manrope-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+:root{
+  --bg:#F7F6FB;--surface:#FFFFFF;--fg:#1C1830;--muted:#5E5873;--line:#E3E0EC;
+  --accent:#70639B;--accent-strong:#4F4378;--accent-soft:#ECE8F6;--on-accent:#FFFFFF;
+  --deep:#453B6E;--deep-fg:#F3F0FA;--ok:#2E7D5B;--ok-soft:#E4F3EC;--warn:#9A5B12;--warn-soft:#FBF0DF;
+  --shadow:0 1px 2px rgba(28,24,48,.06),0 8px 24px rgba(28,24,48,.07);
+  --f-d:"Manrope","Commissioner",system-ui,"Segoe UI",Roboto,sans-serif;--f-b:"Commissioner",system-ui,"Segoe UI",Roboto,sans-serif;
+  --r:14px;--wrap:1160px;color-scheme:light;
+  --gold:#B8862E;--tile:linear-gradient(180deg,#fff,#F7F5FC);--tile-sh:0 1px 0 #fff inset,0 10px 24px rgba(50,35,100,.08),0 3px 0 #E4DEF1;--ci:radial-gradient(circle at 30% 25%,#5E4F96,#3A2F66);--row-sh:0 2px 0 #E9E4F4;--hov:#F1EEF9}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.6 var(--f-b);-webkit-font-smoothing:antialiased}
+a{color:var(--accent-strong)}
+h1,h2,h3{font-family:var(--f-d);font-weight:700;line-height:1.2;margin:0;text-wrap:balance}
+p{margin:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
+/* header */
+.top{background:var(--surface);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
+.brand img{height:52px;width:auto;display:block}
+@media (max-width:600px){.brand img{height:44px}}
+.brand .d{display:none}
+.back{font-size:15px;font-weight:600;text-decoration:none;color:var(--muted)}
+.back:hover{color:var(--accent-strong)}
+.hero{background:linear-gradient(135deg,var(--deep),#5B4B8A);color:var(--deep-fg);padding:44px 0 92px}
+.hero small{display:inline-block;font:600 12px/1 var(--f-b);letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin-bottom:12px}
+.hero h1{font-size:clamp(28px,4.4vw,44px);max-width:20ch}
+.hero p{margin-top:14px;max-width:62ch;font-size:18px;opacity:.92}
+.rule{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+.rule span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 14px;font-size:15px}
+/* tabs */
+.tabs{position:sticky;top:0;z-index:20;margin-top:-56px}
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:600 15px/1 var(--f-b);padding:13px 18px;border-radius:12px 12px 0 0;cursor:pointer;box-shadow:var(--shadow)}
+.tab[aria-selected="true"]{background:var(--surface);color:var(--accent-strong);border-color:var(--line);border-bottom-color:var(--surface);box-shadow:inset 0 3px 0 var(--accent);position:relative;z-index:1}
+.tab[aria-selected="false"]{background:var(--deep);color:#fff;border-color:rgba(255,255,255,.25)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:0 var(--r) var(--r) var(--r);box-shadow:var(--shadow);padding:24px;min-height:50vh}
+@media (max-width:640px){.panel{padding:16px;border-radius:0 0 var(--r) var(--r)}}
+main{padding-bottom:48px}
+/* guide */
+.find{display:grid;gap:14px;margin-bottom:22px}
+.search{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg)}
+.search:focus-within{border-color:var(--accent)}
+.search input{flex:1;border:0;background:transparent;color:var(--fg);font:400 17px var(--f-b);padding:14px 0;outline:0;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:8px 14px;font:600 14px/1 var(--f-b);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-strong)}
+.grp{margin-top:26px}
+.grp h2{font-size:20px;display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.grp h2 i{font-style:normal;font-size:22px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.card{display:flex;gap:12px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:12px;padding:14px;font:600 16px/1.35 var(--f-b);cursor:pointer;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.card .n{flex:0 0 auto;min-width:30px;height:30px;border-radius:9px;background:var(--accent-soft);color:var(--accent-strong);display:grid;place-items:center;font-size:13px}
+.empty{color:var(--muted);padding:30px 0;text-align:center}
+/* dialog */
+dialog{border:0;padding:0;border-radius:18px;width:min(760px,calc(100vw - 20px));max-height:calc(100dvh - 20px);background:var(--surface);color:var(--fg);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(20,16,40,.55)}
+.dlg-h{position:sticky;top:0;background:var(--surface);display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:20px 22px 14px;border-bottom:1px solid var(--line);z-index:2}
+.dlg-h h3{font-size:21px}
+.dlg-h .cat{font-size:13px;color:var(--muted);font-weight:600;margin-bottom:4px}
+.x{flex:0 0 auto;border:1px solid var(--line);background:var(--bg);color:var(--fg);width:40px;height:40px;border-radius:10px;font-size:22px;line-height:1;cursor:pointer}
+.dlg-b{padding:18px 22px 24px;display:grid;gap:16px}
+.q{background:var(--accent-soft);border-radius:12px;padding:16px}
+.q p{font-weight:700;margin-bottom:10px}
+.opts{display:grid;gap:8px}
+.opt{border:2px solid var(--line);background:var(--surface);color:var(--fg);border-radius:10px;padding:12px 14px;font:600 16px/1.35 var(--f-b);text-align:left;cursor:pointer}
+.opt:hover{border-color:var(--accent)}
+.opt[aria-pressed="true"]{border-color:var(--accent-strong);background:var(--accent-strong);color:var(--on-accent)}
+.ans{border:2px solid var(--accent);border-radius:14px;overflow:hidden}
+.ans.none{border-color:var(--ok)}
+.ans-h{background:var(--accent-strong);color:var(--on-accent);padding:14px 16px}
+.ans.none .ans-h{background:var(--ok)}
+.ans-h small{display:block;font-size:13px;opacity:.9;font-weight:600}
+.ans-h b{font:700 20px/1.25 var(--f-d)}
+.ans-b{padding:14px 16px;display:grid;gap:12px}
+.row{display:grid;grid-template-columns:172px 1fr;gap:10px 14px}.row>span{overflow-wrap:break-word;hyphens:auto}
+.row>span{color:var(--muted);font-weight:600;font-size:15px}
+@media (max-width:560px){.row{grid-template-columns:1fr;gap:2px}}
+.steps{margin:0;padding-left:22px;display:grid;gap:6px}
+.red{background:rgba(192,57,43,.1);color:#B3261E;border-left:4px solid #C0392B;border-radius:8px;padding:10px 12px;font-weight:700;font-size:15.5px}
+.doc ul{margin:6px 0 0;padding-left:20px;display:grid;gap:3px}
+.warn{background:var(--warn-soft);color:var(--fg);border-left:4px solid var(--warn);border-radius:8px;padding:10px 12px;font-size:15.5px}
+.ref{font-size:13.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:600}
+.flow .bx{border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--accent-strong);border-radius:10px;padding:8px 10px;text-align:center;flex:1 1 110px}
+.flow .ar{color:var(--muted);font-size:14px;text-align:center;flex:0 1 auto}
+@media (max-width:560px){.flow{flex-direction:column;align-items:stretch}.flow .bx{flex:none}.flow .ar{transform:none}}
+.dlg-f{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:10px 16px;font:600 14px/1 var(--f-b);cursor:pointer;text-decoration:none}
+.btn.p{background:var(--accent-strong);color:var(--on-accent);border-color:var(--accent-strong)}
+/* basics */
+.lead{font-size:18px;color:var(--muted);max-width:70ch}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:18px}
+.box{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg)}
+.box h3{font-size:18px;margin-bottom:8px;display:flex;gap:10px;align-items:center}
+.box h3 i{font-style:normal;width:32px;height:32px;border-radius:9px;background:var(--accent-strong);color:var(--on-accent);display:grid;place-items:center;font-size:15px}
+.box ul{margin:8px 0 0;padding-left:20px;display:grid;gap:4px}
+.docs{display:grid;gap:10px;margin-top:14px}
+.doc{display:grid;grid-template-columns:240px 1fr;gap:12px;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--surface)}
+.doc b{color:var(--accent-strong)}
+@media (max-width:640px){.doc{grid-template-columns:1fr}}
+h2.sec{font-size:22px;margin:30px 0 4px}
+/* timeline */
+.tl{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:0}
+.tl li{position:relative;padding:0 0 22px 34px;border-left:3px solid var(--line);margin-left:10px}
+.tl li:last-child{border-left-color:transparent}
+.tl li::before{content:"";position:absolute;left:-11px;top:2px;width:19px;height:19px;border-radius:50%;background:var(--surface);border:4px solid var(--accent)}
+.tl li.now::before{background:var(--accent)}
+.tl b{font:700 18px var(--f-d);display:block}
+.tl .badge{display:inline-block;margin-left:8px;font:700 12px/1 var(--f-b);padding:5px 8px;border-radius:999px;background:var(--warn-soft);color:var(--warn);vertical-align:middle}
+.check{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.check li{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--accent-strong);flex:0 0 auto}
+/* faq */
+.faq{display:grid;gap:10px;margin-top:14px}
+.faq details{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:0 16px}
+.faq summary{cursor:pointer;font-weight:700;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";font-size:22px;line-height:1;color:var(--accent)}
+.faq details[open] summary::after{content:"−"}
+.faq details>div{padding:0 0 16px;display:grid;gap:8px}
+/* quiz */
+.qz{max-width:720px}
+.qz-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;color:var(--muted);font-weight:600}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.qz h3{font-size:21px;margin-bottom:14px}
+.qz .opt.ok{border-color:var(--ok);background:var(--ok-soft);color:var(--fg)}
+.qz .opt.bad{border-color:#C0392B;background:rgba(192,57,43,.1);color:var(--fg)}
+.qz .why{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--accent-soft)}
+.qz .nav{margin-top:16px;display:flex;justify-content:flex-end}
+.score{text-align:center;padding:20px 0}
+.score b{font:700 54px var(--f-d);color:var(--accent-strong);display:block}
+/* footer */
+.foot{border-top:1px solid var(--line);background:var(--surface);padding:28px 0 calc(28px + env(safe-area-inset-bottom));font-size:15px;color:var(--muted)}
+.foot .wrap{display:grid;gap:10px}
+.foot b{color:var(--fg)}
+.cta{margin-top:24px;background:var(--accent-soft);border-radius:14px;padding:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+@media print{.top,.tabs,.hero,.foot,.dlg-f,.x{display:none!important}dialog{position:static;box-shadow:none;width:100%;max-height:none}}
+.qz-nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}.qz-nav #nx{margin-left:auto}.btn[disabled]{opacity:.45;cursor:default}
+
+/* ===== Εμφάνιση (σκούρο μωβ, πλακίδια κατηγοριών) ===== */
+.hero{background:linear-gradient(180deg,#2B2250,#3A2F66)}
+.rule span{color:#EDE8FA;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)}
+.tab{border:0;border-radius:12px 12px 0 0;font-size:15.5px}
+.tabs{background:#3A2F66;padding-top:8px;margin-top:-64px;box-shadow:0 6px 14px rgba(40,30,90,.18)}
+.tab[aria-selected="false"]{background:transparent;color:#D9D2F0;box-shadow:none}
+.tab[aria-selected="true"]{background:var(--surface);color:var(--accent-strong);box-shadow:inset 0 3px 0 var(--gold)}
+.panel{border:0;box-shadow:0 30px 70px rgba(40,30,90,.14)}
+.search{border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.cat-t{position:relative;text-align:left;display:grid;gap:6px;align-content:start;padding:20px 18px 18px;border-radius:18px;border:1px solid var(--line);cursor:pointer;color:var(--fg);background:var(--tile);box-shadow:var(--tile-sh);transition:transform .2s,box-shadow .2s;font:inherit}
+.cat-t:hover,.cat-t:focus-visible{transform:translateY(-4px);box-shadow:var(--tile-sh),0 0 0 1.5px var(--accent)}
+.cat-t .ci{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:var(--ci);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 6px 14px rgba(40,30,90,.3);margin-bottom:8px}
+.cat-t b{font:700 17px/1.25 var(--f-d)}.cat-t small{color:var(--muted);font-size:14px}
+.cat-t .go{position:absolute;right:16px;top:18px;color:var(--gold);font-weight:700;font-size:18px}
+.crumb{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:2px 0 14px}
+.crumb button{border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:9px 14px;font:600 14px var(--f-b);cursor:pointer}
+.crumb button:hover{border-color:var(--accent)}
+.crumb b{font:700 20px var(--f-d)}
+#list.one .grp{margin-top:0}#list.one .grp h2{display:none}
+.grp h2{font-size:18px}
+.cards{grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:10px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:15px 16px;align-items:center;box-shadow:var(--row-sh)}
+.card::after{content:"›";margin-left:auto;padding-left:8px;font-size:24px;color:var(--accent-strong);line-height:1}
+.card:hover{border-color:var(--accent);background:var(--hov);transform:none}
+.card .n{background:transparent;border:1.5px solid var(--line);color:var(--gold);border-radius:10px}
+.bgrid{grid-template-columns:1fr;gap:0;max-width:840px}
+.box{display:grid;grid-template-columns:1fr;gap:8px;background:transparent;border:0;border-left:2px solid var(--line);border-radius:0;padding:0 0 26px 40px;margin-left:26px;position:relative}
+.box:last-child{border-left-color:transparent}
+.box h3{font-size:20px;min-height:44px}
+.box h3 i{position:absolute;left:-27px;top:-4px;width:52px;height:52px;border-radius:50%;background:var(--ci);border:2px solid var(--surface);color:#fff;font:700 20px var(--f-d);box-shadow:0 6px 14px rgba(40,30,90,.3)}
+.box>p,.box>ul{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0}
+.box>ul{padding-left:34px}
+.doc{background:var(--bg)}
+.tl{grid-auto-flow:column;grid-auto-columns:1fr;gap:14px;border-top:2px solid var(--line);padding-top:26px;margin-top:34px}
+.tl li{border:1px solid var(--line);margin:0;padding:18px;border-radius:16px;background:var(--bg);font-size:15.5px}
+.tl li:last-child{border-color:var(--line)}
+.tl li::before{left:20px;top:-39px;background:var(--surface);border-color:var(--accent-strong)}
+.tl li.now::before{background:var(--gold);border-color:var(--gold)}
+.tl b{font-size:17px;margin-bottom:6px;color:var(--accent-strong)}
+@media (max-width:760px){.tl{grid-auto-flow:row;border-top:0;padding-top:0;margin-top:18px}.tl li{margin-left:14px;border-left:3px solid var(--line);border-radius:0 16px 16px 0}.tl li::before{left:-12px;top:18px}}
+.faq summary::after{color:var(--gold)}
+.qz{margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 20px 40px rgba(40,30,90,.1)}
+.qz h3{font-size:23px}
+.qz .opt{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--surface)}
+.bar i{background:var(--gold)}
+.ans-h{background:#3A2F66;color:#fff}.ans.none .ans-h{background:var(--ok)}
+.btn.p{background:#4F4378;border-color:#4F4378;color:#fff}
+@media (max-width:640px){.cards{grid-template-columns:1fr}.catgrid{grid-template-columns:1fr 1fr;gap:10px}.cat-t{padding:14px}.cat-t .ci{width:44px;height:44px;font-size:22px}.cat-t b{font-size:15px}.box{margin-left:22px;padding-left:34px}}
+.kad{margin:6px 0 10px}.kadr{margin-top:10px}.kadr .ok,.kadr .no{border-radius:12px;padding:12px 14px;border:1px solid var(--line)}.kadr .ok{background:#eef8f0;border-color:#9fd3ab}.kadr .no{background:#fff6e5;border-color:#efcf8b}.kadr b{display:block;margin-bottom:2px}.note{font-size:14px;color:var(--muted,#555)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="ACBO – Αρχική">
+      <img class="l" src="assets/logo-color.png" alt="ACBO Accounting &amp; Bookkeeping" width="560" height="167">
+      <img class="d" src="assets/logo-ondark.png" alt="ACBO Accounting &amp; Bookkeeping" width="560" height="167">
+    </a>
+    <a class="back" href="./">← Στο acbo.gr</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <small>Εργασιακά · Οδηγός ACBO</small>
+    <h1>Ψηφιακή Κάρτα Εργασίας: απλός οδηγός</h1>
+    <p>Έχετε εργαζομένους; Επιλέξτε την περίπτωσή σας και δείτε <b>αν απαιτείται σήμανση</b>, <b>πότε</b> και <b>τι κάνει ο εργοδότης</b>.</p>
+    <div class="rule"><span>Ο εργαζόμενος σημαίνει την πραγματική έναρξη και λήξη της εργασίας</span><span>Η σήμανση φτάνει στο ΕΡΓΑΝΗ ΙΙ μέσα σε 15 λεπτά</span><span>Υπόχρεος ή όχι κρίνεται από τον κύριο ΚΑΔ</span></div>
+  </div>
+</section>
+
+<nav class="tabs" aria-label="Ενότητες">
+  <div class="wrap" role="tablist">
+    <button class="tab" role="tab" data-t="odigos" aria-selected="true">🔎 Βρείτε την περίπτωσή σας</button>
+    <button class="tab" role="tab" data-t="vasika" aria-selected="false">📘 Τα βασικά</button>
+    <button class="tab" role="tab" data-t="imerominies" aria-selected="false">🏷️ ΚΑΔ & ημερομηνίες</button>
+    <button class="tab" role="tab" data-t="erotiseis" aria-selected="false">❓ Ερωτήσεις</button>
+    <button class="tab" role="tab" data-t="test" aria-selected="false">✅ Τεστ</button>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+
+<!-- ========== ΟΔΗΓΟΣ ========== -->
+<section class="panel" id="odigos" role="tabpanel">
+  <div class="find">
+    <label class="search"><span aria-hidden="true">🔎</span><input id="q" type="search" placeholder="Αναζήτηση, π.χ. «τηλεργασία», «υπερωρία», «υποκατάστημα», «πρόστιμο»" autocomplete="off" aria-label="Αναζήτηση περίπτωσης"></label>
+  </div>
+  <div id="list"></div>
+  <p class="empty" id="empty" hidden>Δεν βρέθηκε αποτέλεσμα. Δοκιμάστε άλλη λέξη ή <a href="./#epikoinonia">ρωτήστε μας</a>.</p>
+</section>
+
+<!-- ========== ΒΑΣΙΚΑ ========== -->
+<section class="panel" id="vasika" role="tabpanel" hidden>
+  <p class="lead">Τα βασικά σε έξι σημεία.</p>
+  <div class="bgrid">
+    <div class="box"><h3><i>1</i>Τι είναι;</h3><p>Ψηφιακή καταγραφή της ώρας που ο εργαζόμενος <b>ξεκινά και τελειώνει</b> την εργασία του στις εγκαταστάσεις της επιχείρησης. Η σήμανση διαβιβάζεται στο <b>ΕΡΓΑΝΗ ΙΙ</b> και συγκρίνεται με το δηλωμένο ωράριο.</p></div>
+    <div class="box"><h3><i>2</i>Ποιους αφορά;</h3><p>Τις επιχειρήσεις των κλάδων που έχουν ενταχθεί, με βάση τον <b>κύριο ΚΑΔ</b>, ανεξαρτήτως μεγέθους. Αφορά όλους τους εργαζομένους με σύμβαση εξαρτημένης εργασίας που εργάζονται <b>με φυσική παρουσία</b>. Δεν υπάρχει προαιρετική ένταξη.</p></div>
+    <div class="box"><h3><i>3</i>Τι κάνει ο εργοδότης;</h3><ul><li>Καταχωρίζει τους εργαζομένους στην <b>ψηφιακή οργάνωση χρόνου εργασίας</b> στο ΕΡΓΑΝΗ ΙΙ.</li><li>Δηλώνει το <b>ωράριο</b> και κάθε αλλαγή ή υπερωρία.</li><li>Διαθέτει τρόπο σήμανσης και φροντίζει να φτάνει στο ΕΡΓΑΝΗ ΙΙ <b>μέσα σε 15 λεπτά</b>.</li></ul></div>
+    <div class="box"><h3><i>4</i>Τι κάνει ο εργαζόμενος;</h3><p>Σημαίνει <b>ο ίδιος</b> κατά την είσοδο και την έξοδο: 2 σημάνσεις σε συνεχές ωράριο, 4 σε σπαστό. Ο εργοδότης δεν επιτρέπεται να σημαίνει για λογαριασμό του.</p></div>
+    <div class="box"><h3><i>5</i>Πότε δεν χρειάζεται σήμανση;</h3><p>Στην <b>τηλεργασία</b> που έχει δηλωθεί στο ΕΡΓΑΝΗ ΙΙ, όταν ο εργαζόμενος δουλεύει <b>εκτός εγκαταστάσεων</b> λόγω της φύσης της εργασίας, στα <b>διευθυντικά στελέχη</b> και στους κλάδους που εξαιρούνται. Αν ο κύριος ΚΑΔ εντάσσεται, η κάρτα αφορά <b>και τα υποκαταστήματα</b>. Αν όμως ο εργαζόμενος δουλεύει <b>σταθερά σε χώρο άλλης επιχείρησης</b> που διατίθεται αποκλειστικά στον εργοδότη του, σημαίνει εκεί.</p></div>
+    <div class="box"><h3><i>6</i>Πρόστιμα</h3><p>Εργαζόμενος χωρίς ενεργοποιημένη κάρτα: <b>10.500 €</b>. Απόκλιση ή μη υποβολή στοιχείων έναρξης ή λήξης: <b>3.000 €</b>. Τα πρόστιμα επιβάλλονται από την Επιθεώρηση Εργασίας <b>ανά θιγόμενο εργαζόμενο</b>. Εργαζόμενος χωρίς κάρτα σε 3 ελέγχους μέσα σε 12 μήνες: <b>διακοπή λειτουργίας 15 ημερών</b>.</p></div>
+  </div>
+
+  <h2 class="sec">Οι όροι με απλά λόγια</h2>
+  <div class="docs">
+    <div class="doc"><b>Ψηφιακή οργάνωση χρόνου εργασίας</b><p>Η καρτέλα κάθε εργαζομένου στο ΕΡΓΑΝΗ ΙΙ, όπου φαίνεται αν έχει κάρτα και ποιο είναι το ωράριό του.</p></div>
+    <div class="doc"><b>Σήμανση</b><p>Το «χτύπημα» της κάρτας στην είσοδο και στην έξοδο. Πάντα άρτιος αριθμός την ημέρα: 0, 2 ή 4.</p></div>
+    <div class="doc"><b>Προαναγγελτικό σύστημα</b><p>Κάθε αλλαγή ωραρίου ή υπερωρία δηλώνεται <b>πριν</b> ξεκινήσει.</p></div>
+    <div class="doc"><b>Απολογιστικό σύστημα</b><p>Οι αλλαγές ενός μήνα δηλώνονται <b>έως το τέλος του επόμενου μήνα</b>. Η επιλογή δηλώνεται έως την τελευταία ημέρα του προηγούμενου μήνα.</p></div>
+    <div class="doc"><b>Ευέλικτη προσέλευση</b><p>Έως 120 λεπτά ημερησίως, με έγγραφη συμφωνία. Η αφετηρία είναι η δηλωμένη έναρξη του ωραρίου.</p></div>
+    <div class="doc"><b>Χρόνος προετοιμασίας</b><p>Αλλαγή ρούχων, μετάβαση στη θέση εργασίας. Δεν είναι χρόνος εργασίας. Έως 10 λεπτά πριν και 10 μετά (30 στη βιομηχανία).</p></div>
+  </div>
+</section>
+
+<!-- ========== ΗΜΕΡΟΜΗΝΙΕΣ ========== -->
+<section class="panel" id="imerominies" role="tabpanel" hidden>
+  <h2 class="sec" style="margin-top:0">Ελέγξτε τον ΚΑΔ σας</h2>
+  <p class="lead">Γράψτε τον <b>κύριο ΚΑΔ</b> της επιχείρησης (ΚΑΔ 2025), π.χ. 56.11.01 ή 47.11.</p>
+  <div class="kad"><label class="search"><span aria-hidden="true">🏷️</span><input id="kadq" inputmode="decimal" autocomplete="off" placeholder="π.χ. 56.11.01" aria-label="Κύριος ΚΑΔ"></label><div id="kadr" class="kadr" aria-live="polite"></div></div>
+  <p class="note">Κρίνεται μόνο ο <b>κύριος</b> ΚΑΔ στο TAXIS. Οι λίστες προέρχονται από τις ΥΑ 15441/2026 (ΚΑΔ 2025, όλοι οι κλάδοι έως τότε, και Πίνακες 8-11) και 18047/2026 (Πίνακες 12-18). Αν ο ΚΑΔ σας δεν βρεθεί ή έχετε αμφιβολία, ρωτήστε μας.</p>
+
+  <h2 class="sec">Πότε εντάχθηκε κάθε κλάδος</h2>
+  <ul class="tl">
+    <li><b>1/7/2022: Όλες οι τράπεζες και τα σούπερ μάρκετ (ΚΑΔ 47.11) με πάνω από 250 εργαζομένους</b></li>
+    <li><b>16/2/2023: Εταιρείες φύλαξης (security) και ιδιωτικής ασφάλισης</b></li>
+    <li><b>1/1/2024: Βιομηχανία (ΚΑΔ 10-33) και λιανικό εμπόριο (ΚΑΔ 47)</b>Κυρώσεις από 1/7/2024.</li>
+    <li><b>11/9/2024: Τουρισμός (καταλύματα) και εστίαση</b>Κυρώσεις από 1/3/2025.</li>
+    <li><b>26/6/2025: Ενέργεια, χονδρεμπόριο, επισκευή οχημάτων, χρηματοπιστωτικά και ασφαλιστικά, υποστηρικτικές τουρισμού (ταξιδιωτικά γραφεία, ενοικίαση αυτοκινήτων)</b>Κυρώσεις από 3/11/2025.</li>
+    <li><b>2/6/2026: Φάση Α΄</b>Τηλεπικοινωνίες · επιχειρήσεις προσωρινής απασχόλησης, γραφεία ευρέσεως εργασίας, καθαρισμός, υπηρεσίες κτιρίων και τοπίου · ανθρώπινη υγεία (ΚΑΔ 86) · προσωπικές υπηρεσίες (κομμωτήρια, αισθητική, καθαριστήρια, γραφεία κηδειών). Κυρώσεις από 12/10/2026.</li>
+    <li class="now"><b>29/6/2026: Φάση Β΄</b>Ύδρευση, λύματα, απόβλητα · αποθήκευση · κεντρικά γραφεία και συμβουλευτικές υπηρεσίες διαχείρισης · διαφήμιση και έρευνα αγοράς · υποστήριξη γραφείου, τηλεφωνικά κέντρα, συνέδρια και εκθέσεις · τυχερά παίγνια · επισκευή υπολογιστών, ειδών οικιακής χρήσης και οχημάτων. Κυρώσεις από 16/11/2026.</li>
+  </ul>
+  <h2 class="sec">Λίστα ετοιμότητας για τον εργοδότη</h2>
+  <p class="lead">Σημειώστε όσα έχετε ολοκληρώσει. Οι επιλογές σας αποθηκεύονται σε αυτή τη συσκευή.</p>
+  <ul class="check" id="check"></ul>
+</section>
+
+<!-- ========== ΕΡΩΤΗΣΕΙΣ ========== -->
+<section class="panel" id="erotiseis" role="tabpanel" hidden>
+  <p class="lead">Οι πιο συχνές ερωτήσεις.</p>
+  <div class="faq" id="faq"></div>
+</section>
+
+<!-- ========== ΤΕΣΤ ========== -->
+<section class="panel" id="test" role="tabpanel" hidden>
+  <div class="qz" id="quiz"></div>
+</section>
+
+<div class="cta"><p><b>Η περίπτωσή σας είναι πιο σύνθετη;</b> Επικοινωνήστε μαζί μας: Αθήνα <a href="tel:+302104949109">210 49 49 109</a> · Θεσσαλονίκη <a href="tel:+302310664960">2310 664 960</a></p><a class="btn p" href="./#epikoinonia">Στείλτε μας μήνυμα</a></div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><b>ACBO Accounting &amp; Bookkeeping</b> · Αθήνα: Ηπείρου 143, Κορυδαλλός · Θεσσαλονίκη: Υδραγωγείου 4Β, Πολίχνη</p>
+    <p>Ο οδηγός απλοποιεί τους κανόνες για να είναι κατανοητός και δεν αντικαθιστά τη συμβουλή του λογιστή σας. Βασίζεται στις ερμηνευτικές εγκυκλίους του Υπουργείου Εργασίας 25291/2026, 26606/2025, 3496/2025, 37271/2024 και 3202/2022, στις υπουργικές αποφάσεις 40331/2019 (όπως ισχύει μετά την 32689/2025), 49758/2022, 113169/2023, 24595/2024, 3270/2025, 15441/2026 και 18047/2026 (όπως ισχύουν), στην ΥΑ 80016/2022 για τα πρόστιμα και στον ΚΕΝΔ (π.δ. 62/2025, άρθρα 580 και 581, όπως ισχύουν). Τελευταία ενημέρωση: 4/12/2026.</p>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlgT">
+  <div class="dlg-h"><div><div class="cat" id="dlgC"></div><h3 id="dlgT"></h3></div><button class="x" id="dlgX" aria-label="Κλείσιμο">×</button></div>
+  <div class="dlg-b" id="dlgB"></div>
+</dialog>
+
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- Παραπομπές (συντομογραφίες) ---------- */
+const E25='Εγκύκλιος 25291/23-09-2026', KEND='ΚΕΝΔ (π.δ. 62/2025)';
+const ME='Ο ίδιος ο εργαζόμενος';
+const OUT='Η σήμανση παραμένει υποχρεωτική όταν ο εργαζόμενος εργάζεται μέσα στις εγκαταστάσεις.';
+
+/* ---------- Κατηγορίες ---------- */
+const CATS=[
+ ['ypoxr','🏷️','Είμαι υπόχρεος;'],
+ ['sim','🕒','Σήμανση: είσοδος και έξοδος'],
+ ['orario','📋','Ωράριο, αλλαγές, υπερωρίες'],
+ ['ektos','🚗','Εργασία εκτός γραφείου & τηλεργασία'],
+ ['polla','🏢','Υποκαταστήματα & όμιλοι'],
+ ['triton','🤝','Εργολάβοι & συνεργεία τρίτων'],
+ ['kladoi','🧩','Ειδικοί κανόνες ανά κλάδο'],
+ ['lathi','⚠️','Βλάβες, λάθη & πρόστιμα']
+];
+
+/* ---------- Περιπτώσεις ----------
+ r = απάντηση: {no:true (δεν απαιτείται σήμανση), doc, who, when, other, steps[], warn, ref}
+ q = ερώτηση: {t, o:[[κείμενο, r]]}  */
+const C=[
+/* ===== ΥΠΟΧΡΕΩΣΗ ===== */
+{c:'ypoxr',t:'Πώς ξέρω αν η επιχείρησή μου είναι υπόχρεη;',k:'καδ ένταξη υποχρέωση κλάδος',
+ r:{doc:'Κρίνεται από τον κύριο ΚΑΔ της επιχείρησης, όπως είναι δηλωμένος στο TAXIS',
+  steps:['Βρίσκετε τον κύριο ΚΑΔ της επιχείρησης.','Ελέγχετε αν ανήκει σε κλάδο που έχει ενταχθεί (καρτέλα «ΚΑΔ & ημερομηνίες»).','Αν ανήκει, η κάρτα αφορά όλους τους εργαζομένους με σύμβαση εξαρτημένης εργασίας που εργάζονται με φυσική παρουσία.'],
+  warn:'Δεν υπάρχει προαιρετική ένταξη: ή είστε υπόχρεος λόγω ΚΑΔ ή όχι. Αλλαγή ΚΑΔ μετά την ημερομηνία ένταξης του κλάδου δεν σας βγάζει από την κάρτα.',ref:E25+' ενότητες Α και Β.2 · Επιθεώρηση Εργασίας, ανακοίνωση 21/11/2024'}},
+{c:'ypoxr',t:'Ο κύριος ΚΑΔ μου δεν εντάσσεται, αλλά ένα υποκατάστημα έχει ΚΑΔ που εντάσσεται',k:'δευτερεύων καδ υποκατάστημα',
+ r:{no:true,doc:'Δεν απαιτείται. Η εξαίρεση ισχύει για όλη την επιχείρηση, και για τα υποκαταστήματα.',ref:E25+' ενότητα Β.2 · ΥΑ 49758/2022 (όπως ισχύει μετά τις ΥΑ 15441/2026 και 18047/2026)'}},
+{c:'ypoxr',t:'Ο κύριος ΚΑΔ μου εντάσσεται, αλλά έχω υποκαταστήματα ή δραστηριότητες με ΚΑΔ που δεν εντάσσονται',k:'υποκατάστημα πολλαπλές δραστηριότητες ξενοδοχείο εστίαση',
+ r:{doc:'Η κάρτα αφορά όλους τους εργαζομένους της επιχείρησης',who:ME,
+  steps:['Ισχύει για όλους τους εργαζομένους με φυσική παρουσία, ανεξάρτητα από τον ΚΑΔ του υποκαταστήματος.','Ισχύει και όταν στον ίδιο χώρο γίνονται δραστηριότητες που δεν έχουν ενταχθεί.'],
+  warn:'Η παλαιότερη εξαίρεση για τα υποκαταστήματα με ΚΑΔ που δεν είχαν ενταχθεί καταργήθηκε το 2026.',ref:'ΥΑ 49758/2022 Μέρος Α παρ. 2, όπως ισχύει μετά τις ΥΑ 15441/2026 (περ. ζ) και 18047/2026 (περ. η)'}},
+{c:'ypoxr',t:'Ο κύριος ΚΑΔ δεν έχει έσοδα και η πραγματική δραστηριότητα είναι σε δευτερεύοντα ΚΑΔ',k:'μηδενικά έσοδα ε3 δευτερεύων',
+ r:{no:true,doc:'Δεν απαιτείται, όταν ο κύριος ΚΑΔ έχει μηδενικά έσοδα στο Ε3 του τελευταίου έτους και ο δευτερεύων ΚΑΔ, που είναι η πραγματική δραστηριότητα, δεν εντάσσεται.',
+  warn:'Αν ο δευτερεύων ΚΑΔ εντάσσεται, συζητήστε την περίπτωση με τον λογιστή σας.',ref:E25+' ενότητα Β.2'}},
+{c:'ypoxr',t:'Διευθυντικά στελέχη (θέση εποπτείας, διεύθυνσης ή εμπιστοσύνης)',k:'διευθυντής στέλεχος manager',
+ r:{no:true,doc:'Δεν κάνουν σήμανση και δεν δηλώνεται ψηφιακό ωράριο',
+  steps:['Διευθυντικό στέλεχος είναι όποιος: (Α) ασκεί το διευθυντικό δικαίωμα σε άλλους εργαζομένους ή λαμβάνει αυτόνομα αποφάσεις, εκπροσωπεί και δεσμεύει την επιχείρηση, είναι μέλος του ΔΣ ή έχει πάνω από 0,5% των δικαιωμάτων ψήφου, ή (Β) προΐσταται διεύθυνσης ή τμήματος του οργανογράμματος με ουσιώδη λειτουργία και μηνιαίες αποδοχές τουλάχιστον 4 φορές τον νομοθετημένο κατώτατο μισθό, ή (Γ) αμείβεται με τουλάχιστον 6 φορές τον νομοθετημένο κατώτατο μισθό.','Στο ΕΡΓΑΝΗ ΙΙ δηλώνονται με «Ψηφιακή οργάνωση: ΝΑΙ» και «Κάρτα εργασίας: ΝΑΙ», χωρίς ψηφιακό ωράριο και σημάνσεις.','Η ιδιότητα δηλώνεται στο ΕΡΓΑΝΗ ΙΙ με την Ψηφιακή Αναγγελία Έναρξης Εργασίας (ή με Δήλωση Μεταβολής) και πρέπει να προκύπτει και από την ατομική σύμβαση.'],
+  warn:'Αν σε έλεγχο ο εργαζόμενος εργάζεται χωρίς σήμανση και δεν πληροί τις προϋποθέσεις (κριτήρια, όρος στη σύμβαση, σωστή δήλωση στο ΕΡΓΑΝΗ ΙΙ), επιβάλλονται κυρώσεις. Παραδείγματα δίνει η εγκύκλιος 3202/2022.',ref:E25+' ενότητα Β.3 · ΥΑ 90972/2021 Μέρος Β, όπως ισχύει μετά τις ΥΑ 113169/2023 και 24595/2024'}},
+{c:'ypoxr',t:'Ο τίτλος της θέσης (π.χ. chef, υπεύθυνος βάρδιας) αρκεί για διευθυντικό στέλεχος;',k:'chef αρχιμάγειρας υπεύθυνος τίτλος',
+ r:{doc:'Όχι. Ο τίτλος από μόνος του δεν αρκεί',other:'Πρέπει να πληρούνται τα κριτήρια Α, Β ή Γ. Η εγκύκλιος αναφέρει ρητά ότι ο χαρακτηρισμός «αρχιμάγειρας» μπορεί να μην αρκεί. Αλλιώς ο εργαζόμενος σημαίνει κανονικά.',ref:'Εγκύκλιος 3496/2025 ενότητα Γ.5.ΙΙΙ · ΥΑ 90972/2021 Μέρος Β (όπως ισχύει)'}},
+{c:'ypoxr',t:'Μαθητευόμενοι και πρακτική άσκηση (ΕΠΑΛ, ΙΕΚ, ΔΥΠΑ, φοιτητές)',k:'μαθητεία μαθητευόμενος πρακτική άσκηση ασκούμενος φοιτητής σπουδαστής ΙΕΚ ΕΠΑΛ ΕΠΑΣ ΔΥΠΑ',
+ r:{no:true,doc:'Δεν σημαίνουν κάρτα.',
+  steps:['Δεν απασχολούνται με σύμβαση εξαρτημένης εργασίας, αλλά με σύμβαση μαθητείας ή πρακτικής άσκησης.','Δηλώνονται στο ΕΡΓΑΝΗ ΙΙ χωριστά από τους εργαζομένους, με τις δικές τους δηλώσεις, και σε αυτές δεν υπάρχει κάρτα εργασίας.','Η υποχρέωση παραμένει να τηρείται το ωράριο του προγράμματος μαθητείας ή πρακτικής άσκησης.'],
+  warn:'Αν ο ίδιος άνθρωπος προσληφθεί κανονικά ως εργαζόμενος, η κάρτα ενεργοποιείται με την Ψηφιακή Αναγγελία Έναρξης Εργασίας, όπως για κάθε νέα πρόσληψη.',
+  ref:KEND+' άρθρα 136 έως 138 · ΥΑ 40331/2019 άρθρα 2Α και 3'}},
+{c:'ypoxr',t:'Κλάδοι και ειδικότητες που εξαιρούνται',k:'εξαίρεση πετρελαιοειδή ορυχεία ναυπηγεία εργάτες γης αλιεργάτες οικοδομή δικηγόροι αμυντικά ΝΑΤΟ ΕΚΒΑ',
+ r:{no:true,doc:'Εξαιρούνται: πετρελαιοειδή, ορυχεία, ναυπηγεία, εργάτες γης, αλιεργάτες, εργαζόμενοι σε οικοδομοτεχνικά έργα και δικηγόροι με πάγια αντιμισθία.',steps:['Δεν σημαίνουν επίσης οι εργαζόμενοι σε εγκαταστάσεις παραγωγής, κατασκευής ή συναρμολόγησης αμυντικού υλικού με πιστοποιητικό ασφάλειας εγκατάστασης (κανονισμοί ΝΑΤΟ, ΕΚΒΑ), όπου περιορίζεται η χρήση κινητών και δικτύων.'],ref:E25+' ενότητες Β.1 και Δ.4 · Εγκύκλιος 37271/2024'}},
+{c:'ypoxr',t:'Προσλαμβάνω νέο εργαζόμενο σε επιχείρηση που είναι ήδη ενταγμένη',k:'πρόσληψη νέος εργαζόμενος',
+ r:{doc:'Καταχωρίζετε τον εργαζόμενο στην ψηφιακή οργάνωση χρόνου εργασίας και δηλώνετε το ωράριό του',who:ME,when:'Από την πρώτη ημέρα που εργάζεται με φυσική παρουσία.',
+  steps:['Η κάρτα ενεργοποιείται με την Ψηφιακή Αναγγελία Έναρξης Εργασίας στο ΕΡΓΑΝΗ ΙΙ, πριν ξεκινήσει ο εργαζόμενος (για όσους ήδη εργάζονται, με Δήλωση Μεταβολής Στοιχείων Εργασιακής Σχέσης).','Στην αναγγελία δηλώνετε το ωράριο της 1ης ημέρας και την ίδια ημέρα υποβάλλετε τη δήλωση Ψηφιακής Οργάνωσης Χρόνου Εργασίας.','Ο εργαζόμενος σημαίνει κατά την είσοδο και την έξοδο.'],ref:'ΥΑ 40331/2019 Άρθρο 2Α, Β.2 και Γ.2, όπως ισχύει μετά την ΥΑ 32689/2025'}},
+
+/* ===== ΣΗΜΑΝΣΗ ===== */
+{c:'sim',t:'Συνεχές ωράριο',k:'σήμανση χτύπημα κάρτας συνεχές',
+ r:{doc:'2 σημάνσεις: πρώτη είσοδος και τελευταία έξοδος',who:ME,when:'Κατά την πραγματική έναρξη και λήξη της εργασίας.',
+  steps:['Τα ενδιάμεσα «χτυπήματα» (π.χ. στο διάλειμμα) δεν λαμβάνονται υπόψη.'],ref:E25+' ενότητα Γ'}},
+{c:'sim',t:'Σπαστό ωράριο',k:'σπαστό ωράριο δύο βάρδιες',
+ r:{doc:'4 σημάνσεις: είσοδος και έξοδος σε κάθε τμήμα του ωραρίου',who:ME,when:'Στην αρχή και στο τέλος κάθε τμήματος.',ref:E25+' ενότητα Γ'}},
+{c:'sim',t:'Ο εργοδότης θέλει να «χτυπά» την κάρτα για τους εργαζομένους',k:'εργοδότης χτυπά για λογαριασμό',
+ r:{doc:'Απαγορεύεται',other:'Ο εργοδότης δεν σημαίνει για λογαριασμό του εργαζομένου και δεν συμπληρώνει «χτυπήματα» με άλλο τρόπο. Η σήμανση είναι υποχρέωση του εργαζομένου.',ref:E25+' ενότητα Γ'}},
+{c:'sim',t:'Χρόνος προετοιμασίας (αλλαγή ρούχων, μετάβαση στη θέση εργασίας)',k:'προετοιμασία αποδυτήρια στολή 10 λεπτά 30 λεπτά',
+ q:{t:'Σε ποιον κλάδο ή ειδικότητα;',o:[
+  ['Γενικά, σε όλους τους κλάδους',{doc:'Έως 10 λεπτά πριν και 10 λεπτά μετά την εργασία',who:ME,when:'Σήμανση μετά την προετοιμασία στην έναρξη και πριν από την προετοιμασία στην αποχώρηση.',warn:'Ο χρόνος προετοιμασίας δεν είναι χρόνος εργασίας. Αν ο εργαζόμενος βρεθεί να εργάζεται μέσα σε αυτόν, επιβάλλονται κυρώσεις.',ref:E25+' ενότητα Δ.6 · '+KEND+' άρθρο 580 παρ. 2Β'}],
+  ['Βιομηχανία',{doc:'Έως 30 λεπτά πριν και 30 λεπτά μετά την εργασία',who:ME,when:'Σήμανση μετά την προετοιμασία στην έναρξη και πριν από την προετοιμασία στην αποχώρηση.',warn:'Ο χρόνος προετοιμασίας δεν είναι χρόνος εργασίας. Αν ο εργαζόμενος βρεθεί να εργάζεται μέσα σε αυτόν, επιβάλλονται κυρώσεις.',ref:E25+' ενότητα Δ.6 · '+KEND+' άρθρο 580 παρ. 2Β'}],
+  ['Ρεύμα, φυσικό αέριο, ατμός, κλιματισμός',{doc:'Έως 30 λεπτά πριν και 30 λεπτά μετά την εργασία',who:ME,when:'Σήμανση μετά την προετοιμασία στην έναρξη και πριν από την προετοιμασία στην αποχώρηση.',ref:E25+' ενότητα Δ.6 · Εγκύκλιος 26606/2025, πρόσθετες διευκρινίσεις 1'}],
+  ['Προσωπικό χειρουργείου ιατρών ή οδοντιάτρων',{doc:'Έως 30 λεπτά πριν και 30 λεπτά μετά τη βάρδια',who:ME,when:'Σήμανση μετά την προετοιμασία στην έναρξη και πριν από την προετοιμασία στην αποχώρηση.',ref:E25+' ενότητες Δ.6 και Ε.3'}]]}},
+{c:'sim',t:'Ευέλικτη προσέλευση',k:'ευέλικτο ωράριο ευελιξία 120 λεπτά',
+ r:{doc:'Έως 120 λεπτά ημερησίως, με έγγραφη συμφωνία',who:ME,when:'Η αφετηρία είναι η δηλωμένη έναρξη του ωραρίου.',
+  steps:['Παράδειγμα: ωράριο 09:00-17:00 με 30 λεπτά ευελιξία. Προσέλευση από 09:00 έως 09:30 και αποχώρηση από 17:00 έως 17:30, όπως προκύπτει από τη σήμανση.'],
+  warn:'Δεν επιτρέπεται προσέλευση πριν από τη δηλωμένη έναρξη (π.χ. 08:30). Στο προαναγγελτικό σύστημα, σήμανση πριν από την έναρξη χωρίς προηγούμενη αλλαγή ωραρίου είναι αναντιστοιχία και επισύρει κυρώσεις.',ref:E25+' ενότητα Δ.5 · '+KEND+' άρθρο 580 παρ. 2Α'}},
+{c:'sim',t:'Ο εργαζόμενος παραμένει σε κοινόχρηστους χώρους (αποδυτήρια, κυλικείο, γυμναστήριο, αίθουσα ψυχαγωγίας) πριν ή μετά τη βάρδια',k:'κοινόχρηστοι χώροι κυλικείο αποδυτήρια παραμονή γυμναστήριο αίθουσα ψυχαγωγίας',
+ r:{doc:'Επιτρέπεται. Αφορά την εσωτερική οργάνωση και λειτουργία της επιχείρησης.',steps:['Η παραμονή στην επιχείρηση πριν από την έναρξη ή μετά τη λήξη της εργασίας γίνεται νόμιμα, αρκεί ο εργαζόμενος να μην εργάζεται.','Ο εργαζόμενος σημαίνει όταν ξεκινά και όταν τελειώνει πραγματικά την εργασία του.'],warn:'Σε έλεγχο της Επιθεώρησης Εργασίας, το βάρος της απόδειξης ότι οι εργαζόμενοι παραμένουν στην επιχείρηση χωρίς να εργάζονται το φέρει ο εργοδότης.',ref:E25+' ενότητα Γ'}},
+{c:'sim',t:'Ο εργαζόμενος ξέχασε να σημάνει',k:'ξέχασε χτύπημα παράλειψη ορφανό',
+ r:{doc:'Έως 3 μονές σημάνσεις τον μήνα ανά εργαζόμενο γίνονται αποδεκτές',
+  steps:['Μονή σήμανση είναι είσοδος χωρίς έξοδο ή έξοδος χωρίς είσοδο.','Πάνω από 3 τον μήνα από αμέλεια του εργαζομένου, χωρίς δικαιολογία (φύση της εργασίας, ανωτέρα βία), είναι αιτία ελέγχου από την Επιθεώρηση Εργασίας.','Σε έλεγχο, η σήμανση που λείπει χωρίς δικαιολογία τιμωρείται με 3.000 € ανά εργαζόμενο.','Την ευθύνη για τη σωστή χρήση της κάρτας από τον εργαζόμενο την έχει ο εργοδότης.','Ο εργοδότης δεν ορίζει μόνος του την ώρα έναρξης ή λήξης.'],
+  warn:'Απαγορεύεται η μονομερής χρέωση αδειών ή ο συμψηφισμός αποδοχών λόγω κακής χρήσης της κάρτας.',ref:KEND+' άρθρο 580 παρ. 2Γ · ΥΑ 40331/2019 Άρθρο 2Α Γ.5 · '+E25+' ενότητες Γ και Δ («Αποκλίσεις», περ. β.i) · ΥΑ 80016/2022 Παράρτημα VI α/α 3'}},
+{c:'sim',t:'Ο εργαζόμενος αρνείται ή αμελεί συστηματικά να σημαίνει',k:'άρνηση σήμανσης πειθαρχικό κανονισμός',
+ r:{doc:'Αντιμετωπίζεται πειθαρχικά, εφόσον η υποχρέωση σήμανσης προβλέπεται στη σύμβαση ή στον Εσωτερικό Κανονισμό Εργασίας',
+  steps:['Προσθέστε όρο για την υποχρέωση σήμανσης στις συμβάσεις ή στον Κανονισμό Εργασίας.'],ref:E25+' ενότητα Δ («Αποκλίσεις», περ. β) περ. ii · ΑΚ άρθρο 652'}},
+
+{c:'sim',t:'Άδεια, ασθένεια ή ρεπό',k:'άδεια ασθένεια αναρρωτική ρεπό ωροάδεια απουσία',
+ r:{no:true,doc:'Καμία σήμανση την ημέρα που ο εργαζόμενος δεν εργάζεται.',
+  steps:['Το ρεπό φαίνεται ήδη στο δηλωμένο ωράριο, ως εβδομαδιαία ανάπαυση.','Οι άδειες δηλώνονται στο ΕΡΓΑΝΗ ΙΙ μέσα στον επόμενο ημερολογιακό μήνα από τον μήνα που χορηγήθηκαν.','Ωροάδεια: ο εργαζόμενος σημαίνει έξοδο όταν πραγματικά φεύγει και η ωροάδεια δηλώνεται με τις ώρες της.'],
+  ref:E25+' ενότητα Γ · ΥΑ 49758/2022 Μέρος Β, «Άδειες», όπως ισχύει μετά την ΥΑ 32689/2025'}},
+
+/* ===== ΩΡΑΡΙΟ ===== */
+{c:'orario',t:'Προαναγγελτικό ή απολογιστικό σύστημα;',k:'προαναγγελτικό απολογιστικό αλλαγές ωραρίου',
+ q:{t:'Ποιο σύστημα θέλετε;',o:[
+  ['Προαναγγελτικό',{doc:'Κάθε αλλαγή ωραρίου ή υπερωρία δηλώνεται πριν ξεκινήσει',ref:E25+' ενότητα Δ («Αποκλίσεις», περ. α) · '+KEND+' άρθρο 581 παρ. 3'}],
+  ['Απολογιστικό',{doc:'Οι αλλαγές κάθε μήνα δηλώνονται έως το τέλος του επόμενου μήνα',
+   steps:['Δηλώνετε την επιλογή έως την τελευταία ημέρα του τρέχοντος μήνα, για τουλάχιστον έναν ημερολογιακό μήνα.','Πρέπει να υπάρχει αρχικός προγραμματισμός (εβδομάδας ή μήνα), ώστε να υπάρχει δηλωμένο ωράριο.','Παράδειγμα: απολογιστικό από 1η Απριλίου. Δήλωση έως 31 Μαρτίου, καταχώριση των αλλαγών Απριλίου έως 31 Μαΐου.'],
+   warn:'Δεν αλλάζετε σύστημα μέσα στον ίδιο μήνα. Για επιστροφή στο προαναγγελτικό, δηλώνετε πριν από την έναρξη του μήνα. Με απολογιστικό σύστημα μπορείτε να κάνετε προδήλωση για ορισμένα παραρτήματα.',ref:E25+' ενότητα Δ («Αποκλίσεις», περ. α) · '+KEND+' άρθρο 581 παρ. 3'}]]}},
+{c:'orario',t:'Ο εργαζόμενος σημαίνει πριν από την έναρξη ή φεύγει μετά τη λήξη του ωραρίου',k:'υπερωρία αναντιστοιχία νωρίτερα αργότερα',
+ r:{doc:'Αναντιστοιχία με το δηλωμένο ωράριο: επισύρει κυρώσεις',
+  steps:['Αν πρόκειται για υπερωρία ή αλλαγή ωραρίου, τη δηλώνετε: στο προαναγγελτικό πριν ξεκινήσει, στο απολογιστικό μέσα στην προθεσμία του.','Κυρώσεις επιβάλλονται και όταν εργαζόμενος βρεθεί να εργάζεται πριν από την έναρξη του ωραρίου χωρίς σήμανση ή μετά τη σήμανση εξόδου.'],ref:E25+' ενότητα Γ και ενότητα Δ («Αποκλίσεις», περ. α)'}},
+{c:'orario',t:'Η δήλωση έναρξης ή λήξης στο ΕΡΓΑΝΗ ΙΙ',k:'15 λεπτά καθυστέρηση υποβολή api',
+ r:{doc:'Με μέγιστη καθυστέρηση 15 λεπτών',other:'Η υποχρέωση υποβολής βαρύνει τον εργοδότη. Το όριο ισχύει για κάθε τρόπο υποβολής (φόρμα, XML, API, Card Scanner).',ref:E25+' ενότητα Α'}},
+
+{c:'orario',t:'Υπερωρία της τελευταίας στιγμής',k:'υπερωρία έκτακτη παράταση αργότερα μένει',
+ q:{t:'Ποιο σύστημα έχετε για τον τρέχοντα μήνα;',o:[
+  ['Προαναγγελτικό',{doc:'Δηλώνετε την υπερωρία στο ΕΡΓΑΝΗ ΙΙ πριν ξεκινήσει',steps:['Αρκεί η δήλωση να γίνει πριν αρχίσει η υπερωρία.','Ο εργαζόμενος σημαίνει έξοδο όταν πραγματικά τελειώνει.'],warn:'Αν δεν προλάβετε τη δήλωση, η σήμανση μετά τη λήξη του ωραρίου είναι απόκλιση και φέρνει πρόστιμο.',ref:E25+' ενότητα Δ («Αποκλίσεις», περ. α) · '+KEND+' άρθρο 581 παρ. 3'}],
+  ['Απολογιστικό',{doc:'Η υπερωρία γίνεται και καταχωρίζεται έως το τέλος του επόμενου μήνα',steps:['Η σήμανση εξόδου πρέπει να δείχνει την πραγματική ώρα που τελείωσε η δουλειά.'],warn:'Υπερωρία που δεν επιβεβαιώνεται από τη σήμανση: πρόστιμο 10.500 € ανά εργαζόμενο.',ref:E25+' ενότητα Δ («Αποκλίσεις», περ. α) · '+KEND+' άρθρο 581 παρ. 3'}]]}},
+{c:'orario',t:'Αλλαγή βάρδιας ή ανταλλαγή βάρδιας μεταξύ συναδέλφων',k:'αλλαγή βάρδιας ανταλλαγή συνάδελφος πρόγραμμα',
+ r:{doc:'Είναι αλλαγή ωραρίου και δηλώνεται για κάθε εργαζόμενο που αλλάζει',
+  steps:['Προαναγγελτικό: η αλλαγή δηλώνεται πριν πιάσουν τη νέα βάρδια.','Απολογιστικό: καταχωρίζεται έως το τέλος του επόμενου μήνα και η σήμανση πρέπει να ταιριάζει με τη βάρδια που έγινε.'],
+  warn:'Αν η αλλαγή δεν δηλωθεί, η σήμανση στη νέα ώρα εμφανίζεται ως απόκλιση από το ωράριο.',ref:E25+' ενότητα Δ («Αποκλίσεις», περ. α) · ΥΑ 40331/2019 άρθρο 2Α'}},
+{c:'orario',t:'Μερική απασχόληση: αλλαγή ωραρίου ή επιπλέον ώρες',k:'μερική απασχόληση part time τετράωρο επιπλέον ώρες',
+ r:{doc:'Κάθε αλλαγή δηλώνεται πριν ο εργαζόμενος πιάσει δουλειά',
+  steps:['Ισχύει για αλλαγή ωρών, ημερών ή διάρκειας.','Οι ώρες πέρα από το δηλωμένο ωράριο πρέπει να έχουν δηλωθεί, όπως κάθε αλλαγή ωραρίου (ή απολογιστικά, αν έχετε επιλέξει αυτό το σύστημα).'],
+  warn:'Αδήλωτη αλλαγή σε μερικώς απασχολούμενο: πρόστιμο 2.000 € ανά εργαζόμενο, έναντι 600 € σε πλήρως απασχολούμενο.',ref:'ΥΑ 80016/2022 Παράρτημα VI · '+E25+' ενότητα Δ («Αποκλίσεις», περ. α)'}},
+
+/* ===== ΕΚΤΟΣ ΓΡΑΦΕΙΟΥ ===== */
+{c:'ektos',t:'Τηλεργασία',k:'τηλεργασία σπίτι remote',
+ r:{no:true,doc:'Δεν απαιτείται σήμανση τις ημέρες τηλεργασίας, εφόσον έχουν δηλωθεί στο ΕΡΓΑΝΗ ΙΙ',steps:['Αν την ίδια ημέρα έρθει και στο γραφείο, σημαίνει είσοδο και έξοδο για όσο είναι εκεί.'],ref:E25+' ενότητες Γ και Δ.4'}},
+{c:'ektos',t:'Περιοδεύων πωλητής ή εμπορικός αντιπρόσωπος',k:'περιοδεύων πωλητής αντιπρόσωπος πλασιέ εμπορικός επισκέπτης',
+ r:{doc:'Δεν εξαιρείται τελείως από την κάρτα',
+  steps:['Τις ημέρες που γυρίζει πελάτες και δεν περνά από την επιχείρηση, δεν σημαίνει. Τεκμαίρεται το δηλωμένο ωράριο.','Όποια ημέρα έρθει στο κατάστημα, στην αποθήκη ή στην έδρα, έστω και αφού έχει ξεκινήσει τη δουλειά του, σημαίνει είσοδο και έξοδο.'],
+  warn:'Η εξαίρεση ισχύει μόνο για όσο είναι έξω. Μέσα στις εγκαταστάσεις η σήμανση είναι πάντα υποχρεωτική.',ref:'Εγκύκλιος 26606/2025, πρόσθετες διευκρινίσεις 2.Β · Εγκύκλιος 3496/2025 ενότητα Γ.5.ΙΙ.Α · '+E25+' ενότητα Δ.4'}},
+{c:'ektos',t:'Υβριδική εργασία: μέρος της ημέρας από το σπίτι και μέρος στο γραφείο',k:'υβριδικό σπίτι γραφείο',
+ r:{doc:'Σήμανση κατά την είσοδο και την έξοδο από τον χώρο φυσικής παρουσίας',who:ME,
+  steps:['Το ΕΡΓΑΝΗ ΙΙ επιτρέπει πολλαπλό χαρακτηρισμό εργασίας μέσα στην ίδια ημέρα.'],ref:E25+' ενότητα Ε.7'}},
+{c:'ektos',t:'Τεχνικός ή πωλητής που δουλεύει όλη την ημέρα εκτός εγκαταστάσεων',k:'τεχνικός πωλητής εξωτερικός πελάτες',
+ r:{no:true,doc:'Δεν απαιτείται σήμανση τις ημέρες χωρίς φυσική παρουσία στις εγκαταστάσεις. Τεκμαίρεται το δηλωμένο ωράριο.',steps:['Καλό είναι ο εργαζόμενος να έχει μαζί του αντίγραφο της σύμβασής του και του πίνακα προσωπικού, όπου φαίνονται ο εργοδότης, η ειδικότητα και ο τόπος εργασίας, για να αποδείξει σε έλεγχο ότι δικαιολογείται η μη σήμανση.'],warn:OUT,ref:E25+' ενότητες Α και Γ · Εγκύκλιος 37271/2024 ενότητα Δ.4.ΙΙ'}},
+{c:'ektos',t:'Ξεκινά από το γραφείο και μετά πηγαίνει σε πελάτη',k:'γραφείο πελάτης έξοδος',
+ r:{doc:'Σήμανση κατά την είσοδο και κατά την έξοδο από τις εγκαταστάσεις',who:ME,
+  warn:'Αν λείπει σήμανση στην αρχή ή στο τέλος της ημέρας λόγω της φύσης της εργασίας, τεκμαίρεται το δηλωμένο ωράριο και δεν επιβάλλονται κυρώσεις.',ref:E25+' ενότητες Α και Ε.7'}},
+{c:'ektos',t:'Εργαζόμενος που δουλεύει σταθερά σε χώρο άλλης επιχείρησης (shop-in-a-shop, τεχνικός, υπάλληλος ασφαλιστικού πράκτορα)',k:'shop in a shop μόνιμος σταθερός χώρος πελάτη τρίτου αποκλειστική χρήση ασφαλιστικός πράκτορας τεχνικός',
+ r:{doc:'Σήμανση στον τόπο όπου παρέχει σταθερά τις υπηρεσίες του',who:ME,steps:['Ισχύει για εργαζόμενο με σταθερό τόπο εργασίας εκτός των κτιριακών εγκαταστάσεων του εργοδότη, σε χώρο που έχει διατεθεί στον εργοδότη για αποκλειστική χρήση από αυτόν.','Παραδείγματα: πωλητές συγκεκριμένης επιχείρησης που εργάζονται σταθερά σε shop-in-a-shop άλλης επιχείρησης. Τεχνικοί που παρέχουν σταθερά τις υπηρεσίες τους στην έδρα άλλης επιχείρησης, σε χώρο που χρησιμοποιεί αποκλειστικά ο εργοδότης τους. Εργαζόμενοι ασφαλιστικών πρακτόρων που σταθερά ή για μεγάλα χρονικά διαστήματα εργάζονται σε χώρο που έχει μισθώσει ο εργοδότης μέσα στις εγκαταστάσεις άλλων επιχειρήσεων.'],warn:'Η υποχρέωση αυτή ισχύει μόνο όταν ο χώρος διατίθεται αποκλειστικά στον εργοδότη.',ref:E25+' ενότητα Δ.1'}},
+
+/* ===== ΥΠΟΚΑΤΑΣΤΗΜΑΤΑ & ΟΜΙΛΟΙ ===== */
+{c:'polla',t:'Ο εργαζόμενος μετακινείται μεταξύ υποκαταστημάτων (ίδιος ΑΦΜ)',k:'υποκατάστημα μετακίνηση ίδιος αφμ σταθερός τόπος εργασίας',
+ r:{doc:'Τις ημέρες που έρχεται σε εγκαταστάσεις της επιχείρησης: είσοδος εκεί που ξεκινά, έξοδος εκεί που τελειώνει',who:ME,
+  steps:['Παράδειγμα: ξεκινά στο υποκατάστημα Α και τελειώνει στο Β. Σημαίνει είσοδο στο Α και έξοδο στο Β.','Αν λόγω της φύσης της εργασίας του δεν έχει σταθερό τόπο εργασίας και μετακινείται τακτικά (μέσα στην ημέρα, από ημέρα σε ημέρα ή σε τακτά διαστήματα της εβδομάδας), δεν σημαίνει τις ημέρες που εργάζεται εκτός του σταθερού τόπου της επιχείρησης. Τεκμαίρεται το δηλωμένο ωράριο.','Τις ημέρες που έρχεται στις εγκαταστάσεις της επιχείρησης σημαίνει, ακόμη κι αν έχει ήδη ξεκινήσει τη δουλειά του αλλού.'],ref:E25+' ενότητα Δ.2'}},
+{c:'polla',t:'Εργασία σε εταιρείες του ίδιου ομίλου (διαφορετικός ΑΦΜ)',k:'όμιλος διαφορετικός αφμ',
+ r:{doc:'Θεωρείται αλλαγή εργοδότη: πρόσληψη και σήμανση σε κάθε εταιρεία',who:ME,
+  steps:['Άρτιος αριθμός σημάνσεων (είσοδος-έξοδος) σε κάθε εταιρεία.','Παράδειγμα: εργαζόμενος της Αθήνας πηγαίνει αυθημερόν σε εταιρεία του ομίλου στην Πάτρα, με άλλο ΑΦΜ. Απαιτείται πρόσληψη εκεί και σήμανση κατά τη μετάβαση.'],ref:E25+' ενότητες Δ.3 και Ε.7'}},
+{c:'polla',t:'Εργαζόμενος με δύο εργοδότες την ίδια ημέρα',k:'δύο εργοδότες παράλληλη απασχόληση',
+ r:{doc:'Ξεχωριστές σημάνσεις έναρξης και λήξης για κάθε εργοδότη',who:ME,ref:E25+' ενότητες Δ.3 και Ε.2.Β.ΙΙ'}},
+
+/* ===== ΕΡΓΟΛΑΒΟΙ ===== */
+{c:'triton',t:'Εργαζόμενοι εργολάβου (παρόχου υπηρεσιών) σε χώρο πελάτη',k:'εργολάβος πάροχος υπεργολάβος πελάτης',
+ q:{t:'Ο εργολάβος ανήκει σε κλάδο που εντάσσεται;',o:[
+  ['Ναι',{doc:'Οι εργαζόμενοί του σημαίνουν, είτε στις δικές του εγκαταστάσεις είτε στον πελάτη',who:ME,other:'Δεν έχει σημασία αν ο πελάτης εντάσσεται.',ref:E25+' ενότητα Δ.8'}],
+  ['Όχι',{no:true,doc:'Δεν απαιτείται σήμανση.',ref:E25+' ενότητα Δ.8'}]]}},
+
+{c:'triton',t:'Δανεισμός εργαζομένου ή εργαζόμενος μέσω Επιχείρησης Προσωρινής Απασχόλησης (ΕΠΑ)',k:'δανεισμός δανεικός ΕΠΑ προσωρινή απασχόληση έμμεσος τρίτος εργοδότης',
+ q:{t:'Η επιχείρηση όπου δουλεύει στην πράξη (έμμεσος εργοδότης) εντάσσεται με τον κύριο ΚΑΔ της;',o:[
+  ['Ναι',{doc:'Σήμανση στις εγκαταστάσεις του έμμεσου εργοδότη, που έχει και την υποχρέωση εφαρμογής της κάρτας',who:ME,other:'Ο έμμεσος εργοδότης ασκεί το διευθυντικό δικαίωμα: ορίζει τόπο και χρόνο εργασίας και εποπτεύει τον εργαζόμενο.',ref:E25+' ενότητες Δ.7 και Ε.2.Α.ΙΙ'}],
+  ['Όχι',{no:true,doc:'Δεν απαιτείται κάρτα, ακόμη κι αν ο αρχικός εργοδότης ή η ΕΠΑ έχει ενταχθεί.',steps:['Όσο ο εργαζόμενος της ΕΠΑ δουλεύει στην ίδια την ΕΠΑ, ισχύουν οι γενικοί κανόνες.'],ref:E25+' ενότητες Δ.7 και Ε.2.Α'}]]}},
+
+/* ===== ΚΛΑΔΟΙ ===== */
+{c:'kladoi',t:'Εμπόριο: καταστήματα, σούπερ μάρκετ, χονδρεμπόριο',k:'εμπόριο κατάστημα σούπερ μάρκετ λιανικό χονδρικό πωλητής ταμίας αντιπρόσωπος διανομή αποθήκη',
+ q:{t:'Ποιος εργαζόμενος;',o:[
+  ['Πωλητής, ταμίας, αποθηκάριος στο κατάστημα ή στην αποθήκη',{doc:'Σήμανση',who:ME,when:'Λιανικό (ΚΑΔ 47) από 1/1/2024 · χονδρικό (ΚΑΔ 46) από 26/6/2025.',steps:['Αν δουλέψει σε δύο καταστήματα της επιχείρησης την ίδια ημέρα: είσοδος στο πρώτο, έξοδος στο δεύτερο.'],ref:'Εγκύκλιος 26606/2025, πρόσθετες διευκρινίσεις 2.Α · '+E25+' ενότητα Δ.2'}],
+  ['Πωλητής σε σταθερό χώρο μέσα σε άλλο κατάστημα (shop-in-a-shop)',{doc:'Σήμανση στον χώρο αυτόν',who:ME,other:'Ισχύει όταν ο χώρος έχει διατεθεί για αποκλειστική χρήση στον εργοδότη του πωλητή.',ref:'Εγκύκλιος 26606/2025, πρόσθετες διευκρινίσεις 2.Α · Εγκύκλιος 3496/2025 ενότητα Γ.5.ΙΙ.Β · '+E25+' ενότητα Δ.1'}],
+  ['Περιοδεύων πωλητής ή αντιπρόσωπος που γυρίζει πελάτες',{no:true,doc:'Δεν απαιτείται σήμανση τις ημέρες που εργάζεται εκτός και μετακινείται τακτικά. Τεκμαίρεται το δηλωμένο ωράριο.',steps:['Όποια ημέρα περάσει από το κατάστημα, την αποθήκη ή την έδρα, σημαίνει είσοδο και έξοδο.'],warn:OUT,ref:'Εγκύκλιος 26606/2025, πρόσθετες διευκρινίσεις 2.Β'}],
+  ['Οδηγός διανομής',{doc:'Σήμανση όταν ξεκινά και τελειώνει στην αποθήκη ή στο κατάστημα',who:ME,steps:['Σημαίνει είσοδο πριν φύγει με το φορτηγό και έξοδο όταν επιστρέψει.','Τις ημέρες που δουλεύει όλη την ημέρα εκτός, χωρίς να περάσει από τις εγκαταστάσεις, δεν σημαίνει.'],ref:E25+' ενότητες Α και Δ.2'}]]}},
+{c:'kladoi',t:'Εστίαση: εστιατόρια, καφετέριες, μπαρ, ψητοπωλεία',k:'εστίαση εστιατόριο καφετέρια μπαρ ταβέρνα σουβλατζίδικο σερβιτόρος μάγειρας λάντζα delivery διανομέας chef',
+ q:{t:'Ποιος εργαζόμενος;',o:[
+  ['Σερβιτόρος, μάγειρας, λάντζα, μπάρμαν, ταμείο',{doc:'Σήμανση',who:ME,when:'Από 11/9/2024 (πρόστιμα από 1/3/2025).',steps:['Σπαστό ωράριο: 4 σημάνσεις.','Η έξοδος σημαίνεται όταν τελειώνει πραγματικά η δουλειά (π.χ. μετά το κλείσιμο ταμείου και την καθαριότητα), όχι στην ώρα που κλείνει το μαγαζί.'],ref:'Εγκύκλιος 3496/2025 ενότητες Α και Γ'}],
+  ['Διανομέας (delivery) του καταστήματος',{doc:'Σήμανση στο κατάστημα: είσοδος όταν πιάνει βάρδια, έξοδος όταν τη λήγει',who:ME,other:'Οι διανομές ενδιάμεσα δεν χρειάζονται σήμανση, γιατί η βάρδια ξεκινά και τελειώνει στο κατάστημα.',ref:E25+' ενότητες Α και Δ.2'}],
+  ['Chef ή υπεύθυνος βάρδιας',{doc:'Σήμανση, εκτός αν πληροί τα κριτήρια διευθυντικού στελέχους',who:ME,warn:'Ο τίτλος «chef» ή «υπεύθυνος» δεν αρκεί από μόνος του για εξαίρεση.',ref:'Εγκύκλιος 3496/2025 ενότητα Γ.5.ΙΙΙ · ΥΑ 113169/2023'}]]}},
+{c:'kladoi',t:'Ξενοδοχεία, ενοικιαζόμενα δωμάτια, τουριστικά καταλύματα',k:'ξενοδοχείο ενοικιαζόμενα δωμάτια κατάλυμα ρεσεψιόν καμαριέρα εποχικός σεζόν',
+ r:{doc:'Σήμανση για όλο το προσωπικό στο κατάλυμα',who:ME,when:'Από 11/9/2024 (πρόστιμα από 1/3/2025).',
+  steps:['Ρεσεψιόν, όροφοι, κουζίνα, εστιατόριο, μπαρ, συντήρηση: όλοι σημαίνουν.','Εποχικό προσωπικό: η κάρτα πρέπει να είναι ενεργή από την πρώτη ημέρα εργασίας κάθε σεζόν.','Ενοικιαζόμενα δωμάτια και τουριστικά καταλύματα (ΚΑΔ 55.20) εντάσσονται όπως τα ξενοδοχεία.'],ref:'Εγκύκλιος 3496/2025 · ΥΑ 44485/2024 · ΥΑ 15441/2026 (ΚΑΔ 55)'}},
+{c:'kladoi',t:'Βιομηχανία και παραγωγή: φούρνοι, ζαχαροπλαστεία, εργαστήρια',k:'βιομηχανία εργοστάσιο φούρνος αρτοποιείο ζαχαροπλαστείο εργαστήριο παραγωγή ξυλουργείο',
+ r:{doc:'Σήμανση',who:ME,when:'Από 1/1/2024 (πρόστιμα από 1/7/2024).',
+  steps:['Αφορά κάθε κύριο ΚΑΔ 10 έως 33, άρα και αρτοποιεία, εργαστήρια ζαχαροπλαστικής, τυροκομεία, ξυλουργεία, μεταλλικές κατασκευές.','Δεν εντάσσονται οι ΚΑΔ 19, 30.11, 30.12 και 33.15.','Χρόνος προετοιμασίας (στολή, εξοπλισμός ασφαλείας, μετάβαση στη θέση) έως 30 λεπτά πριν και 30 λεπτά μετά τη βάρδια.'],ref:'Εγκύκλιος 37271/2024 ενότητες Β.1 και Δ.5.ΙΙ · '+KEND+' άρθρο 580 παρ. 2Β · ΥΑ 15441/2026'}},
+{c:'kladoi',t:'Μεταφορικές, courier, ταξί, λεωφορεία',k:'μεταφορική μεταφορές φορτηγό courier ταχυμεταφορές ταξί λεωφορείο ΚΤΕΛ πρακτορείο',
+ r:{no:true,doc:'Δεν έχουν ενταχθεί. Οι μεταφορές (ΚΑΔ 49, 50, 51) και οι ταχυδρομικές και ταχυμεταφορικές υπηρεσίες (ΚΑΔ 53) δεν περιλαμβάνονται στους κλάδους της κάρτας.',
+  steps:['Εξαιρέσεις: η αποθήκευση (ΚΑΔ 52.1) από 29/6/2026 και η διαμεσολάβηση μεταφοράς επιβατών (ΚΑΔ 52.32).','Οι οδηγοί που δουλεύουν σε ενταγμένη επιχείρηση (π.χ. χονδρεμπόριο, βιομηχανία) ακολουθούν τους κανόνες της επιχείρησής τους.','Ελέγξτε τον ΚΑΔ σας στην καρτέλα «ΚΑΔ & ημερομηνίες».'],ref:'ΥΑ 49758/2022 Μέρος Α, όπως ισχύει μετά τις ΥΑ 15441/2026 και 18047/2026'}},
+{c:'kladoi',t:'Καθαρισμός, υπηρεσίες κτιρίων και τοπίου',k:'καθαρισμός καθαρίστρια κτίρια κήποι',
+ r:{doc:'Σήμανση σε κάθε τόπο όπου παρέχεται η υπηρεσία',who:ME,
+  steps:['Ως «εγκατάσταση» θεωρείται κάθε χώρος όπου εργάζονται.','Σε δύο ή περισσότερα σημεία την ίδια ημέρα: είσοδος εκεί που ξεκινά η εργασία και έξοδος εκεί που ολοκληρώνεται.','Η πρώτη ή η τελευταία σήμανση μπορεί να γίνει στην έδρα, αν η εργασία ξεκινά ή τελειώνει εκεί.'],ref:E25+' ενότητα Ε.2'}},
+{c:'kladoi',t:'Ιατρεία, κλινικές, διαγνωστικά κέντρα',k:'ιατρείο κλινική γιατρός οδοντίατρος νοσηλευτής ασθενοφόρο',
+ q:{t:'Ποιος εργαζόμενος;',o:[
+  ['Γραμματεία, νοσηλευτικό προσωπικό, καθαριότητα ιατρείου',{doc:'Σήμανση',who:ME,ref:E25+' ενότητα Ε.3'}],
+  ['Ιατρός ή οδοντίατρος (η επιχείρηση έχει κύρια δραστηριότητα ιατρική ή οδοντιατρική)',{no:true,doc:'Δεν απαιτείται σήμανση.',ref:E25+' ενότητα Ε.3'}],
+  ['Διασώστες, τραυματιοφορείς, οδηγοί και πληρώματα ασθενοφόρου',{no:true,doc:'Δεν απαιτείται σήμανση, ούτε μέσα ούτε έξω από τις εγκαταστάσεις.',warn:'Εξαίρεση: οι τραυματιοφορείς που δουλεύουν στο χειρουργείο σημαίνουν κανονικά, όπως όλο το προσωπικό χειρουργείου.',ref:E25+' ενότητες Ε.3.Β και Ε.3.Δ'}],
+  ['Νοσηλευτές, μαίες, φυσικοθεραπευτές με συχνές μετακινήσεις',{no:true,doc:'Δεν απαιτείται σήμανση όταν εργάζονται εκτός εγκαταστάσεων.',warn:OUT,ref:E25+' ενότητα Ε.3'}],
+  ['Προσωπικό χειρουργείου',{doc:'Σήμανση, με χρόνο προετοιμασίας έως 30 λεπτά πριν και 30 λεπτά μετά τη βάρδια',who:ME,ref:E25+' ενότητα Ε.3.Δ'}]]}},
+{c:'kladoi',t:'Κομμωτήρια, κέντρα αισθητικής, γραφεία κηδειών',k:'κομμωτήριο κουρείο αισθητική κηδείες',
+ r:{doc:'Σήμανση μέσα στις εγκαταστάσεις, όχι έξω από αυτές',who:ME,
+  steps:['Κομμωτές, κουρείς και αισθητικοί που πηγαίνουν σε σπίτια, γάμους ή εκδηλώσεις δεν σημαίνουν για τον χρόνο εκτός καταστήματος. Αν η ημέρα ξεκινά στο κατάστημα, σημαίνουν είσοδο κατά την άφιξη και έξοδο όταν φεύγουν.','Γραφεία κηδειών: δεν απαιτείται σήμανση όταν οι εργαζόμενοι βρίσκονται σε νοσοκομεία, ληξιαρχεία, κοιμητήρια και αποτεφρωτήρια.','Καθαριστήρια, ιαματικά λουτρά και λοιπές προσωπικές υπηρεσίες: γενικοί κανόνες.','Μέσα στις εγκαταστάσεις η σήμανση είναι υποχρεωτική, ακόμη και για λίγη παραμονή.'],ref:E25+' ενότητα Ε.4'}},
+{c:'kladoi',t:'Τηλεπικοινωνίες (ΚΑΔ 61): τεχνικοί δικτύων, πωλητές, εκπαιδευτές, οδηγοί',k:'τηλεπικοινωνίες τεχνικοί δίκτυα account manager πωλητής εκπαιδευτής',
+ r:{no:true,doc:'Δεν απαιτείται σήμανση όταν εργάζονται εκτός εγκαταστάσεων και δεν έχουν σταθερό τόπο εργασίας.',steps:['Αφορά όσους μετακινούνται σε δίκτυα, σταθμούς ή πελάτες: τεχνικούς και μηχανικούς δικτύων, πωλητές και account managers, εκπαιδευτές, οδηγούς.','Το προσωπικό γραφείων, καταστημάτων και τηλεφωνικής εξυπηρέτησης σημαίνει κανονικά.','Η πληροφορική (ΚΑΔ 62 και 63) δεν έχει ενταχθεί: ο Πίνακας 8 περιλαμβάνει μόνο ΚΑΔ 61.'],warn:OUT,ref:E25+' ενότητα Ε.1 · ΥΑ 15441/2026 Πίνακας 8'}},
+{c:'kladoi',t:'Ύδρευση, λύματα, απόβλητα: συνεργεία δικτύων, απορριμματοφόρα',k:'ύδρευση λύματα απορριμματοφόρο ανακύκλωση',
+ r:{no:true,doc:'Δεν απαιτείται σήμανση εκτός εγκαταστάσεων για το προσωπικό που μετακινείται τακτικά.',steps:['Αν το πλήρωμα ξεκινά και τελειώνει την ημέρα στο αμαξοστάσιο ή στην έδρα, σημαίνει είσοδο κατά την αναχώρηση και έξοδο κατά την επιστροφή.','Όσοι δουλεύουν σταθερά σε μονάδα (επεξεργασία νερού ή λυμάτων, διαλογή, ανακύκλωση) σημαίνουν κανονικά.'],warn:OUT,ref:E25+' ενότητες Α, Δ.2 και Ε.5'}},
+{c:'kladoi',t:'Διαφήμιση, έρευνα αγοράς: ερευνητές πεδίου, εκδηλώσεις, παραγωγές',k:'διαφήμιση έρευνα αγοράς εκδηλώσεις παραγωγή βίντεο',
+ r:{no:true,doc:'Δεν απαιτείται σήμανση εκτός εγκαταστάσεων.',warn:OUT,ref:E25+' ενότητα Ε.8'}},
+{c:'kladoi',t:'Συνέδρια και εκθέσεις: τεχνικοί ήχου, εικόνας, περιπτέρων',k:'συνέδρια εκθέσεις τεχνικοί ήχου περίπτερα',
+ r:{no:true,doc:'Δεν απαιτείται σήμανση στις περιόδους οργάνωσης, όταν εργάζονται συνεχόμενες ημέρες στον χώρο της εκδήλωσης ή μετακινούνται μεταξύ χώρων την ίδια ημέρα.',steps:['Τις ημέρες που δουλεύουν στο γραφείο της εταιρείας σημαίνουν κανονικά.','Τηλεφωνικά κέντρα και υποστήριξη γραφείου (ίδιος Πίνακας 16): γενικοί κανόνες. Οι ημέρες τηλεργασίας δηλώνονται και δεν σημαίνονται.'],ref:E25+' ενότητες Δ.4 και Ε.9'}},
+{c:'kladoi',t:'Εταιρείες φύλαξης (security)',k:'security φύλαξη φύλακας',
+ r:{doc:'Σήμανση οπουδήποτε παρέχεται η υπηρεσία φύλαξης',who:ME,steps:['Η σήμανση γίνεται στις εγκαταστάσεις της εταιρείας ή στον χώρο του πελάτη όπου γίνεται η φύλαξη.'],other:'Οι σημάνσεις μπορούν να υποβληθούν στο ΕΡΓΑΝΗ ΙΙ έως τις 23:59 της ίδιας ημέρας.',ref:'Εγκύκλιος 37271/2024 ενότητα Δ.5.Ι'}},
+{c:'kladoi',t:'Catering και τροφοδοσία εκδηλώσεων',k:'catering τροφοδοσία εκδηλώσεις',
+ r:{doc:'Σήμανση οπουδήποτε παρέχεται η υπηρεσία',who:ME,steps:['Στις εγκαταστάσεις της επιχείρησης ή σε οποιονδήποτε άλλο χώρο, επαγγελματικό ή ιδιωτικό, όπου γίνεται η εκδήλωση.'],ref:'Εγκύκλιος 3496/2025 ενότητα Γ.6'}},
+{c:'kladoi',t:'Ομαδάρχες και κοινοτάρχες παιδικών κατασκηνώσεων',k:'κατασκήνωση ομαδάρχης κοινοτάρχης',
+ r:{doc:'Σήμανση μόνο για τις ώρες του δηλωμένου ωραρίου',who:ME,steps:['2 σημάνσεις σε συνεχές ωράριο, 4 σε σπαστό.','Δεν σημαίνουν στις ώρες απλής ετοιμότητας (μεσημέρι, βράδυ), που δεν είναι χρόνος εργασίας.'],ref:'Εγκύκλιος 3496/2025 ενότητα Γ.8'}},
+{c:'kladoi',t:'Ενέργεια: τεχνικοί δικτύων, σταθμών, πάρκων',k:'ενέργεια ρεύμα δίκτυα τεχνικοί φωτοβολταϊκά αιολικά',
+ r:{no:true,doc:'Δεν απαιτείται σήμανση τις ημέρες που εργάζονται εκτός εγκαταστάσεων και μετακινούνται τακτικά.',steps:['Χρόνος προετοιμασίας έως 30 λεπτά πριν και 30 λεπτά μετά, όπως στη βιομηχανία.'],warn:OUT,ref:'Εγκύκλιος 26606/2025, πρόσθετες διευκρινίσεις 1.Β'}},
+{c:'kladoi',t:'Τράπεζες και ασφαλιστικές: relationship managers, ασφαλιστικοί πράκτορες, γιατροί',k:'τράπεζα ασφαλιστική πράκτορας relationship manager γιατρός',
+ q:{t:'Ποιος εργαζόμενος;',o:[
+  ['Relationship manager, ασφαλιστικός πράκτορας, μεσίτης ασφαλίσεων',{no:true,doc:'Δεν απαιτείται σήμανση τις ημέρες που εργάζονται εκτός εγκαταστάσεων και μετακινούνται τακτικά.',steps:['Εξαίρεση: οι εργαζόμενοι ασφαλιστικών πρακτόρων που σταθερά ή για μεγάλα χρονικά διαστήματα εργάζονται σε χώρο που έχει μισθώσει ο εργοδότης μέσα στις εγκαταστάσεις άλλων επιχειρήσεων σημαίνουν στον χώρο αυτόν.'],warn:OUT,ref:'Εγκύκλιος 26606/2025, πρόσθετες διευκρινίσεις 3.Β · '+E25+' ενότητα Δ.1'}],
+  ['Γιατρός της επιχείρησης',{no:true,doc:'Δεν απαιτείται σήμανση.',ref:'Εγκύκλιος 26606/2025, πρόσθετες διευκρινίσεις 3.Γ'}]]}},
+{c:'kladoi',t:'Ταξιδιωτικά γραφεία, ενοικίαση αυτοκινήτων: ξεναγοί, συνοδοί, οδηγοί',k:'ξεναγός tour leader συνοδός ενοικίαση αυτοκινήτων',
+ r:{no:true,doc:'Δεν απαιτείται σήμανση τις ημέρες που εργάζονται εκτός εγκαταστάσεων ή στο εξωτερικό.',warn:OUT,ref:'Εγκύκλιος 26606/2025, πρόσθετες διευκρινίσεις 4.Β'}},
+{c:'kladoi',t:'Αποθήκες, logistics, επισκευές, τυχερά παίγνια',k:'αποθήκη logistics συνεργείο επισκευή στοίχημα καζίνο πρακτορείο τεχνικός',
+ r:{doc:'Ισχύουν οι γενικοί κανόνες σήμανσης',who:ME,steps:['Αποθήκες: όποιος δουλεύει σε δύο αποθήκες την ίδια ημέρα σημαίνει είσοδο στην πρώτη και έξοδο στη δεύτερη.','Επισκευές: ο τεχνικός που δουλεύει όλη την ημέρα σε πελάτες δεν σημαίνει εκείνη την ημέρα. Αν περάσει από το συνεργείο, σημαίνει είσοδο και έξοδο.','Τυχερά παίγνια: ισχύουν οι γενικοί κανόνες, χωρίς ειδικές εξαιρέσεις.'],ref:E25+' ενότητες Γ, Δ.2, Ε.6, Ε.10 και Ε.11'}},
+
+/* ===== ΛΑΘΗ & ΠΡΟΣΤΙΜΑ ===== */
+{c:'lathi',t:'Τι ελέγχουμε κάθε μήνα πριν έρθει έλεγχος',k:'μηνιαίος έλεγχος μονές σημάνσεις εκπρόθεσμες αναντιστοιχίες',
+ r:{doc:'Πέντε σημεία που βλέπουμε κάθε μήνα στο ΕΡΓΑΝΗ ΙΙ',
+  steps:['Μονές σημάνσεις (είσοδος χωρίς έξοδο ή το αντίστροφο): γίνονται αποδεκτές έως 3 τον μήνα ανά εργαζόμενο. Πάνω από 3 από αμέλεια είναι αιτία ελέγχου.','Σημάνσεις πριν από την έναρξη ή μετά τη λήξη του δηλωμένου ωραρίου, χωρίς δηλωμένη αλλαγή ή υπερωρία.','Σημάνσεις που έφτασαν στο ΕΡΓΑΝΗ ΙΙ μετά από 15 λεπτά χωρίς ειδοποίηση της Επιθεώρησης Εργασίας.','Κάθε νέα πρόσληψη ξεκίνησε με ενεργή κάρτα.','Απολογιστικό σύστημα: οι αλλαγές ωραρίου και οι υπερωρίες του μήνα καταχωρίστηκαν έως το τέλος του επόμενου μήνα.'],
+  warn:'Σήμανση που ξεχάστηκε δεν τη συμπληρώνει ποτέ ο εργοδότης ή το λογιστήριο.',ref:KEND+' άρθρο 580 παρ. 2Γ · '+E25+' ενότητες Β και Δ · ΥΑ 40331/2019 άρθρο 2Α'}},
+{c:'lathi',t:'Βλάβη συστήματος, ρεύματος ή internet: η δήλωση δεν έγινε μέσα σε 15 λεπτά',k:'βλάβη internet ρεύμα ανωτέρα βία επιθεώρηση',
+ r:{doc:'Ειδοποιείτε την Επιθεώρηση Εργασίας το ίδιο 24ωρο και κάνετε εκπρόθεσμη δήλωση',
+  steps:['Ειδοποιείτε την αρμόδια Επιθεώρηση Εργασίας με κάθε πρόσφορο μέσο (email, SMS) για την έναρξη του προβλήματος, αμέσως και όχι αργότερα από το ίδιο 24ωρο της εργάσιμης ημέρας.','Ειδοποιείτε ξανά μόλις λήξει το πρόβλημα.','Κάνετε την εκπρόθεσμη δήλωση στο ΕΡΓΑΝΗ ΙΙ και, όπου γίνεται, στέλνετε τα στοιχεία του συστήματος μέτρησης για την περίοδο.'],
+  warn:'Η εκπρόθεσμη δήλωση επιτρέπεται μόνο σε ανωτέρα βία ή αντικειμενική αδυναμία που δεν οφείλεται στον εργοδότη. Επιτρέπεται μόνο για: πρόβλημα στα συστήματα του εργοδότη, στην ηλεκτροδότηση ή στις τηλεπικοινωνίες, ή στη σύνδεση με το ΕΡΓΑΝΗ ΙΙ. Η παράλειψη της ειδοποίησης είναι αυτοτελής παράβαση πολύ υψηλής σοβαρότητας.',ref:E25+' ενότητα Δ («Αποκλίσεις», περ. β) περ. iii · ΥΑ 80016/2022 Παράρτημα V α/α 2 και 3'}},
+{c:'lathi',t:'Πρόστιμα της Επιθεώρησης Εργασίας',k:'πρόστιμο 10500 3000 2000 κυρώσεις διακοπή λειτουργίας',
+ q:{t:'Τι είδους παράβαση;',o:[
+  ['Ανά εργαζόμενο (κάρτα, σημάνσεις, ωράριο)',{doc:'Πρόστιμο ανά θιγόμενο εργαζόμενο',
+   steps:['Μη ενεργοποίηση ψηφιακής κάρτας εργαζομένου: 10.500 €.','Σημάνσεις που αποκλίνουν από την πραγματική έναρξη ή λήξη: 3.000 €.','Μη υποβολή σήμανσης για την πραγματική έναρξη ή λήξη, χωρίς δικαιολογία: 3.000 €.','Ευέλικτο ωράριο χωρίς ενεργοποιημένη ευέλικτη προσέλευση και κάρτα: 2.000 €.','Μη τήρηση των στοιχείων του συστήματος μέτρησης (υποχρέωση τήρησης 5 ετών), όταν εμποδίζεται ο έλεγχος σε εργατική διαφορά: 4.000 €.','Δήλωση Μεταβολής Στοιχείων Εργασιακής Σχέσης που δεν υποβλήθηκε πριν από τη μεταβολή: 2.000 €.','Αλλαγή στην οργάνωση χρόνου εργασίας που δεν δηλώθηκε πριν ξεκινήσει: 2.000 € (μερική απασχόληση) ή 600 € (πλήρης).','Απολογιστικό σύστημα: αλλαγή ωραρίου ή υπερωρία που δεν ταυτοποιείται από τη σήμανση: 10.500 €.'],
+   warn:'Αν η μη ενεργοποίηση κάρτας διαπιστωθεί σε 3 ελέγχους μέσα σε 12 μήνες, επιβάλλεται και προσωρινή διακοπή λειτουργίας της επιχείρησης για 15 ημέρες.',ref:'ΥΑ 80016/2022 Παράρτημα VI · '+KEND+' άρθρο 580 παρ. 4 και άρθρο 581 παρ. 3'}],
+  ['Γενική παράβαση της επιχείρησης (σύστημα, ειδοποιήσεις, απογραφή)',{doc:'Πολύ υψηλής σοβαρότητας: από 1.800 € έως 8.000 €, ανάλογα με το προσωπικό στον τόπο του ελέγχου',
+   steps:['Δεν υπάρχει ή δεν λειτουργεί σύστημα μέτρησης χρόνου εργασίας συνδεδεμένο με το ΕΡΓΑΝΗ ΙΙ.','Δεν ειδοποιήθηκε η Επιθεώρηση Εργασίας για την έναρξη ή τη λήξη βλάβης.','Δεν έγινε η απογραφή στην ψηφιακή οργάνωση χρόνου εργασίας ή δεν υποβλήθηκε δήλωση «Οργάνωσης Χρόνου Εργασίας».','Κλίμακα: 1-10 άτομα 1.800 €, 11-20 άτομα 2.000 €, 21-50 άτομα 3.000 €, 51-150 άτομα 4.000 €, 151-250 άτομα 6.000 €, 251 και άνω 8.000 €.'],
+   ref:'ΥΑ 80016/2022 άρθρο 2 Α και Παράρτημα V'}]]}}
+];
+
+
+/* ---------- Καταχώριση & απόδοση ---------- */
+const catName={};CATS.forEach(c=>catName[c[0]]=c);
+C.forEach((x,i)=>x.id='p'+(i+1));
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ς/g,'σ');
+let curCat='all';
+$('#q').addEventListener('input',()=>{if($('#q').value.trim())curCat='all';renderList()});
+function renderList(){
+  const q=norm($('#q').value.trim()),words=q.split(/\s+/).filter(Boolean);
+  const L=$('#list');
+  if(!words.length&&curCat==='all'){
+    L.innerHTML='<div class="catgrid">'+CATS.map(c=>'<button class="cat-t" type="button" data-c="'+c[0]+'"><span class="ci" aria-hidden="true">'+c[1]+'</span><b>'+esc(c[2])+'</b><small>'+C.filter(x=>x.c===c[0]).length+' περιπτώσεις</small><span class="go" aria-hidden="true">→</span></button>').join('')+'</div>';
+    $('#empty').hidden=true;return}
+  let html=curCat!=='all'?'<div class="crumb"><button type="button" data-back>← Όλες οι κατηγορίες</button><b>'+catName[curCat][1]+' '+esc(catName[curCat][2])+'</b></div>':'',n=0;
+  CATS.forEach(cat=>{
+    if(curCat!=='all'&&curCat!==cat[0])return;
+    const items=C.filter(x=>x.c===cat[0]&&words.every(w=>norm(x.t+' '+x.k+' '+cat[2]).includes(w)));
+    if(!items.length)return;n+=items.length;
+    html+='<div class="grp"><h2><i>'+cat[1]+'</i>'+esc(cat[2])+'</h2><div class="cards">'+items.map(x=>'<button class="card" type="button" data-id="'+x.id+'"><span class="n">'+x.id.slice(1)+'</span><span>'+esc(x.t)+'</span></button>').join('')+'</div></div>';
+  });
+  L.innerHTML=html;L.classList.toggle('one',curCat!=='all');$('#empty').hidden=n>0;
+}
+$('#list').addEventListener('click',e=>{
+  const t=e.target.closest('.cat-t');if(t){curCat=t.dataset.c;renderList();$('#list').scrollIntoView({behavior:'smooth',block:'nearest'});return}
+  if(e.target.closest('[data-back]')){curCat='all';renderList();return}
+  const b=e.target.closest('.card');if(b)openCase(b.dataset.id)});
+
+const dlg=$('#dlg');
+function ansHTML(r){
+  const rows=[];
+  if(r.who)rows.push(['Ποιος σημαίνει',r.who]);
+  if(r.when)rows.push(['Πότε',r.when]);
+  if(r.other)rows.push(['Ο εργοδότης',r.other]);
+  let h='<div class="ans'+(r.no?' none':'')+'"><div class="ans-h"><small>'+(r.no?'✓ Δεν απαιτείται σήμανση':'🕒 Τι ισχύει')+'</small><b>'+esc(r.doc)+'</b></div><div class="ans-b">';
+  if(r.flow)h+='<div class="flow" aria-label="Διαδρομή"><span class="bx">'+esc(r.flow[0])+'</span><span class="ar">→ '+esc(r.flow[1])+' →</span><span class="bx">'+esc(r.flow[2])+'</span></div>';
+  rows.filter(x=>x[1]&&x[1]!=='–').forEach(x=>h+='<div class="row"><span>'+x[0]+'</span><div>'+esc(x[1])+'</div></div>');
+  if(r.steps)h+='<div class="row"><span>Βήμα-βήμα</span><ol class="steps">'+r.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol></div>';
+  if(r.warn)h+='<div class="warn">⚠️ '+esc(r.warn)+'</div>';
+  if(r.ref)h+='<div class="ref">Πού το λέει: '+esc(r.ref)+'</div>';
+  return h+'</div></div>';
+}
+function openCase(id,push){
+  const x=C.find(c=>c.id===id);if(!x)return;
+  const cat=catName[x.c];
+  $('#dlgC').textContent=cat[1]+' '+cat[2]+' · Περίπτωση '+id.slice(1);
+  $('#dlgT').textContent=x.t;
+  const b=$('#dlgB');
+  if(x.r){b.innerHTML=ansHTML(x.r)+foot()}
+  else{
+    b.innerHTML='<div class="q"><p>'+esc(x.q.t)+'</p><div class="opts">'+x.q.o.map((o,i)=>'<button class="opt" type="button" data-i="'+i+'" aria-pressed="false">'+esc(o[0])+'</button>').join('')+'</div></div><div id="res"></div>'+foot();
+    b.querySelector('.opts').addEventListener('click',e=>{const o=e.target.closest('.opt');if(!o)return;
+      b.querySelectorAll('.opt').forEach(z=>z.setAttribute('aria-pressed',z===o));
+      $('#res').innerHTML=ansHTML(x.q.o[+o.dataset.i][1]);$('#res').scrollIntoView({behavior:'smooth',block:'nearest'})});
+  }
+  if(push!==false)history.replaceState(null,'','#'+id);
+  if(!dlg.open)dlg.showModal();
+  b.scrollTop=0;
+}
+function foot(){return '<div class="dlg-f"><button class="btn p" type="button" data-a="copy">🔗 Αντιγραφή συνδέσμου</button><button class="btn" type="button" data-a="print">🖨️ Εκτύπωση</button></div>'}
+$('#dlgB').addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;
+  if(a.dataset.a==='print')window.print();
+  else{const u=location.href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{a.textContent='✓ Αντιγράφηκε'},()=>{prompt('Αντιγράψτε τον σύνδεσμο:',u)})}});
+$('#dlgX').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('close',()=>{if(/^#p\d+$/.test(location.hash))history.replaceState(null,'',location.pathname)});
+
+/* ---------- Καρτέλες ---------- */
+const tabs=document.querySelectorAll('.tab');
+function goTab(t){tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!==t)}
+tabs.forEach(b=>b.addEventListener('click',()=>{goTab(b.dataset.t);history.replaceState(null,'','#'+b.dataset.t)}));
+
+/* ---------- Λίστα ετοιμότητας ---------- */
+const CHK=['Ελέγξαμε τον κύριο ΚΑΔ και την ημερομηνία ένταξης του κλάδου μας.','Καταχωρίσαμε όλους τους εργαζομένους στην ψηφιακή οργάνωση χρόνου εργασίας στο ΕΡΓΑΝΗ ΙΙ. (Γίνεται από τον Λογιστή)','Δηλώσαμε το ωράριο κάθε εργαζομένου. (Γίνεται από τον Λογιστή)','Επιλέξαμε σύστημα: προαναγγελτικό ή απολογιστικό. (Γίνεται από τον Λογιστή, εφόσον το ζητήσει ο εργοδότης)','Ορίσαμε τον τρόπο σήμανσης (εφαρμογή, κάρτες ή συσκευή) και τον δοκιμάσαμε.','Ελέγξαμε ότι οι σημάνσεις φτάνουν στο ΕΡΓΑΝΗ ΙΙ μέσα σε 15 λεπτά.','Δηλώσαμε τα διευθυντικά στελέχη, με αντίστοιχο όρο στη σύμβασή τους. (Γίνεται από τον Λογιστή, εφόσον το ζητήσει ο εργοδότης)','Δηλώσαμε τις ημέρες τηλεργασίας. (Γίνεται από τον Λογιστή, εφόσον το ζητήσει ο εργοδότης)','Συμφωνήσαμε εγγράφως την ευέλικτη προσέλευση, όπου εφαρμόζεται. (Γίνεται από τον Λογιστή, εφόσον το ζητήσει ο εργοδότης)','Βάλαμε την υποχρέωση σήμανσης στις συμβάσεις ή στον Κανονισμό Εργασίας.','Ορίσαμε ποιος ειδοποιεί την Επιθεώρηση Εργασίας σε βλάβη (έναρξη και λήξη). (Ο εργοδότης ή κάποιος υπεύθυνος τμήματος)','Κρατάμε τα στοιχεία του συστήματος μέτρησης για τουλάχιστον 5 έτη.'];
+let saved={};try{saved=JSON.parse(localStorage.getItem('acbo-karta-check')||'{}')}catch(e){}
+$('#check').innerHTML=CHK.map((t,i)=>'<li><input type="checkbox" id="ck'+i+'"'+(saved[i]?' checked':'')+'><label for="ck'+i+'">'+esc(t)+'</label></li>').join('');
+$('#check').addEventListener('change',e=>{const m=e.target.id.match(/ck(\d+)/);if(!m)return;saved[m[1]]=e.target.checked;try{localStorage.setItem('acbo-karta-check',JSON.stringify(saved))}catch(err){}});
+
+/* ---------- Ερωτήσεις ---------- */
+const FAQ=[
+['Τι είναι η Ψηφιακή Κάρτα Εργασίας;','Είναι η ψηφιακή καταγραφή της ώρας που ο εργαζόμενος ξεκινά και τελειώνει την εργασία του στις εγκαταστάσεις της επιχείρησης. Η σήμανση διαβιβάζεται στο ΕΡΓΑΝΗ ΙΙ και, μαζί με το δηλωμένο ωράριο, δείχνει την πραγματική απασχόληση.'],
+['Με αφορά αν έχω λίγους εργαζομένους;','Το μέγεθος δεν παίζει ρόλο. Κρίνεται από τον κύριο ΚΑΔ της επιχείρησης. Αν ο κλάδος σας έχει ενταχθεί, η κάρτα αφορά όλους τους εργαζομένους με φυσική παρουσία.'],
+['Μπορώ να ενταχθώ προαιρετικά;','Όχι. Δεν υπάρχει προαιρετική ένταξη στον μηχανισμό.'],
+['Ποιος κάνει τη σήμανση;','Ο ίδιος ο εργαζόμενος. Ο εργοδότης δεν επιτρέπεται να σημαίνει για λογαριασμό του ούτε να συμπληρώνει «χτυπήματα» με άλλο τρόπο. Ο εργοδότης ευθύνεται όμως για την ορθή εφαρμογή και για την υποβολή στο ΕΡΓΑΝΗ ΙΙ.'],
+['Μέσα σε πόσο χρόνο πρέπει να φτάσει η σήμανση στο ΕΡΓΑΝΗ ΙΙ;','Με μέγιστη καθυστέρηση 15 λεπτών, για κάθε τρόπο υποβολής (φόρμα, XML, API, Card Scanner).'],
+['Πόσες σημάνσεις κάνει ο εργαζόμενος την ημέρα;','Πάντα άρτιο αριθμό: 0 σε τηλεργασία ή όταν δεν εργάζεται στις εγκαταστάσεις, 2 σε συνεχές ωράριο και 4 σε σπαστό. Τα ενδιάμεσα «χτυπήματα» δεν λαμβάνονται υπόψη.'],
+['Ο εργαζόμενος έρχεται νωρίτερα από το ωράριό του. Πρόβλημα;','Μπορεί να περιμένει στα αποδυτήρια ή στο κυλικείο. Αν όμως εργάζεται πριν από την έναρξη του δηλωμένου ωραρίου χωρίς σήμανση, επιβάλλονται κυρώσεις. Και στην ευέλικτη προσέλευση η αφετηρία είναι η δηλωμένη έναρξη, όχι νωρίτερα.'],
+['Μπορώ να κόψω άδεια ή μισθό σε όποιον ξεχνά να σημαίνει;','Όχι. Απαγορεύεται η μονομερής χρέωση αδειών ή ο συμψηφισμός αποδοχών. Μπορείτε να προβλέψετε την υποχρέωση σήμανσης στη σύμβαση ή στον Κανονισμό Εργασίας και να την αντιμετωπίσετε πειθαρχικά.'],
+['Τι γίνεται αν πέσει το internet;','Αν η δήλωση δεν μπορεί να γίνει μέσα σε 15 λεπτά λόγω ανωτέρας βίας ή αντικειμενικής αδυναμίας, ειδοποιείτε την Επιθεώρηση Εργασίας (email, SMS) το ίδιο 24ωρο και κάνετε εκπρόθεσμη δήλωση μόλις αποκατασταθεί η σύνδεση.'],
+['Ποια είναι τα πρόστιμα;','Επιβάλλονται από την Επιθεώρηση Εργασίας ανά θιγόμενο εργαζόμενο. Για εργαζόμενο χωρίς ενεργοποιημένη κάρτα το πρόστιμο είναι 10.500 €. Για απόκλιση ή μη υποβολή στοιχείων έναρξης ή λήξης, 3.000 €. Αν η μη ενεργοποίηση κάρτας διαπιστωθεί σε 3 ελέγχους μέσα σε 12 μήνες, επιβάλλεται και διακοπή λειτουργίας 15 ημερών (ΚΕΝΔ άρθρο 580 παρ. 4).'],
+['Χρειάζεται να αγοράσω σύστημα;','Όχι απαραίτητα. Το Υπουργείο Εργασίας διαθέτει δωρεάν την εφαρμογή Ergani CardScanner για κινητά (Android, iOS), με την οποία ο εργοδότης σαρώνει την κάρτα του εργαζομένου από την εφαρμογή myErgani. Μπορείτε να χρησιμοποιήσετε και δικό σας σύστημα, αρκεί να στέλνει τις σημάνσεις στο ΕΡΓΑΝΗ ΙΙ σε πραγματικό χρόνο.'],
+['Τα στοιχεία της κάρτας χρησιμοποιούνται και για την ΑΠΔ;','Ναι. Από το 2025 η ΑΠΔ μπορεί να προσυμπληρώνεται με στοιχεία από το ΕΡΓΑΝΗ ΙΙ (ωράριο, κάρτα) και διασταυρώνεται με αυτά πριν από την υποβολή. Λάθη στην κάρτα φαίνονται έτσι και στην ασφάλιση (ΚΕΝΔ άρθρο 580 παρ. 3 · ΥΑ 3270/2025).'],
+['Για πόσο κρατάω τα στοιχεία της κάρτας;','Τα στοιχεία του συστήματος μέτρησης χρόνου εργασίας τηρούνται για τουλάχιστον 5 έτη και κάθε εργαζόμενος έχει πρόσβαση σε όσα τον αφορούν. Στο ΕΡΓΑΝΗ ΙΙ τηρούνται για τουλάχιστον 6 μήνες (ΥΑ 40331/2019 Άρθρο 2Α Γ.7, όπως ισχύει μετά τις ΥΑ 113169/2023 και 32689/2025).'],
+];
+$('#faq').innerHTML=FAQ.map(f=>'<details><summary>'+esc(f[0])+'</summary><div><p>'+esc(f[1])+'</p></div></details>').join('');
+
+/* ---------- Τεστ ---------- */
+const QZ=[
+['Από τι κρίνεται αν μια επιχείρηση είναι υπόχρεη;',['Από τον κύριο ΚΑΔ της επιχείρησης','Από τον αριθμό των εργαζομένων','Από τον τζίρο'],0,'Κρίνεται από τον κύριο ΚΑΔ στο TAXIS. Αν ο κύριος ΚΑΔ δεν εντάσσεται, εξαιρείται όλη η επιχείρηση, ακόμη κι αν έχει υποκαταστήματα με ΚΑΔ που εντάσσονται.'],
+['Μπορεί μια επιχείρηση να ενταχθεί προαιρετικά;',['Ναι, με αίτηση στο ΕΡΓΑΝΗ ΙΙ','Μόνο αν έχει πάνω από 20 εργαζομένους','Όχι, δεν υπάρχει προαιρετική ένταξη'],2,'Η εγκύκλιος 25291/2026 ορίζει ότι δεν υπάρχει προαιρετική ένταξη στον μηχανισμό.'],
+['Μέσα σε πόσο χρόνο πρέπει να φτάσει η σήμανση στο ΕΡΓΑΝΗ ΙΙ;',['Μέσα στην ίδια ημέρα','Μέσα σε 15 λεπτά','Μέσα σε 24 ώρες'],1,'Η δήλωση έναρξης ή λήξης γίνεται με μέγιστη καθυστέρηση 15 λεπτών, για κάθε τρόπο υποβολής.'],
+['Ποιος κάνει τη σήμανση της κάρτας;',['Ο εργοδότης για όλους','Ο ίδιος ο εργαζόμενος','Ο λογιστής'],1,'Η σήμανση είναι υποχρέωση του εργαζομένου. Ο εργοδότης δεν επιτρέπεται να σημαίνει για λογαριασμό του.'],
+['Πόσες σημάνσεις κάνει την ημέρα εργαζόμενος με σπαστό ωράριο;',['4','2','3'],0,'Σε σπαστό ωράριο γίνονται 4 σημάνσεις: είσοδος και έξοδος σε κάθε τμήμα.'],
+['Εργαζόμενος σε συνεχές ωράριο βγαίνει για διάλειμμα και «χτυπά» κάρτα. Τι ισχύει;',['Πρέπει να χτυπά πάντα στο διάλειμμα','Είναι παράβαση','Τα ενδιάμεσα χτυπήματα δεν λαμβάνονται υπόψη'],2,'Στο συνεχές ωράριο μετρούν η πρώτη είσοδος και η τελευταία έξοδος. Τα ενδιάμεσα χτυπήματα δεν λαμβάνονται υπόψη.'],
+['Πόσος είναι ο χρόνος προετοιμασίας στη βιομηχανία;',['10 λεπτά πριν και 10 μετά','Δεν προβλέπεται','30 λεπτά πριν και 30 μετά'],2,'Στη βιομηχανία ο χρόνος προετοιμασίας είναι έως 30 λεπτά πριν και 30 λεπτά μετά. Στους περισσότερους κλάδους, 10 λεπτά (ΚΕΝΔ άρθρο 580 παρ. 2Β).'],
+['Πότε σημαίνει ο εργαζόμενος που αλλάζει ρούχα πριν ξεκινήσει;',['Μετά την προετοιμασία, όταν ξεκινά να εργάζεται','Πριν από την αλλαγή ρούχων','Όποτε θέλει'],0,'Η σήμανση γίνεται μετά την προετοιμασία στην έναρξη και πριν από την προετοιμασία στην αποχώρηση.'],
+['Ωράριο 09:00-17:00 με 30 λεπτά ευέλικτη προσέλευση. Ο εργαζόμενος έρχεται 08:30. Τι ισχύει;',['Επιτρέπεται, έχει ευελιξία','Δεν επιτρέπεται προσέλευση πριν από τη δηλωμένη έναρξη','Επιτρέπεται αν φύγει 16:30'],1,'Η αφετηρία της ευελιξίας είναι η δηλωμένη έναρξη. Προσέλευση επιτρέπεται από 09:00 έως 09:30, όχι πριν.'],
+['Ο εργαζόμενος ξέχασε να σημάνει 2 φορές μέσα στον μήνα. Τι ισχύει;',['Γίνονται αποδεκτές έως 3 μονές σημάνσεις τον μήνα','Πρόστιμο για κάθε παράλειψη','Ο εργοδότης περνά μόνος του τις ώρες'],0,'Η εγκύκλιος 25291/2026 δέχεται έως 3 μονές σημάνσεις τον μήνα ανά εργαζόμενο. Πάνω από 3 από αμέλεια είναι αιτία ελέγχου (ΚΕΝΔ άρθρο 580 παρ. 2Γ). Ο εργοδότης δεν συμπληρώνει ποτέ μόνος του σημάνσεις.'],
+['Μπορεί ο εργοδότης να χρεώσει άδεια σε εργαζόμενο που δεν σημαίνει;',['Ναι','Μόνο με την επόμενη μισθοδοσία','Όχι, απαγορεύεται'],2,'Απαγορεύεται η μονομερής χρέωση αδειών ή ο συμψηφισμός αποδοχών. Η άρνηση σήμανσης αντιμετωπίζεται πειθαρχικά, εφόσον προβλέπεται στη σύμβαση ή στον Κανονισμό.'],
+['Τηλεργασία δηλωμένη στο ΕΡΓΑΝΗ ΙΙ. Χρειάζεται σήμανση;',['Ναι, από το σπίτι','Όχι','Μόνο στην έναρξη'],1,'Τις ημέρες τηλεργασίας που έχουν δηλωθεί στο ΕΡΓΑΝΗ ΙΙ δεν υπάρχει υποχρέωση σήμανσης.'],
+['Ο τεχνικός δουλεύει όλη την ημέρα σε πελάτες και δεν περνά από το γραφείο. Τι ισχύει;',['Δεν σημαίνει. Τεκμαίρεται το δηλωμένο ωράριο','Σημαίνει από το κινητό σε κάθε πελάτη','Δεν επιτρέπεται να εργάζεται εκτός'],0,'Όταν δεν υπάρχει φυσική παρουσία στις εγκαταστάσεις λόγω της φύσης της εργασίας, τεκμαίρεται το δηλωμένο ωράριο. Μέσα στις εγκαταστάσεις η σήμανση είναι υποχρεωτική.'],
+['Ο εργαζόμενος ξεκινά στο υποκατάστημα Α και τελειώνει στο Β (ίδιος ΑΦΜ). Πόσες σημάνσεις;',['4: είσοδος και έξοδος σε κάθε υποκατάστημα','Καμία','2: είσοδος στο Α και έξοδος στο Β'],2,'Γίνονται 2 σημάνσεις: είσοδος εκεί που ξεκινά και έξοδος εκεί που τελειώνει.'],
+['Εργαζόμενος πηγαίνει αυθημερόν σε εταιρεία του ίδιου ομίλου με άλλο ΑΦΜ. Τι ισχύει;',['Τίποτα, είναι ο ίδιος όμιλος','Αλλαγή εργοδότη: πρόσληψη και σήμανση στη δεύτερη εταιρεία','Αρκεί σήμανση στην πρώτη εταιρεία'],1,'Η απασχόληση σε εταιρεία με διαφορετικό ΑΦΜ θεωρείται αλλαγή εργοδότη. Απαιτείται πρόσληψη και άρτιος αριθμός σημάνσεων σε κάθε εταιρεία.'],
+['Μεταφορική εταιρεία με κύριο ΚΑΔ 49.41 (οδικές εμπορευματικές μεταφορές). Έχει ενταχθεί στην κάρτα;',['Ναι, από 29/6/2026','Ναι, μόνο για τους οδηγούς','Όχι, οι μεταφορές δεν έχουν ενταχθεί'],2,'Οι μεταφορές (ΚΑΔ 49 έως 51) και οι ταχυμεταφορές (ΚΑΔ 53) δεν έχουν ενταχθεί. Από τον κλάδο έχει ενταχθεί μόνο η αποθήκευση (ΚΑΔ 52.1) από 29/6/2026.'],
+['Εργολάβος καθαρισμού (κλάδος που εντάσσεται) δουλεύει σε πελάτη που δεν εντάσσεται. Σημαίνουν οι εργαζόμενοί του;',['Ναι, στον χώρο του πελάτη','Όχι, γιατί ο πελάτης δεν εντάσσεται','Μόνο στην έδρα του εργολάβου'],0,'Αν ο εργολάβος ανήκει σε κλάδο που εντάσσεται, οι εργαζόμενοί του σημαίνουν και στον χώρο του πελάτη, ανεξάρτητα από το αν ο πελάτης εντάσσεται.'],
+['Διευθυντικό στέλεχος. Τι δηλώνεται στο ΕΡΓΑΝΗ ΙΙ;',['Τίποτα','«Ψηφιακή οργάνωση: ΝΑΙ» και «Κάρτα εργασίας: ΝΑΙ», χωρίς ωράριο και σημάνσεις','Κανονικό ωράριο και σημάνσεις'],1,'Τα διευθυντικά στελέχη δηλώνονται στην ψηφιακή οργάνωση, χωρίς ψηφιακό ωράριο και χωρίς δήλωση έναρξης και λήξης. Η ιδιότητα πρέπει να προκύπτει από τη σύμβαση.'],
+['Πέφτει το internet και οι σημάνσεις δεν φτάνουν στο ΕΡΓΑΝΗ ΙΙ. Τι κάνετε;',['Τίποτα, θα περαστούν τον επόμενο μήνα','Σταματά η εργασία','Ειδοποιώ την Επιθεώρηση Εργασίας το ίδιο 24ωρο και κάνω εκπρόθεσμη δήλωση'],2,'Σε ανωτέρα βία ή αντικειμενική αδυναμία ειδοποιείτε την Επιθεώρηση Εργασίας με email ή SMS το ίδιο 24ωρο και κάνετε εκπρόθεσμη δήλωση στο ΕΡΓΑΝΗ ΙΙ.'],
+['Ποιο είναι το πρόστιμο για εργαζόμενο χωρίς ενεργοποιημένη κάρτα;',['10.500 €','3.000 €','500 €'],0,'Η μη ενεργοποίηση ψηφιακής κάρτας εργαζομένου τιμωρείται με 10.500 € ανά θιγόμενο εργαζόμενο (ΚΕΝΔ άρθρο 580 παρ. 4 · ΥΑ 80016/2022 Παράρτημα VI α/α 1). Σε 3 ελέγχους μέσα σε 12 μήνες προστίθεται διακοπή λειτουργίας 15 ημερών.'],
+['Συνεργείο καθαρισμού δουλεύει σε δύο γραφεία πελατών την ίδια ημέρα. Πού σημαίνει;',['Είσοδο στο πρώτο γραφείο, έξοδο στο δεύτερο','Μόνο στην έδρα της εταιρείας καθαρισμού','Πουθενά, είναι εκτός εγκαταστάσεων'],0,'Στον καθαρισμό «εγκατάσταση» είναι ο χώρος του πελάτη. Δύο σημάνσεις την ημέρα: είσοδος εκεί που ξεκινά, έξοδος εκεί που τελειώνει (εγκύκλιος 25291/2026 ενότητα Ε.2).'],
+['Εταιρεία πληροφορικής με κύριο ΚΑΔ 62 (προγραμματισμός). Έχει ενταχθεί στην κάρτα;',['Ναι, από 2/6/2026 με τις τηλεπικοινωνίες','Όχι, ο Πίνακας 8 έχει μόνο ΚΑΔ 61','Μόνο αν έχει πάνω από 20 εργαζομένους'],1,'Παρά τον τίτλο του, ο Πίνακας 8 της ΥΑ 15441/2026 περιλαμβάνει μόνο τις τηλεπικοινωνίες (ΚΑΔ 61). Οι ΚΑΔ 62 και 63 δεν έχουν ενταχθεί.'],
+['Τεχνικός εκθέσεων δουλεύει Τετάρτη έως Σάββατο στο εκθεσιακό κέντρο για στήσιμο και διεξαγωγή. Σημαίνει κάρτα εκεί;',['Ναι, κάθε ημέρα','Όχι, στις ημέρες της εκδήλωσης εξαιρείται','Μόνο την πρώτη και την τελευταία ημέρα'],1,'Το προσωπικό συνεδρίων και εκθέσεων εξαιρείται όταν δουλεύει συνεχόμενες ημέρες στον χώρο της εκδήλωσης. Τις ημέρες στο γραφείο σημαίνει κανονικά (εγκύκλιος 25291/2026 ενότητα Ε.9).'],
+['Κλινική: ποιο προσωπικό δεν σημαίνει ούτε μέσα στις εγκαταστάσεις;',['Οι νοσηλευτές χειρουργείου','Η γραμματεία υποδοχής','Οι διασώστες και τα πληρώματα ασθενοφόρου'],2,'Διασώστες, τραυματιοφορείς και οδηγοί ή πληρώματα ασθενοφόρου εξαιρούνται μέσα και έξω, λόγω του επείγοντος έργου τους (εγκύκλιος 25291/2026 ενότητα Ε.3.Β). Το προσωπικό χειρουργείου, μαζί και οι τραυματιοφορείς του, σημαίνει, με προετοιμασία έως 30 λεπτά (ενότητα Ε.3.Δ).']
+];
+let qi=0,ans=[];
+const scoreOf=()=>ans.reduce((n,a,i)=>n+(a===QZ[i][2]?1:0),0);
+function resetQ(){qi=0;ans=[];drawQ();$('#quiz').scrollIntoView({behavior:'smooth',block:'start'})}
+function drawQ(){
+  const z=$('#quiz'),score=scoreOf();
+  if(qi>=QZ.length){const pct=Math.round(score/QZ.length*100);
+    z.innerHTML='<div class="score"><b>'+score+'/'+QZ.length+'</b><p>'+(pct>=80?'Πολύ καλά. Γνωρίζετε τους βασικούς κανόνες.':pct>=50?'Καλή βάση. Διαβάστε και την ενότητα «Τα βασικά».':'Διαβάστε την ενότητα «Τα βασικά» και δοκιμάστε ξανά.')+'</p><p style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" type="button" id="prev">← Προηγούμενη</button><button class="btn p" type="button" id="again">Ξανά από την αρχή</button></p></div>';
+    $('#again').addEventListener('click',resetQ);$('#prev').addEventListener('click',()=>{qi=QZ.length-1;drawQ()});return}
+  const q=QZ[qi],done=ans[qi]!==undefined;
+  z.innerHTML='<div class="qz-top"><span>Ερώτηση '+(qi+1)+' από '+QZ.length+'</span><span>Σωστές: '+score+'</span></div><div class="bar"><i style="width:'+(qi/QZ.length*100)+'%"></i></div><h3>'+esc(q[0])+'</h3><div class="opts">'+q[1].map((o,i)=>'<button class="opt" type="button" data-i="'+i+'">'+esc(o)+'</button>').join('')+'</div><div id="why"></div><div class="nav qz-nav"><button class="btn" type="button" id="prev"'+(qi?'':' disabled')+'>← Προηγούμενη</button><button class="btn" type="button" id="clr">Καθαρισμός</button><span id="nx"></span></div>';
+  const show=()=>{const i=ans[qi],ok=i===q[2];
+    z.querySelectorAll('.opt').forEach((b,j)=>{b.classList.remove('ok','bad');if(j===q[2])b.classList.add('ok');else if(j===i)b.classList.add('bad')});
+    $('#why').innerHTML='<div class="why"><b>'+(ok?'✓ Σωστά.':'✗ Λάθος.')+'</b> '+esc(q[3])+'</div>';
+    $('#nx').innerHTML='<button class="btn p" type="button" id="next">'+(qi+1<QZ.length?'Επόμενη →':'Δείτε το αποτέλεσμα')+'</button>';
+    $('#next').addEventListener('click',()=>{qi++;drawQ()});
+    z.querySelector('.qz-top span:last-child').textContent='Σωστές: '+scoreOf()};
+  if(done)show();
+  z.querySelector('.opts').addEventListener('click',e=>{const o=e.target.closest('.opt');if(!o||ans[qi]!==undefined)return;ans[qi]=+o.dataset.i;show()});
+  $('#prev').addEventListener('click',()=>{if(qi){qi--;drawQ()}});
+  $('#clr').addEventListener('click',resetQ);
+}
+
+const KG={"IND": ["Βιομηχανία", "1/1/2024", "1/7/2024"], "RET": ["Λιανικό εμπόριο", "1/1/2024", "1/7/2024"], "BANK": ["Τράπεζες", "1/7/2022", "1/7/2022"], "SEC": ["Φύλαξη (security)", "16/2/2023", "16/2/2023"], "INS": ["Ιδιωτική ασφάλιση", "16/2/2023", "16/2/2023"], "TOUR": ["Τουρισμός (καταλύματα)", "11/9/2024", "1/3/2025"], "FOOD": ["Εστίαση", "11/9/2024", "1/3/2025"], "Y25": ["Κλάδοι 2025 (ενέργεια, χονδρεμπόριο, επισκευή οχημάτων, χρηματοπιστωτικά, υποστηρικτικές τουρισμού)", "26/6/2025", "3/11/2025"], "MAP": ["Ήδη ενταγμένος κλάδος (ΥΑ 15441/2026, Μέρος Α)", "", ""], "8": ["Τηλεπικοινωνίες (Πίνακας 8)", "2/6/2026", "12/10/2026"], "9": ["Διοικητικές και υποστηρικτικές: ΕΠΑ, καθαρισμός, κτίρια και τοπίο (Πίνακας 9)", "2/6/2026", "12/10/2026"], "10": ["Υγεία και κοινωνική μέριμνα (Πίνακας 10)", "2/6/2026", "12/10/2026"], "11": ["Προσωπικές υπηρεσίες (Πίνακας 11)", "2/6/2026", "12/10/2026"], "12": ["Ύδρευση, λύματα, απόβλητα (Πίνακας 12)", "29/6/2026", "16/11/2026"], "13": ["Αποθήκευση (Πίνακας 13)", "29/6/2026", "16/11/2026"], "14": ["Κεντρικά γραφεία, συμβουλευτικές διαχείρισης (Πίνακας 14)", "29/6/2026", "16/11/2026"], "15": ["Διαφήμιση, έρευνα αγοράς (Πίνακας 15)", "29/6/2026", "16/11/2026"], "16": ["Υποστήριξη γραφείου, τηλεφωνικά κέντρα, συνέδρια, εκθέσεις (Πίνακας 16)", "29/6/2026", "16/11/2026"], "17": ["Τυχερά παίγνια (Πίνακας 17)", "29/6/2026", "16/11/2026"], "18": ["Επισκευή υπολογιστών, οικιακών ειδών, οχημάτων (Πίνακας 18)", "29/6/2026", "16/11/2026"]};
+const KAD={"61": "8", "611": "8", "6110": "8", "612": "8", "6120": "8", "619": "8", "6190": "8", "78": "9", "781": "9", "7810": "9", "782": "9", "7820": "9", "81": "9", "811": "9", "8110": "9", "812": "9", "8121": "9", "8122": "9", "8123": "9", "813": "9", "8130": "9", "86": "10", "861": "10", "8610": "10", "862": "10", "8621": "10", "8622": "10", "8623": "10", "869": "10", "8691": "10", "8693": "10", "8694": "10", "8695": "10", "8696": "10", "8697": "10", "8699": "10", "96": "11", "961": "11", "9610": "11", "962": "11", "9621": "11", "9622": "11", "9623": "11", "963": "11", "9630": "11", "964": "11", "9640": "11", "969": "11", "9691": "11", "9699": "11", "36": "12", "360": "12", "3600": "12", "37": "12", "370": "12", "3700": "12", "38": "12", "381": "12", "3811": "12", "3812": "12", "382": "12", "3821": "12", "3822": "12", "3823": "12", "383": "12", "3831": "12", "3832": "12", "3833": "12", "521": "13", "5210": "13", "70": "14", "701": "14", "7010": "14", "702": "14", "7020": "14", "73": "15", "731": "15", "7311": "15", "7312": "15", "732": "15", "7320": "15", "733": "15", "7330": "15", "82": "16", "821": "16", "8210": "16", "822": "16", "8220": "16", "823": "16", "8230": "16", "824": "16", "8240": "MAP", "829": "16", "8291": "16", "8292": "16", "8299": "16", "92": "17", "920": "17", "9200": "17", "95": "18", "951": "18", "9510": "18", "952": "18", "9521": "18", "9522": "18", "9523": "18", "9524": "18", "9525": "18", "9529": "18", "953": "18", "9531": "Y25", "9532": "Y25", "954": "18", "9540": "18", "16": "IND", "17": "IND", "18": "IND", "20": "IND", "21": "IND", "22": "IND", "23": "IND", "24": "IND", "25": "IND", "26": "IND", "27": "IND", "28": "IND", "29": "IND", "3020": "IND", "303": "IND", "3031": "IND", "3032": "IND", "3040": "IND", "309": "IND", "3091": "IND", "3092": "IND", "3099": "IND", "31": "IND", "32": "IND", "331": "IND", "3311": "IND", "3312": "IND", "3313": "IND", "3314": "IND", "3316": "IND", "3317": "IND", "3318": "IND", "3319": "IND", "3320": "IND", "35": "Y25", "46": "Y25", "47": "RET", "5232": "MAP", "5510": "TOUR", "5520": "TOUR", "5530": "TOUR", "5540": "TOUR", "559001": "TOUR", "559002": "TOUR", "559009": "TOUR", "561101": "FOOD", "561102": "FOOD", "56110901": "FOOD", "56110902": "FOOD", "56110903": "FOOD", "56110904": "FOOD", "56110905": "FOOD", "56110906": "FOOD", "56110907": "FOOD", "56110909": "FOOD", "56110910": "FOOD", "56110911": "FOOD", "56110912": "FOOD", "56110913": "FOOD", "56110914": "FOOD", "5612": "FOOD", "5621": "FOOD", "562211": "FOOD", "56222": "FOOD", "562220": "FOOD", "56222001": "FOOD", "56222002": "FOOD", "56222003": "FOOD", "56222004": "FOOD", "56222005": "FOOD", "5630": "FOOD", "5640": "FOOD", "6419": "BANK", "6421": "Y25", "6422": "Y25", "6431": "Y25", "6432": "Y25", "6491": "Y25", "6492": "Y25", "6499": "Y25", "651": "INS", "6520": "Y25", "6530": "Y25", "66": "Y25", "7711": "Y25", "7751": "MAP", "79": "Y25", "8001": "SEC", "8009": "SEC", "10": "IND", "11": "IND", "12": "IND", "13": "IND", "14": "IND", "15": "IND"};
+const KEX={'62':'Προγραμματισμός και συμβουλευτικές πληροφορικής: δεν εντάσσεται. Ο Πίνακας 8 της ΥΑ 15441/2026 περιλαμβάνει μόνο ΚΑΔ 61, παρότι ο τίτλος του αναφέρει και προγραμματισμό.','63':'Υπολογιστική υποδομή και υπηρεσίες πληροφορίας: δεν εντάσσεται. Ο Πίνακας 8 της ΥΑ 15441/2026 περιλαμβάνει μόνο ΚΑΔ 61, παρότι ο τίτλος του τις αναφέρει.','19':'Παραγωγή προϊόντων διύλισης πετρελαίου: εξαιρείται (πετρελαιοειδή).','3011':'Ναυπήγηση: εξαιρείται (ναυπηγεία).','3012':'Ναυπήγηση σκαφών αναψυχής: εξαιρείται (ναυπηγεία).','3315':'Επισκευή πλοίων: εξαιρείται (ναυπηγεία).','05':'Ορυχεία: εξαιρείται.','06':'Άντληση πετρελαίου και αερίου: εξαιρείται.','07':'Ορυχεία: εξαιρείται.','08':'Ορυχεία και λατομεία: εξαιρείται.','09':'Υποστηρικτικές ορυχείων: εξαιρείται.'};
+function kadCheck(){
+  const raw=$('#kadq').value.trim(),q=raw.replace(/[^0-9]/g,''),R=$('#kadr');
+  if(q.length<2){R.innerHTML='';return}
+  for(const p of Object.keys(KEX)){if(q.startsWith(p)){R.innerHTML='<div class="no"><b>Δεν εντάσσεται</b>'+esc(KEX[p])+'</div>';return}}
+  let best='';for(const k of Object.keys(KAD)){if(q.startsWith(k)&&k.length>best.length)best=k}
+  if(!best){
+    const more=Object.keys(KAD).some(k=>k.startsWith(q));
+    R.innerHTML=more?'<div class="no"><b>Συμπληρώστε τον πλήρη ΚΑΔ</b>Ορισμένοι υποκωδικοί του '+esc(raw)+' εντάσσονται και άλλοι όχι.</div>':'<div class="no"><b>Δεν βρέθηκε στους κλάδους που έχουν ενταχθεί</b>Με βάση τον κύριο ΚΑΔ, η επιχείρηση δεν είναι υπόχρεη προς το παρόν.</div>';return}
+  const g=KG[KAD[best]];
+  R.innerHTML='<div class="ok"><b>✓ Εντάσσεται: '+esc(g[0])+'</b>'+(g[1]?'Ένταξη από '+esc(g[1])+(g[2]&&g[2]!==g[1]?' · κυρώσεις από '+esc(g[2]):'')+'.':'')+' Η κάρτα αφορά όλους τους εργαζομένους με φυσική παρουσία, και στα υποκαταστήματα.</div>';
+}
+$('#kadq').addEventListener('input',kadCheck);
+
+/* ---------- Εκκίνηση ---------- */
+renderList();drawQ();
+const h=location.hash.slice(1);
+if(/^p\d+$/.test(h))openCase(h,false);
+else if(['vasika','imerominies','erotiseis','test'].includes(h))goTab(h);
+})();
+</script>
+</body>
+</html>
