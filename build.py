@@ -39,8 +39,8 @@ CSP = "; ".join([
     "object-src 'none'", "base-uri 'self'", "form-action 'self'", "upgrade-insecure-requests"])
 assert "<!--CSP-->" in out
 out = out.replace("<!--CSP-->", '<meta http-equiv="Content-Security-Policy" content="' + CSP + '">\n<meta name="referrer" content="strict-origin-when-cross-origin">', 1)
-# Οι πρώτες γραμμές της σελίδας (doctype, charset, viewport, robots) μπαίνουν εδώ, ώστε το build να βγάζει έτοιμο index.html
-HEAD = '<!doctype html>\n<html lang="el">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<meta name="robots" content="noindex">\n'
+# Οι πρώτες γραμμές της σελίδας (doctype, charset, viewport, canonical) μπαίνουν εδώ, ώστε το build να βγάζει έτοιμο index.html
+HEAD = '<!doctype html>\n<html lang="el">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<link rel="canonical" href="https://www.acbo.gr/">\n'
 open(os.path.join(here, "index.html"), "w", encoding="utf-8").write(HEAD + out)
 
 def rfc822(d):
