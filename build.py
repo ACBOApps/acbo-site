@@ -39,7 +39,9 @@ CSP = "; ".join([
     "object-src 'none'", "base-uri 'self'", "form-action 'self'", "upgrade-insecure-requests"])
 assert "<!--CSP-->" in out
 out = out.replace("<!--CSP-->", '<meta http-equiv="Content-Security-Policy" content="' + CSP + '">\n<meta name="referrer" content="strict-origin-when-cross-origin">', 1)
-open(os.path.join(here, "index.html"), "w", encoding="utf-8").write(out)
+# Οι πρώτες γραμμές της σελίδας (doctype, charset, viewport, robots) μπαίνουν εδώ, ώστε το build να βγάζει έτοιμο index.html
+HEAD = '<!doctype html>\n<html lang="el">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<meta name="robots" content="noindex">\n'
+open(os.path.join(here, "index.html"), "w", encoding="utf-8").write(HEAD + out)
 
 def rfc822(d):
     return format_datetime(datetime.strptime(d, "%Y-%m-%d").replace(hour=9, tzinfo=timezone.utc))
