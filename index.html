@@ -127,6 +127,21 @@ nav.main a.nav-psd:hover{color:#fff;background:linear-gradient(135deg,#4F4378,#6
 section.band{padding-block:var(--s9)}
 .band-tight{padding-block:var(--s8)}
 .sec-head{display:grid;gap:var(--s3);margin-bottom:var(--s7);max-width:720px}
+.vid-top{position:relative}
+.yt-float{position:absolute;top:0;right:0;width:310px;display:grid;gap:10px;padding:22px 24px 20px;border-radius:24px;text-decoration:none;color:#fff;
+ background:radial-gradient(120% 90% at 100% 0%,#FF4D4D 0%,#FF0000 45%,#C80000 100%);box-shadow:0 22px 44px -16px rgba(255,0,0,.55),inset 0 1px 0 rgba(255,255,255,.25);
+ animation:ytFloat 5s ease-in-out infinite;transition:box-shadow .25s}
+.yt-float:hover{box-shadow:0 28px 56px -14px rgba(255,0,0,.7),inset 0 1px 0 rgba(255,255,255,.3)}
+.yt-float:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.yt-float .yt-logo{position:absolute;top:18px;right:20px;width:44px;height:auto;filter:drop-shadow(0 4px 8px rgba(0,0,0,.2))}
+.yt-float .yt-k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.85;padding-right:56px}
+.yt-float .yt-t{font:700 21px/1.25 var(--f-display,inherit);padding-right:8px}
+.yt-float .yt-go{margin-top:4px;font-size:14px;font-weight:600;display:inline-flex;gap:8px;align-items:center;opacity:.95}
+.yt-float:hover .yt-go span{transform:translateX(4px)}.yt-float .yt-go span{transition:transform .2s}
+@keyframes ytFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(-1deg)}}
+@media (prefers-reduced-motion:reduce){.yt-float{animation:none;transform:rotate(-1deg)}}
+@media (max-width:1100px){.vid-top{display:flex;flex-direction:column}.yt-float{order:2;position:static;width:auto;max-width:420px;margin:calc(-1 * var(--s3)) 0 var(--s7)}}
+
 .sec-head h2{font-size:clamp(30px,4.2vw,46px)}
 
 /* HERO */
@@ -1002,10 +1017,18 @@ header.site::after{content:"";position:absolute;left:0;right:0;bottom:-1px;heigh
 <div class="page" data-page="video" hidden>
   <section class="band">
     <div class="wrap">
+      <div class="vid-top">
+      <a class="yt-float" href="https://www.youtube.com/@Acbosocial" target="_blank" rel="noopener" aria-label="Δείτε όλους τους οδηγούς στο κανάλι μας στο YouTube (ανοίγει σε νέα καρτέλα)">
+        <svg class="yt-logo" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="5.5" fill="#fff"/><path d="M11.2 5.8v8.4l7.3-4.2z" fill="#FF0000"/></svg>
+        <span class="yt-k">ACBO στο YouTube</span>
+        <span class="yt-t">Δείτε όλους τους οδηγούς στο κανάλι μας στο YouTube</span>
+        <span class="yt-go">Μετάβαση στο κανάλι <span aria-hidden="true">→</span></span>
+      </a>
       <div class="sec-head">
         <span class="eyebrow">Το κανάλι μας στο YouTube</span>
         <h2 class="display" style="font-size:clamp(36px,5.4vw,60px)">Τι θέλετε <em>να κάνετε σήμερα;</em></h2>
         <p class="lead">Οδηγοί βήμα βήμα για τις εφαρμογές της ΑΑΔΕ, του ΕΦΚΑ και του myDATA. Ψάξτε αυτό που χρειάζεστε ή διαλέξτε θέμα.</p>
+      </div>
       </div>
       <div id="vidFeature"></div>
       <div class="vstats" id="vStats"></div>
