@@ -223,6 +223,59 @@ h2.sec{font-size:22px;margin:30px 0 4px}
 .btn.p{background:#4F4378;border-color:#4F4378;color:#fff}
 @media (max-width:640px){.cards{grid-template-columns:1fr}.catgrid{grid-template-columns:1fr 1fr;gap:10px}.cat-t{padding:14px}.cat-t .ci{width:44px;height:44px;font-size:22px}.cat-t b{font-size:15px}.box{margin-left:22px;padding-left:34px}}
 
+/* ---- Εργαλεία ---- */
+.tools{display:grid;gap:18px;margin:14px 0 8px}
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px 18px;box-shadow:var(--shadow)}
+.tool h2.sec{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.chip{border:1.5px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:7px 14px;font:600 14.5px var(--f-b);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--deep);color:var(--deep-fg);border-color:var(--deep)}
+.sbar{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px;align-items:center}
+.sbar .stt{border-radius:999px;border:1.5px solid var(--line);padding:5px 12px;font:700 13px var(--f-d);color:var(--muted);background:var(--bg)}
+.sbar .stt.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.sbar .stt.warn{background:var(--warn-soft);color:var(--warn);border-color:#E3C48F}
+.nextb{display:flex;gap:12px;align-items:center;border:1.5px dashed var(--accent);border-radius:14px;padding:12px 14px;background:var(--accent-soft)}
+.nextb .bd{margin:0;flex:none}
+.nextb b{display:block;font:700 15px var(--f-d);color:var(--accent-strong)}
+.nextb p{margin:2px 0 8px;font-size:14.5px}
+.btn.scan{background:var(--ok);color:#fff;border-color:var(--ok)}
+.slog{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.slog li{display:flex;gap:8px;font-size:14.5px;line-height:1.4}
+.slog li::before{content:"✓";color:var(--ok);font-weight:800}
+.fin{margin-top:12px;border-radius:14px;background:var(--deep);color:var(--deep-fg);padding:12px 14px}
+.fin b{display:block;font:700 16px var(--f-d)}
+.wq{font:700 17px/1.3 var(--f-d);margin:6px 0 10px;color:var(--accent-strong)}
+.wopts{display:grid;gap:8px}
+.wopt{text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);border-radius:12px;padding:12px 14px;font:600 15.5px/1.35 var(--f-b);cursor:pointer}
+.wopt:hover,.sim .chip:hover{border-color:var(--accent)}
+.wcrumb{font-size:13.5px;color:var(--muted);margin-bottom:6px}
+.wres{border:1.5px solid var(--accent);border-radius:14px;padding:14px 16px;background:var(--accent-soft)}
+.wres h3{margin:0 0 6px;font:700 18px var(--f-d);color:var(--accent-strong)}
+.wres ul{margin:8px 0;padding-left:20px;display:grid;gap:4px}
+.tact{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.in-res{margin-top:12px}
+.dcalc{box-sizing:border-box;width:100%;display:grid;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow);max-width:640px}
+.dcalc label{display:grid;gap:4px;font:700 14.5px var(--f-d);color:var(--accent-strong)}
+.dcalc input,.dcalc select{width:100%;min-width:0;box-sizing:border-box;font:500 16px var(--f-b);padding:9px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--fg)}
+.dres{font-size:15.5px;line-height:1.5}
+.gls{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin:8px 0}
+.gls>div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.gls dt{font:700 15px var(--f-d);color:var(--accent-strong)}.gls dd{margin:2px 0 0;font-size:14.5px;line-height:1.45}
+.chg{margin:8px 0;padding-left:18px;display:grid;gap:6px;font-size:15px}
+abbr.gl{text-decoration:underline dotted var(--accent);text-underline-offset:3px;cursor:help}
+#gltip{position:fixed;z-index:9999;max-width:290px;background:var(--deep);color:var(--deep-fg);border-radius:10px;padding:9px 12px;font:500 13.5px/1.4 var(--f-b);box-shadow:var(--shadow)}
+em.nw{font-style:normal;margin-left:auto;align-self:flex-start;background:var(--ok-soft);color:var(--ok);border:1px solid #9CCDB5;border-radius:999px;font:700 11px var(--f-d);padding:1px 8px;flex:none}
+.printarea{display:none}
+@media print{
+ body.pr-area>*:not(.printarea){display:none!important}
+ body.pr-area .printarea{display:block;font:15px/1.5 system-ui,"Segoe UI",Roboto,sans-serif;color:#000;padding:0}
+ .printarea h1{font-size:20px;margin:0 0 4px}.printarea .pm{color:#555;font-size:13px;margin-bottom:12px}
+ .printarea .notice{background:#fff!important;border:1.5px solid #C62828!important;border-left:6px solid #C62828!important;break-inside:avoid;margin-top:16px}
+ .printarea .ans,.printarea .wres,.printarea .fin{break-inside:avoid;border:1px solid #999;color:#000;background:#fff}
+ .printarea .fin{color:#000}
+ .printarea ul,.printarea ol{margin:6px 0 6px 20px}
+ .printarea .pu{margin-top:14px;font-size:12px;color:#555}
+}
 /* ---- Σάρωση QR ---- */
 .st{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 4px}
 .st span{background:var(--deep);color:var(--deep-fg);font:700 14.5px var(--f-d);padding:8px 14px;border-radius:999px}
@@ -364,11 +417,22 @@ h2.sec{font-size:22px;margin:30px 0 4px}
     <div class="doc"><b>Παραλήπτης</b><p>Αυτός για λογαριασμό του οποίου αποστέλλεται το εμπόρευμα. Σαρώνει το QR στην παραλαβή και εκδίδει ΔΠΠ αν υπάρχει απόκλιση.</p></div>
     <div class="doc"><b>Παραλήπτης Τρίτος</b><p>Αυτός που παραλαμβάνει στην πράξη, όταν ο αγοραστής ζητά να παραδοθεί το εμπόρευμα αλλού (π.χ. στον δικό του πελάτη).</p></div>
   </div>
+
+  <h2 class="sec" style="margin-top:26px">Γλωσσάρι</h2>
+  <dl class="gls"><div><dt>ΨΠΔ</dt><dd>Ψηφιακά Παραστατικά Διακίνησης: τα δελτία και τα τιμολόγια με «Διακίνηση» που διαβιβάζονται στο myDATA πριν από τη μεταφορά.</dd></div><div><dt>myDATA</dt><dd>Η ψηφιακή πλατφόρμα της ΑΑΔΕ, στην οποία διαβιβάζονται τα παραστατικά.</dd></div><div><dt>ΔΠΠ</dt><dd>Δελτίο Ποσοτικής Παραλαβής (τύποι 10.1 και 10.2): δηλώνει τις ποσότητες που παραλήφθηκαν πραγματικά.</dd></div><div><dt>Αντίστροφη Διακίνηση</dt><dd>Δελτίο Αποστολής που εκδίδει ο ίδιος ο αγοραστής όταν παραλαμβάνει ο ίδιος εμπόρευμα από τον προμηθευτή.</dd></div><div><dt>Μη Υπόχρεος Λήπτης</dt><dd>Ένδειξη που επιλέγεται όταν αυτός που παραλαμβάνει είναι ιδιώτης ή αλλοδαπή επιχείρηση.</dd></div><div><dt>Παραλήπτης Τρίτος</dt><dd>Αυτός που παραλαμβάνει στην πράξη, όταν ο αγοραστής ζητά να παραδοθεί το εμπόρευμα αλλού.</dd></div><div><dt>Μεταφόρτωση</dt><dd>Η παραλαβή των αγαθών από το επόμενο μεταφορικό μέσο ή από αποθήκη, στη διάρκεια της διακίνησης.</dd></div><div><dt>HUB</dt><dd>Το κέντρο διαλογής μιας εταιρείας courier.</dd></div><div><dt>3PL</dt><dd>Εταιρεία logistics που αποθηκεύει και διακινεί εμπορεύματα για λογαριασμό άλλης επιχείρησης.</dd></div></dl>
+  <h2 class="sec" style="margin-top:26px">Τι άλλαξε</h2>
+  <ul class="chg"><li><b>7/12/2026</b> Νέα καρτέλα «Σάρωση QR» με διαγράμματα, προσομοιωτή και οδηγό «Ποιος είμαι εγώ;».</li><li><b>7/12/2026</b> Νέες περιπτώσεις: αναλώσιμα, 3PL και ρόλοι, αγορές από ΕΕ και τρίτες χώρες, ελλείμματα και πλεονάσματα.</li><li><b>7/12/2026</b> Διευκρίνιση ότι τα πρόστιμα αφορούν τη σωστή έκδοση και διαβίβαση των παραστατικών και μπορούν να επιβληθούν και εκ των υστέρων.</li><li><b>7/12/2026</b> Κανόνας για το «0» και το «-1» στην εγκατάσταση.</li></ul>
 </section>
 
 <!-- ========== ΣΑΡΩΣΗ QR ========== -->
 <section class="panel" id="skanarisma" role="tabpanel" hidden>
   <p class="lead">Ποιος σαρώνει το QR, τι δηλώνει και πότε. Η σάρωση ξεκινά την 1/1/2027 (Φάση Β1).</p>
+
+  <div class="tools">
+    <div class="tool" id="wiz"><h2 class="sec">Ποιος είμαι εγώ;</h2><p class="lcn">Απαντήστε σε λίγες ερωτήσεις και δείτε ποιον ρόλο έχετε και τι σαρώνετε.</p><div id="wizB"></div></div>
+    <div class="tool" id="sim"><h2 class="sec">Προσομοιωτής δελτίου</h2><p class="lcn">Διαλέξτε σενάριο και πατήστε τα κουμπιά βήμα προς βήμα. Δείτε πώς αλλάζει η κατάσταση του δελτίου.</p><div id="simB"></div></div>
+  </div>
+
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <symbol id="i-issuer" viewBox="0 0 32 32"><path fill="currentColor" fill-opacity=".22" d="M8 4h11l6 6v17a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M19 4v6h6M11 16h10M11 20h10M11 24h6"/></symbol>
@@ -451,6 +515,14 @@ h2.sec{font-size:22px;margin:30px 0 4px}
   <h2 class="sec">Λίστα για να είστε έτοιμοι την 1/1/2027</h2>
   <p class="lead">Σημειώστε όσα έχετε ολοκληρώσει. Οι επιλογές σας αποθηκεύονται σε αυτή τη συσκευή.</p>
   <ul class="check" id="check"></ul>
+
+  <h2 class="sec" style="margin-top:26px">Υπολογιστής προθεσμίας ΔΠΠ</h2>
+  <div class="dcalc">
+    <label>Ημερομηνία παραλαβής <input type="date" id="dcDate"></label>
+    <label>Τι θέλετε να υπολογίσετε
+      <select id="dcType"><option value="5">ΔΠΠ για αγορά από ΕΕ ή τρίτη χώρα (5 ημέρες)</option><option value="15">ΔΠΠ για ελλείμματα ή πλεονάσματα (15 ημέρες)</option></select></label>
+    <div class="dres" id="dcRes" aria-live="polite">Επιλέξτε ημερομηνία.</div>
+  </div>
 </section>
 
 <!-- ========== ΕΡΩΤΗΣΕΙΣ ========== -->
@@ -891,15 +963,15 @@ function openCase(id,push){
     b.innerHTML='<div class="q"><p>'+esc(x.q.t)+'</p><div class="opts">'+x.q.o.map((o,i)=>'<button class="opt" type="button" data-i="'+i+'" aria-pressed="false">'+esc(o[0])+'</button>').join('')+'</div></div><div id="res"></div>'+foot();
     b.querySelector('.opts').addEventListener('click',e=>{const o=e.target.closest('.opt');if(!o)return;
       b.querySelectorAll('.opt').forEach(z=>z.setAttribute('aria-pressed',z===o));
-      $('#res').innerHTML=ansHTML(x.q.o[+o.dataset.i][1]);$('#res').scrollIntoView({behavior:'smooth',block:'nearest'})});
+      $('#res').innerHTML=ansHTML(x.q.o[+o.dataset.i][1]);glossify($('#res'));$('#res').scrollIntoView({behavior:'smooth',block:'nearest'})});
   }
-  if(push!==false)history.replaceState(null,'','#'+id);
+  glossify(b);if(push!==false)history.replaceState(null,'','#'+id);
   if(!dlg.open)dlg.showModal();
   b.scrollTop=0;
 }
 function foot(){return '<div class="dlg-f"><button class="btn p" type="button" data-a="copy">🔗 Αντιγραφή συνδέσμου</button><button class="btn" type="button" data-a="print">🖨️ Εκτύπωση</button></div>'}
 $('#dlgB').addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;
-  if(a.dataset.a==='print')window.print();
+  if(a.dataset.a==='print'){const bb=$('#dlgB').cloneNode(true);bb.querySelectorAll('.dlg-f,.opts').forEach(z=>z.remove());printHTML($('#dlgT').textContent,$('#dlgC').textContent,bb.innerHTML);return}
   else{const u=location.href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{a.textContent='✓ Αντιγράφηκε'},()=>{prompt('Αντιγράψτε τον σύνδεσμο:',u)})}});
 $('#dlgX').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
@@ -997,6 +1069,114 @@ function drawQ(){
   $('#prev').addEventListener('click',()=>{if(qi){qi--;drawQ()}});
   $('#clr').addEventListener('click',resetQ);
 }
+
+
+/* ---------- Εργαλεία: εκτύπωση, γλωσσάρι, προσομοιωτής, οδηγός ρόλου, προθεσμίες ---------- */
+const SIM=[{"n": "Απλή, με έναν μεταφορέα", "steps": [{"a": "Εκδότης", "i": "issuer", "t": "Έκδοση Παραστατικού", "k": "doc", "s": "Έκδοση Παραστατικού", "n": "Εκδίδεται πριν φορτωθεί το εμπόρευμα και διαβιβάζεται στο myDATA."}, {"a": "Μεταφορέας", "i": "truck", "t": "Έναρξη Διακίνησης", "k": "scan", "s": "Σε Μεταφορά", "n": "Σάρωση στη φόρτωση: όχημα και ώρα έναρξης."}, {"a": "Μεταφορέας", "i": "truck", "t": "Παράδοση", "k": "scan", "s": "Παράδοση (εκκρεμεί επιβεβαίωση λήπτη)", "n": "Ο μεταφορέας δηλώνει την παράδοση στον προορισμό."}, {"a": "Λήπτης", "i": "receiver", "t": "Παραλαβή", "k": "scan", "s": "Ολοκληρώθηκε", "n": "Η παραλαβή ολοκληρώνει τη διακίνηση."}], "r": "Για ελλείμματα ή πλεονάσματα ο λήπτης εκδίδει ΔΠΠ 10.1 μέσα σε 15 ημέρες."}, {"n": "Με μεταφόρτωση", "steps": [{"a": "Εκδότης", "i": "issuer", "t": "Έκδοση Παραστατικού", "k": "doc", "s": "Έκδοση Παραστατικού", "n": "Εκδίδεται πριν φορτωθεί το εμπόρευμα και διαβιβάζεται στο myDATA."}, {"a": "Μεταφορέας Α", "i": "truck", "t": "Έναρξη Διακίνησης", "k": "scan", "s": "Σε Μεταφορά", "n": "Σάρωση στη φόρτωση."}, {"a": "Επόμενος μεταφορέας ή αποθήκη", "i": "hub", "t": "Μεταφόρτωση", "k": "scan", "s": "Σε Μεταφορά", "n": "Σαρώνει και δηλώνει δρομολόγιο και ώρα μεταφόρτωσης. Πάνω από 24 ώρες: η αποθήκη γίνεται «Μεταφορέας»."}, {"a": "Μεταφορέας Β", "i": "truck", "t": "Παράδοση", "k": "scan", "s": "Παράδοση (εκκρεμεί επιβεβαίωση λήπτη)", "n": "Ο μεταφορέας δηλώνει την παράδοση στον προορισμό."}, {"a": "Λήπτης", "i": "receiver", "t": "Παραλαβή", "k": "scan", "s": "Ολοκληρώθηκε", "n": "Η παραλαβή ολοκληρώνει τη διακίνηση."}], "r": "Για ελλείμματα ή πλεονάσματα ο λήπτης εκδίδει ΔΠΠ 10.1 μέσα σε 15 ημέρες."}, {"n": "Μερική παράδοση", "steps": [{"a": "Εκδότης", "i": "issuer", "t": "Έκδοση Παραστατικού", "k": "doc", "s": "Έκδοση Παραστατικού", "n": "Εκδίδεται πριν φορτωθεί το εμπόρευμα και διαβιβάζεται στο myDATA."}, {"a": "Μεταφορέας", "i": "truck", "t": "Έναρξη Διακίνησης", "k": "scan", "s": "Σε Μεταφορά", "n": "Σάρωση στη φόρτωση: όχημα και ώρα έναρξης."}, {"a": "Μεταφορέας", "i": "truck", "t": "Μερική Παράδοση", "k": "scan", "s": "Μερική Παράδοση", "n": "Ο μεταφορέας δηλώνει ότι παραδόθηκε μόνο ένα μέρος."}, {"a": "Λήπτης", "i": "receiver", "t": "Έκδοση ΔΠΠ 10.2", "k": "doc", "s": "Μερική Παράδοση", "n": "Ο λήπτης εκδίδει ΔΠΠ 10.2 για το μέρος που παρέλαβε."}, {"a": "Μεταφορέας", "i": "back", "t": "Σε επιστροφή", "k": "scan", "s": "Σε επιστροφή", "n": "Τα υπόλοιπα επιστρέφουν στον εκδότη."}, {"a": "Εκδότης", "i": "issuer", "t": "Ολοκλήρωση Διακίνησης", "k": "scan", "s": "Ολοκληρώθηκε", "n": "Ο εκδότης παραλαμβάνει πίσω τα αγαθά και εκδίδει ΔΠΠ 10.2 για όσα επιστρέφουν."}], "r": "Και οι δύο εκδίδουν ΔΠΠ 10.2: ο λήπτης για ό,τι παρέλαβε, ο εκδότης για ό,τι επέστρεψε. Και τα δύο συσχετίζονται με το αρχικό δελτίο."}, {"n": "Μη παράδοση", "steps": [{"a": "Εκδότης", "i": "issuer", "t": "Έκδοση Παραστατικού", "k": "doc", "s": "Έκδοση Παραστατικού", "n": "Εκδίδεται πριν φορτωθεί το εμπόρευμα και διαβιβάζεται στο myDATA."}, {"a": "Μεταφορέας", "i": "truck", "t": "Έναρξη Διακίνησης", "k": "scan", "s": "Σε Μεταφορά", "n": "Σάρωση στη φόρτωση: όχημα και ώρα έναρξης."}, {"a": "Μεταφορέας", "i": "truck", "t": "Μη Παράδοση", "k": "scan", "s": "Μη Παράδοση", "n": "Ο μεταφορέας δηλώνει ότι δεν παραδόθηκε τίποτα."}, {"a": "Μεταφορέας", "i": "back", "t": "Σε επιστροφή", "k": "scan", "s": "Σε επιστροφή", "n": "Τα αγαθά επιστρέφουν στην εγκατάσταση αποστολής."}, {"a": "Εκδότης", "i": "issuer", "t": "Ολοκλήρωση Διακίνησης", "k": "scan", "s": "Ολοκληρώθηκε", "n": "Ο εκδότης ολοκληρώνει και εκδίδει ΔΠΠ 10.2 για όσα επιστρέφουν."}], "r": "Ο λήπτης δεν εκδίδει ΔΠΠ. Ο εκδότης εκδίδει ΔΠΠ 10.2 για όσα επιστρέφουν, συσχετισμένο με το αρχικό δελτίο."}, {"n": "Απόρριψη από τον λήπτη", "steps": [{"a": "Εκδότης", "i": "issuer", "t": "Έκδοση Παραστατικού", "k": "doc", "s": "Έκδοση Παραστατικού", "n": "Εκδίδεται πριν φορτωθεί το εμπόρευμα και διαβιβάζεται στο myDATA."}, {"a": "Μεταφορέας", "i": "truck", "t": "Έναρξη Διακίνησης", "k": "scan", "s": "Σε Μεταφορά", "n": "Σάρωση στη φόρτωση: όχημα και ώρα έναρξης."}, {"a": "Λήπτης", "i": "reject", "t": "Απόρριψη Παραστατικού", "k": "scan", "s": "Απορρίφθηκε", "n": "Ο λήπτης απορρίπτει το δελτίο πριν ολοκληρωθεί η διακίνηση. Δεν εκδίδει ΔΠΠ."}, {"a": "Εκδότης", "i": "issuer", "t": "Ολοκλήρωση Διακίνησης", "k": "scan", "s": "Ολοκληρώθηκε", "n": "Αφού επιστρέψουν τα αγαθά, ο εκδότης ολοκληρώνει και εκδίδει ΔΠΠ 10.2."}], "r": "Ο λήπτης δεν εκδίδει ΔΠΠ. Ο εκδότης εκδίδει ΔΠΠ 10.2 για όσα επιστρέφουν."}, {"n": "Ακύρωση πριν τη μεταφορά", "steps": [{"a": "Εκδότης", "i": "issuer", "t": "Έκδοση Παραστατικού", "k": "doc", "s": "Έκδοση Παραστατικού", "n": "Εκδίδεται πριν φορτωθεί το εμπόρευμα και διαβιβάζεται στο myDATA."}, {"a": "Εκδότης", "i": "issuer", "t": "Ακύρωση Παραστατικού", "k": "scan", "s": "Ακυρώθηκε", "n": "Η ακύρωση επιτρέπεται μόνο πριν ξεκινήσει η μεταφορά."}], "r": "Αν η μεταφορά έχει ήδη ξεκινήσει, το δελτίο δεν ακυρώνεται."}, {"n": "Λιανική με courier", "steps": [{"a": "Εκδότης (e-shop)", "i": "issuer", "t": "Έκδοση Παραστατικού", "k": "doc", "s": "Έκδοση Παραστατικού", "n": "Εκδίδει με «Διακίνηση» και «Μη Υπόχρεος Λήπτης»."}, {"a": "Courier", "i": "van", "t": "Έναρξη Διακίνησης", "k": "scan", "s": "Σε Μεταφορά", "n": "Σάρωση στη φόρτωση."}, {"a": "Κέντρο διαλογής (HUB)", "i": "hub", "t": "Άφιξη και αναχώρηση από HUB", "k": "scan", "s": "Σε Μεταφορά", "n": "Σάρωση σε κάθε πέρασμα από το κέντρο διαλογής."}, {"a": "Courier τελευταίου χιλιομέτρου", "i": "scooter", "t": "Ολοκλήρωση Διακίνησης", "k": "scan", "s": "Ολοκληρώθηκε", "n": "Ο courier παραδίδει και ολοκληρώνει τη διακίνηση."}], "r": "Ο ιδιώτης δεν σαρώνει."}, {"n": "Αγορά από ΕΕ με Αντίστροφο", "steps": [{"a": "Εσείς ως εισαγωγέας", "i": "issuer", "t": "Έκδοση Αντίστροφης Διακίνησης", "k": "doc", "s": "Έκδοση Παραστατικού", "n": "Η διεύθυνσή σας δεν προκύπτει από τα έγγραφα, οπότε εκδίδετε εσείς Δελτίο Αποστολής «Αντίστροφη Διακίνηση» πριν φύγει το φορτίο."}, {"a": "Μεταφορέας", "i": "truck", "t": "Έναρξη Διακίνησης", "k": "scan", "s": "Σε Μεταφορά", "n": "Σάρωση στη φόρτωση: όχημα και ώρα έναρξης."}, {"a": "Μεταφορέας", "i": "truck", "t": "Παράδοση", "k": "scan", "s": "Παράδοση (εκκρεμεί επιβεβαίωση λήπτη)", "n": "Ο μεταφορέας δηλώνει την παράδοση στον προορισμό."}, {"a": "Εσείς ως λήπτης", "i": "receiver", "t": "Παραλαβή", "k": "scan", "s": "Ολοκληρώθηκε", "n": "Σαρώνετε την παραλαβή στην αποθήκη σας."}], "r": "Τα αγαθά μπαίνουν στην αποθήκη μέσω του Αντίστροφου. ΔΠΠ χρειάζεται μόνο για έλλειμμα ή πλεόνασμα."}],WIZ={"q": "Τι κάνετε στη διακίνηση;", "o": [["Εκδίδω και στέλνω εμπόρευμα", {"q": "Ποιος είναι ο αγοραστής;", "o": [["Επιχείρηση στην Ελλάδα", {"q": "Ποιος μεταφέρει;", "o": [["Εγώ, με δικό μου όχημα", {"r": {"role": "Εκδότης και μεταφορέας", "scans": ["Έναρξη Διακίνησης: σαρώνετε στη φόρτωση", "Παράδοση: τη δηλώνετε στον προορισμό", "Ο πελάτης σαρώνει την Παραλαβή"], "lane": "1Α", "note": ""}}], ["Μεταφορική (ένας μεταφορέας)", {"r": {"role": "Εκδότης", "scans": ["Εκδίδετε το δελτίο πριν φορτωθεί το εμπόρευμα (δεν σαρώνετε)", "Ο μεταφορέας σαρώνει Έναρξη Διακίνησης και Παράδοση", "Ο πελάτης σαρώνει την Παραλαβή"], "lane": "2", "note": ""}}], ["Μεταφορική με μεταφόρτωση", {"r": {"role": "Εκδότης", "scans": ["Εκδίδετε το δελτίο πριν φορτωθεί το εμπόρευμα", "Ο πρώτος μεταφορέας σαρώνει Έναρξη Διακίνησης", "Κάθε επόμενος μεταφορέας σαρώνει Μεταφόρτωση. Ο τελευταίος σαρώνει Παράδοση", "Ο πελάτης σαρώνει την Παραλαβή"], "lane": "3", "note": ""}}], ["Ο αγοραστής, με δικό του όχημα", {"r": {"role": "Εκδότης", "scans": ["Εκδίδετε το δελτίο πριν φορτωθεί το εμπόρευμα", "Ο αγοραστής σαρώνει Έναρξη Διακίνησης ως μεταφορέας", "Φτάνοντας στην έδρα του, σαρώνει Παραλαβή"], "lane": "1Β", "note": ""}}]]}], ["Ιδιώτης", {"q": "Ποιος μεταφέρει;", "o": [["Εγώ, με δικό μου όχημα", {"r": {"role": "Εκδότης και μεταφορέας", "scans": ["Εκδίδετε με «Διακίνηση» και «Μη Υπόχρεος Λήπτης»", "Σαρώνετε Έναρξη Διακίνησης στη φόρτωση", "Ολοκληρώνετε εσείς τη διακίνηση. Ο ιδιώτης δεν σαρώνει"], "lane": "5", "note": "Ο ιδιώτης δεν σαρώνει, οπότε τη διακίνηση την ολοκληρώνει ο μεταφορέας, δηλαδή εσείς."}}], ["Courier ή μεταφορική", {"r": {"role": "Εκδότης (e-shop)", "scans": ["Εκδίδετε με «Διακίνηση» και «Μη Υπόχρεος Λήπτης»", "Ο courier σαρώνει στη φόρτωση και σε κάθε πέρασμα από το HUB", "Ο courier ολοκληρώνει τη διακίνηση με την παράδοση. Ο ιδιώτης δεν σαρώνει"], "lane": "5", "note": ""}}]]}], ["Πελάτης στο εξωτερικό (ΕΕ ή τρίτη χώρα)", {"q": "Ποιος μεταφέρει;", "o": [["Εγώ ή ελληνική μεταφορική", {"r": {"role": "Εκδότης (και μεταφορέας, αν μεταφέρετε εσείς)", "scans": ["Εκδίδετε με «Διακίνηση» και «Μη Υπόχρεος Λήπτης»", "Ο Έλληνας μεταφορέας σαρώνει Έναρξη Διακίνησης και ολοκληρώνει τη διακίνηση", "Ο πελάτης στο εξωτερικό δεν σαρώνει"], "lane": "13", "note": ""}}], ["Αλλοδαπός μεταφορέας που παραλαμβάνει από την αποθήκη μου", {"r": {"role": "Εκδότης", "scans": ["Εκδίδετε με «Διακίνηση» και «Μη Υπόχρεος Λήπτης»", "Παραδίδετε τα αγαθά στον αλλοδαπό μεταφορέα", "Ολοκληρώνετε εσείς τη διακίνηση (ή επιλέγετε «Χωρίς Ψηφιακή Παρακολούθηση»)"], "lane": "14", "note": ""}}]]}]]}], ["Παραλαμβάνω εμπόρευμα", {"q": "Από πού έρχεται;", "o": [["Από ελληνική επιχείρηση", {"q": "Ποιος μεταφέρει;", "o": [["Ο προμηθευτής ή μεταφορική", {"r": {"role": "Λήπτης", "scans": ["Σαρώνετε Παραλαβή σε πραγματικό χρόνο, όταν ολοκληρωθεί η παραλαβή", "Για ελλείμματα ή πλεονάσματα εκδίδετε ΔΠΠ 10.1 μέσα σε 15 ημέρες"], "lane": "2", "note": ""}}], ["Εγώ, με δικό μου όχημα", {"r": {"role": "Λήπτης και μεταφορέας", "scans": ["Σαρώνετε Έναρξη Διακίνησης στη φόρτωση, ως μεταφορέας", "Φτάνοντας στην έδρα σας, σαρώνετε Παραλαβή. Δεν υπάρχει βήμα «Παράδοση»", "Για ελλείμματα ή πλεονάσματα εκδίδετε ΔΠΠ 10.1 μέσα σε 15 ημέρες"], "lane": "1Β", "note": ""}}], ["Παραλαμβάνει άλλος για λογαριασμό μου", {"r": {"role": "Παραλήπτης Τρίτος", "scans": ["Ο παραλήπτης τρίτος σαρώνει την Παραλαβή, με τις ίδιες υποχρεώσεις του λήπτη", "Για διαφορές εκδίδεται ΔΠΠ 10.1 μέσα σε 15 ημέρες"], "lane": "4", "note": ""}}]]}], ["Από ΕΕ ή τρίτη χώρα", {"q": "Η διεύθυνση της εγκατάστασής σας γράφεται στα έγγραφα (CMR, φορτωτική);", "o": [["Ναι, ακριβής", {"r": {"role": "Λήπτης", "scans": ["Δεν υπάρχει ελληνικό δελτίο, άρα δεν σαρώνετε", "Εκδίδετε ΔΠΠ 10.2 μέσα σε 5 ημέρες από την παραλαβή, για κάθε είδος (απόθεμα, πάγιο κ.λπ.)"], "lane": "9", "note": ""}}], ["Όχι, δεν προκύπτει (λιμάνι, τελωνείο)", {"r": {"role": "Εισαγωγέας και λήπτης", "scans": ["Εκδίδετε Δελτίο Αποστολής «Αντίστροφη Διακίνηση» πριν φύγει το φορτίο", "Ο μεταφορέας σαρώνει Έναρξη Διακίνησης και Παράδοση", "Εσείς σαρώνετε Παραλαβή. ΔΠΠ μόνο για έλλειμμα ή πλεόνασμα"], "lane": "10", "note": ""}}], ["Όχι, και το δελτίο το εκδίδει ο εκτελωνιστής", {"r": {"role": "Λήπτης", "scans": ["Ο εκτελωνιστής εκδίδει συνοπτικό δελτίο (είδος και συσκευασίες)", "Ο μεταφορέας σαρώνει Έναρξη Διακίνησης και Παράδοση", "Εσείς σαρώνετε Παραλαβή. ΔΠΠ μόνο για έλλειμμα ή πλεόνασμα"], "lane": "11", "note": ""}}], ["Παραλαμβάνει τρίτος (3PL, πελάτης μου)", {"r": {"role": "Παραλήπτης Τρίτος", "scans": ["Ο τρίτος που παραλαμβάνει εκδίδει ΔΠΠ 10.2 μέσα σε 5 ημέρες", "Αν η τελική διεύθυνση δεν γράφεται στα έγγραφα, χρειάζεται Αντίστροφη Διακίνηση πριν από την αναχώρηση"], "lane": "12", "note": "Για αρκετές περιπτώσεις με παράδοση σε τρίτο αναμένονται διευκρινίσεις από την ΑΑΔΕ."}}]]}]]}], ["Μεταφέρω εμπόρευμα για άλλους", {"q": "Τι μεταφέρετε;", "o": [["Εμπορεύματα επιχειρήσεων (μεταφορική)", {"q": "Υπάρχει μεταφόρτωση σε άλλο όχημα ή αποθήκη;", "o": [["Όχι", {"r": {"role": "Μεταφορέας", "scans": ["Σαρώνετε Έναρξη Διακίνησης στη φόρτωση (όχημα και ώρα)", "Στον προορισμό σαρώνετε Παράδοση ή, αν χρειαστεί, Μερική ή Μη Παράδοση", "Ο λήπτης σαρώνει την Παραλαβή"], "lane": "2", "note": ""}}], ["Ναι", {"r": {"role": "Μεταφορέας", "scans": ["Ο πρώτος μεταφορέας σαρώνει Έναρξη Διακίνησης", "Ο επόμενος μεταφορέας ή η αποθήκη σαρώνει Μεταφόρτωση, με δρομολόγιο και ώρα", "Αν η μεταφόρτωση δεν ολοκληρωθεί σε 24 ώρες, η αποθήκη γίνεται «Μεταφορέας»", "Ο τελευταίος μεταφορέας σαρώνει Παράδοση"], "lane": "3", "note": ""}}]]}], ["Δέματα σε ιδιώτες (courier)", {"r": {"role": "Courier", "scans": ["Σαρώνετε στη φόρτωση", "Σαρώνετε στην άφιξη και στην αναχώρηση από κάθε HUB", "Με την παράδοση ολοκληρώνετε τη διακίνηση. Ο ιδιώτης δεν σαρώνει"], "lane": "5", "note": ""}}]]}]]},GL=[["ΨΠΔ", "Ψηφιακά Παραστατικά Διακίνησης: τα δελτία και τα τιμολόγια με «Διακίνηση» που διαβιβάζονται στο myDATA πριν από τη μεταφορά."], ["myDATA", "Η ψηφιακή πλατφόρμα της ΑΑΔΕ, στην οποία διαβιβάζονται τα παραστατικά."], ["ΔΠΠ", "Δελτίο Ποσοτικής Παραλαβής (τύποι 10.1 και 10.2): δηλώνει τις ποσότητες που παραλήφθηκαν πραγματικά."], ["Αντίστροφη Διακίνηση", "Δελτίο Αποστολής που εκδίδει ο ίδιος ο αγοραστής όταν παραλαμβάνει ο ίδιος εμπόρευμα από τον προμηθευτή."], ["Μη Υπόχρεος Λήπτης", "Ένδειξη που επιλέγεται όταν αυτός που παραλαμβάνει είναι ιδιώτης ή αλλοδαπή επιχείρηση."], ["Παραλήπτης Τρίτος", "Αυτός που παραλαμβάνει στην πράξη, όταν ο αγοραστής ζητά να παραδοθεί το εμπόρευμα αλλού."], ["Μεταφόρτωση", "Η παραλαβή των αγαθών από το επόμενο μεταφορικό μέσο ή από αποθήκη, στη διάρκεια της διακίνησης."], ["HUB", "Το κέντρο διαλογής μιας εταιρείας courier."], ["3PL", "Εταιρεία logistics που αποθηκεύει και διακινεί εμπορεύματα για λογαριασμό άλλης επιχείρησης."]];
+function discHTML(){const n=document.querySelector('aside.notice');return n?'<aside class="notice in-res" role="note">'+n.innerHTML+'</aside>':''}
+function printHTML(title,meta,html){
+  const d=document.createElement('div');d.className='printarea';
+  d.innerHTML='<h1>'+esc(title)+'</h1><div class="pm">'+esc(meta)+'</div>'+html+discHTML()+'<div class="pu">ACBO Accounting & Bookkeeping · '+esc(location.origin+location.pathname)+' · Εκτυπώθηκε '+new Date().toLocaleDateString('el-GR')+'</div>';
+  document.body.appendChild(d);document.body.classList.add('pr-area');
+  const done=()=>{document.body.classList.remove('pr-area');d.remove();window.removeEventListener('afterprint',done)};
+  window.addEventListener('afterprint',done);window.print();
+}
+/* γλωσσάρι με επεξήγηση */
+const GLM={};GL.forEach(g=>GLM[g[0]]=g[1]);
+const GLRE=new RegExp('('+Object.keys(GLM).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')');
+function glossify(root){
+  if(!root)return;const seen={};
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{
+    if(!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;
+    const p=n.parentElement;if(!p||p.closest('abbr,button,h1,h2,h3,b,.pl,.pls,.st,.tab,textarea,select,option,script,style,#gltip,.tg'))return NodeFilter.FILTER_REJECT;
+    return GLRE.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+  const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(n=>{
+    const m=n.nodeValue.match(GLRE);if(!m||seen[m[1]])return;seen[m[1]]=1;
+    const i=m.index,t=n.nodeValue;
+    const a=document.createElement('abbr');a.className='gl';a.tabIndex=0;a.setAttribute('role','button');a.dataset.g=m[1];a.textContent=m[1];
+    const frag=document.createDocumentFragment();
+    frag.append(document.createTextNode(t.slice(0,i)),a,document.createTextNode(t.slice(i+m[1].length)));
+    n.replaceWith(frag);
+  });
+}
+let tipEl=null;
+function hideTip(){if(tipEl){tipEl.remove();tipEl=null}}
+function showTip(a){
+  hideTip();const t=document.createElement('div');t.id='gltip';t.setAttribute('role','tooltip');
+  t.textContent=a.dataset.g+': '+GLM[a.dataset.g];
+  (a.closest('dialog')||document.body).appendChild(t);tipEl=t;
+  const r=a.getBoundingClientRect(),tr=t.getBoundingClientRect();
+  let x=Math.min(Math.max(8,r.left),innerWidth-tr.width-8),y=r.bottom+6;
+  if(y+tr.height>innerHeight-8)y=Math.max(8,r.top-tr.height-6);
+  t.style.left=x+'px';t.style.top=y+'px';
+}
+document.addEventListener('mouseover',e=>{const a=e.target.closest&&e.target.closest('abbr.gl');if(a)showTip(a)});
+document.addEventListener('mouseout',e=>{if(e.target.closest&&e.target.closest('abbr.gl'))hideTip()});
+document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('abbr.gl'))showTip(e.target)});
+document.addEventListener('focusout',hideTip);
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('abbr.gl');if(a)showTip(a);else hideTip()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()});
+/* προσομοιωτής */
+let simI=0,simS=0;
+const ico=n=>'<span class="bd c-'+n+'"><svg class="ico" aria-hidden="true"><use href="#i-'+n+'"/></svg></span>';
+function drawSim(){
+  const sc=SIM[simI],steps=sc.steps,cur=simS>0?steps[simS-1].s:'–';
+  let h='<div class="chips" role="group" aria-label="Σενάριο">'+SIM.map((x,i)=>'<button type="button" class="chip" data-i="'+i+'" aria-pressed="'+(i===simI)+'">'+esc(x.n)+'</button>').join('')+'</div>';
+  const seen=[];steps.forEach(s=>{if(!seen.includes(s.s))seen.push(s.s)});
+  h+='<div class="sbar" aria-label="Κατάσταση δελτίου"><span>Κατάσταση:</span>'+(simS?'<span class="stt on">'+esc(cur)+'</span>':'<span class="stt">Δεν έχει εκδοθεί ακόμη</span>')+'</div>';
+  if(simS<steps.length){
+    const s=steps[simS];
+    h+='<div class="nextb">'+ico(s.i)+'<div><b>'+esc(s.a)+'</b><p>Επόμενη ενέργεια: «'+esc(s.t)+'». '+esc(s.n)+'</p><button type="button" class="btn p scan" id="simGo">'+(s.k==='scan'?'Σάρωση QR':'Εκτέλεση')+'</button></div></div>';
+  }else{
+    h+='<div class="fin"><b>Η διαδικασία ολοκληρώθηκε: '+esc(cur)+'</b>'+esc(sc.r)+'</div>'+discHTML();
+  }
+  if(simS){h+='<ul class="slog">'+steps.slice(0,simS).map(s=>'<li><span><b>'+esc(s.a)+'</b>: '+esc(s.t)+'</span></li>').join('')+'</ul>'}
+  h+='<div class="tact">'+(simS?'<button type="button" class="btn" id="simRe">↺ Από την αρχή</button>':'')+(simS>=steps.length?'<button type="button" class="btn" id="simPr">🖨️ Εκτύπωση</button>':'')+'</div>';
+  $('#simB').innerHTML=h;glossify($('#simB'));
+}
+$('#simB').addEventListener('click',e=>{
+  const c=e.target.closest('.chip');if(c){simI=+c.dataset.i;simS=0;drawSim();return}
+  if(e.target.closest('#simGo')){simS++;drawSim();return}
+  if(e.target.closest('#simRe')){simS=0;drawSim();return}
+  if(e.target.closest('#simPr')){const sc=SIM[simI];
+    printHTML('Προσομοίωση δελτίου: '+sc.n,'Ψηφιακά Παραστατικά Διακίνησης',
+      '<ol>'+sc.steps.map(s=>'<li><b>'+esc(s.a)+'</b>: '+esc(s.t)+'. '+esc(s.n)+'</li>').join('')+'</ol><div class="fin"><b>Αποτέλεσμα: '+esc(sc.steps[sc.steps.length-1].s)+'</b>'+esc(sc.r)+'</div>')}
+});
+/* οδηγός ρόλου */
+let wPath=[];
+function wNode(){let n=WIZ;wPath.forEach(i=>n=n.o[i][1]);return n}
+function laneBtn(code){return '<button type="button" class="btn" data-lane="'+code+'">Δείτε τη ροή '+code+'</button>'}
+function drawWiz(){
+  const n=wNode();let h='';
+  if(wPath.length){let t=WIZ,labs=[];wPath.forEach(i=>{labs.push(t.o[i][0]);t=t.o[i][1]});h+='<div class="wcrumb">'+labs.map(esc).join(' › ')+'</div>'}
+  if(n.r){const r=n.r;
+    h+='<div class="wres"><h3>Ο ρόλος σας: '+esc(r.role)+'</h3><b>Τι σαρώνετε και πότε</b><ul>'+r.scans.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+(r.note?'<p>'+esc(r.note)+'</p>':'')+'</div>'+discHTML()+
+      '<div class="tact">'+laneBtn(r.lane)+'<button type="button" class="btn" id="wizPr">🖨️ Εκτύπωση</button><button type="button" class="btn" id="wizRe">↺ Από την αρχή</button></div>';
+  }else{
+    h+='<div class="wq">'+esc(n.q)+'</div><div class="wopts">'+n.o.map((o,i)=>'<button type="button" class="wopt" data-i="'+i+'">'+esc(o[0])+'</button>').join('')+'</div>'+(wPath.length?'<div class="tact"><button type="button" class="btn" id="wizBk">← Πίσω</button></div>':'');
+  }
+  $('#wizB').innerHTML=h;glossify($('#wizB'));
+}
+$('#wizB').addEventListener('click',e=>{
+  const o=e.target.closest('.wopt');if(o){wPath.push(+o.dataset.i);drawWiz();return}
+  if(e.target.closest('#wizBk')){wPath.pop();drawWiz();return}
+  if(e.target.closest('#wizRe')){wPath=[];drawWiz();return}
+  const l=e.target.closest('[data-lane]');if(l){const h3=[...document.querySelectorAll('#skanarisma .lane h3')].find(x=>x.textContent.startsWith(l.dataset.lane+'.'));
+    if(h3){const ln=h3.closest('.lane');ln.scrollIntoView({behavior:'smooth',block:'center'});ln.style.outline='3px solid var(--accent)';setTimeout(()=>{ln.style.outline=''},2200)}return}
+  if(e.target.closest('#wizPr')){const r=wNode().r;
+    printHTML('Ποιος είμαι εγώ: '+r.role,'Ψηφιακά Παραστατικά Διακίνησης · Ροή '+r.lane,'<p><b>Ο ρόλος σας: '+esc(r.role)+'</b></p><ul>'+r.scans.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+(r.note?'<p>'+esc(r.note)+'</p>':''))}
+});
+/* υπολογιστής προθεσμίας */
+function drawDc(){
+  const v=$('#dcDate').value,n=+$('#dcType').value,o=$('#dcRes');
+  if(!v){o.textContent='Επιλέξτε ημερομηνία.';return}
+  const d=new Date(v+'T12:00:00');d.setDate(d.getDate()+n);
+  const f=d.toLocaleDateString('el-GR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  o.innerHTML='<b>Ενδεικτική λήξη: '+esc(f)+'</b><br>Η προθεσμία υπολογίζεται σε ημερολογιακές ημέρες (όχι εργάσιμες), από την επομένη της παραλαβής.';
+}
+$('#dcDate').addEventListener('input',drawDc);$('#dcType').addEventListener('change',drawDc);
+drawSim();drawWiz();glossify($('#skanarisma'));
 
 /* ---------- Εκκίνηση ---------- */
 renderList();drawQ();
