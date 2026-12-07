@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9h/oJZYAXIThF0B6XpgE8bKwpu5VfsscFn2G68LcYW8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-37mAsPDLCPRu0yRe8D6UsbNfKIQH6Lt4RJDP+Fc1VaQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="favicon.ico?v=2" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png?v=2"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png?v=2"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2"><title>Ψηφιακό Δελτίο Αποστολής: απλός οδηγός | ACBO</title>
 <meta name="description" content="Ποιο παραστατικό εκδίδω όταν μεταφέρω εμπορεύματα; Απλός οδηγός για το ψηφιακό δελτίο αποστολής με πάνω από 60 πραγματικές περιπτώσεις: συνεργεία, service, τεχνίτες, μεταφορείς, αγρότες, e-shop.">
@@ -277,6 +277,33 @@ em.nw{font-style:normal;margin-left:auto;align-self:flex-start;background:var(--
  .printarea ul,.printarea ol{margin:6px 0 6px 20px}
  .printarea .pu{margin-top:14px;font-size:12px;color:#555}
 }
+/* ---- Προσομοιωτής: σκηνές ---- */
+#simDlg{width:min(900px,calc(100vw - 16px))}
+.stage{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(#E6F0FF,#F8F6FF 72%)}
+.stage svg{display:block;width:100%;height:auto}
+.mv{animation:mv var(--d,1s) var(--dl,0s) ease-in-out both}
+.mvfo{animation:mv var(--d,1s) var(--dl,0s) ease-in-out both,fo .25s var(--dl2,0s) both}
+@keyframes mv{from{transform:translate(var(--ax,0px),var(--ay,0px))}to{transform:translate(var(--bx,0px),var(--by,0px))}}
+@keyframes fo{to{opacity:0}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.fo{animation:fo .3s var(--dl,0s) both}
+.fi{animation:fi .5s var(--dl,0s) both}
+.pop{transform-box:fill-box;transform-origin:50% 100%;animation:pop .45s var(--dl,0s) both}
+@keyframes pop{0%{transform:scale(0);opacity:0}70%{transform:scale(1.12);opacity:1}100%{transform:scale(1);opacity:1}}
+.arc{animation:arc 1.1s var(--dl,0s) ease-in-out both}
+@keyframes arc{0%{transform:translate(0,0)}50%{transform:translate(calc(var(--dx)/2),-80px)}100%{transform:translate(var(--dx),0)}}
+.go .whl{transform-box:fill-box;transform-origin:center;animation:spin .4s linear var(--wn,4) var(--dl,0s)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tap{transform-box:fill-box;transform-origin:center;animation:tap .8s ease-in-out infinite}
+@keyframes tap{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.beam{animation:beam .9s ease-in-out infinite alternate}
+@keyframes beam{to{transform:translateY(36px)}}
+.sdots{display:flex;gap:6px;justify-content:center;margin:10px 0 2px}
+.sdots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.sdots i.on{background:var(--ok)}.sdots i.cur{background:var(--accent);transform:scale(1.25)}
+.scap{margin-top:10px;font-size:15.5px;line-height:1.45}
+.scap b{color:var(--accent-strong)}
+@media (prefers-reduced-motion:reduce){.stage *{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important}}
 /* ---- Σάρωση QR ---- */
 .st{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 4px}
 .st span{background:var(--deep);color:var(--deep-fg);font:700 14.5px var(--f-d);padding:8px 14px;border-radius:999px}
@@ -355,6 +382,7 @@ em.nw{font-style:normal;margin-left:auto;align-self:flex-start;background:var(--
     <button class="tab" role="tab" data-t="erotiseis" aria-selected="false">❓ Ερωτήσεις</button>
     <button class="tab" role="tab" data-t="odigos" aria-selected="true">🔎 Βρείτε την περίπτωσή σας</button>
     <button class="tab" role="tab" data-t="skanarisma" aria-selected="false">📲 Σάρωση QR</button>
+    <button class="tab" role="tab" data-t="prosomoiotis" aria-selected="false">🎬 Προσομοιωτής</button>
     <button class="tab" role="tab" data-t="imerominies" aria-selected="false">📅 Ημερομηνίες</button>
     <button class="tab" role="tab" data-t="test" aria-selected="false">✅ Τεστ</button>
   </div>
@@ -431,7 +459,7 @@ em.nw{font-style:normal;margin-left:auto;align-self:flex-start;background:var(--
 
   <div class="tools">
     <div class="tool" id="wiz"><h2 class="sec">Ποιος είμαι εγώ;</h2><p class="lcn">Απαντήστε σε λίγες ερωτήσεις και δείτε ποιον ρόλο έχετε και τι σαρώνετε.</p><div id="wizB"></div></div>
-    <div class="tool" id="sim"><h2 class="sec">Προσομοιωτής δελτίου</h2><p class="lcn">Διαλέξτε σενάριο και πατήστε τα κουμπιά βήμα προς βήμα. Δείτε πώς αλλάζει η κατάσταση του δελτίου.</p><div id="simB"></div></div>
+    </div></div>
   </div>
 
 
@@ -504,6 +532,12 @@ em.nw{font-style:normal;margin-left:auto;align-self:flex-start;background:var(--
   <p class="lcn" style="margin-top:16px"><b>Νομικό πλαίσιο:</b> Α.1123/2024 όπως ισχύει μετά την Α.1233/2026, Παράρτημα ΙΙ ενότητες 1.2.3, 1.2.4, 5, 9, 10.1 και 12, και άρθρο 7 παρ. 6 για τα courier. Α.1122/2024 άρθρο 3 παρ. 3, 4 και 6 για τις προθεσμίες. Έναρξη της σάρωσης: 1/1/2027 (Φάση Β1), από την Α.1198/2026. Για τις αγορές από ΕΕ και τρίτες χώρες: Α.1122/2024 άρθρο 3 παρ. 5, Ε.2030/2025 παρ. 8 και Παράρτημα ΙΙ ενότητες 7.1.2 και 7.1.3. Για τις καταστάσεις επιστροφής: Παράρτημα ΙΙ ενότητες 1.2.4.2 και 9 και τεχνική τεκμηρίωση REST API Ψηφιακής Διακίνησης 2.0.2 της ΑΑΔΕ.</p>
 </section>
 
+<section class="panel" id="prosomoiotis" role="tabpanel" hidden>
+  <h2 class="sec">Προσομοιωτής δελτίου</h2>
+  <p class="lead">Διαλέξτε μια μεταφορά. Ανοίγει ένα παράθυρο όπου πατάτε βήμα βήμα και βλέπετε την κίνηση σε κάθε στάδιο.</p>
+  <div class="tools"><div class="tool" id="sim"><div id="simB" class="chips"></div></div></div>
+</section>
+
 <!-- ========== ΗΜΕΡΟΜΗΝΙΕΣ ========== -->
 <section class="panel" id="imerominies" role="tabpanel" hidden>
   <p class="lead">Τι ισχύει και τι ακολουθεί.</p>
@@ -549,6 +583,10 @@ em.nw{font-style:normal;margin-left:auto;align-self:flex-start;background:var(--
   </div>
 </footer>
 
+<dialog id="simDlg" aria-labelledby="simT">
+  <div class="dlg-h"><div><div class="cat">Προσομοιωτής δελτίου</div><h3 id="simT"></h3></div><button class="x" id="simX" aria-label="Κλείσιμο">×</button></div>
+  <div class="dlg-b" id="simDB"></div>
+</dialog>
 <dialog id="dlg" aria-labelledby="dlgT">
   <div class="dlg-h"><div><div class="cat" id="dlgC"></div><h3 id="dlgT"></h3></div><button class="x" id="dlgX" aria-label="Κλείσιμο">×</button></div>
   <div class="dlg-b" id="dlgB"></div>
@@ -1089,7 +1127,7 @@ function glossify(root){
   if(!root)return;const seen={};
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{
     if(!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;
-    const p=n.parentElement;if(!p||p.closest('abbr,button,h1,h2,h3,b,.pl,.pls,.st,.tab,textarea,select,option,script,style,#gltip,.tg'))return NodeFilter.FILTER_REJECT;
+    const p=n.parentElement;if(!p||p.closest('svg,abbr,button,h1,h2,h3,b,.pl,.pls,.st,.tab,textarea,select,option,script,style,#gltip,.tg'))return NodeFilter.FILTER_REJECT;
     return GLRE.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
   const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
   nodes.forEach(n=>{
@@ -1118,32 +1156,80 @@ document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('a
 document.addEventListener('focusout',hideTip);
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('abbr.gl');if(a)showTip(a);else hideTip()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()});
-/* προσομοιωτής */
-let simI=0,simS=0;
+/* προσομοιωτής (παράθυρο με κινούμενες σκηνές) */
+SIM.forEach(sc=>{if(/Ακύρωση|ΕΕ/.test(sc.n))return;const f=sc.steps[0];sc.steps.splice(1,0,{a:f.a.replace(' (e-shop)',''),i:'issuer',t:'Φόρτωση εμπορεύματος',k:'phys',s:f.s,n:'Το εμπόρευμα φορτώνεται στο όχημα. Εδώ δεν υπάρχει σάρωση.'})});
+const CL={is:'#5B4B8A',dr:'#E08A1E',rc:'#2E8B6A',hb:'#1F8A9E',pr:'#3B82C4',bad:'#C62828',ok:'#2E8B6A',wn:'#C27A10'},SK='#F2C9A0';
+const mvS=(ax,ay,bx,by,d,dl,x)=>'--ax:'+ax+'px;--ay:'+ay+'px;--bx:'+bx+'px;--by:'+by+'px;--d:'+d+'s;--dl:'+dl+'s;'+(x||'');
+function gPerson(x,c,o){o=o||{};return '<g transform="translate(0,0)" '+(o.fi!=null?'class="fi" style="--dl:'+o.fi+'s"':'')+'><g transform="translate('+x+',0)"><ellipse cx="0" cy="262" rx="18" ry="4" fill="#0002"/><rect x="-10" y="234" width="8" height="28" rx="3" fill="#3A3A55"/><rect x="2" y="234" width="8" height="28" rx="3" fill="#3A3A55"/><rect x="-15" y="192" width="30" height="48" rx="13" fill="'+c+'"/><circle cx="0" cy="177" r="14" fill="'+SK+'"/><path d="M-14 175a14 14 0 0 1 28 0z" fill="#4A3A2A"/>'+(o.ph?'<rect x="6" y="204" width="8" height="18" rx="4" fill="'+c+'" transform="rotate(-25 10 212)"/><g class="tap"><rect x="9" y="188" width="14" height="24" rx="3" fill="#1F1F2E"/><rect x="11" y="191" width="10" height="17" rx="1.5" fill="#7FE3B5"/></g>':'')+'</g></g>'}
+function gBub(x,t,c,dl){const w=t.length*12.5+34;x=Math.min(Math.max(x,w/2+4),716-w/2);return '<g transform="translate('+x+',150)"><g class="pop" style="--dl:'+dl+'s"><rect x="'+(-w/2)+'" y="-44" width="'+w+'" height="40" rx="14" fill="'+c+'"/><path d="M-8 -5L0 8L8 -5z" fill="'+c+'"/><text x="0" y="-17" text-anchor="middle" font-size="19" font-weight="700" fill="#fff" font-family="inherit">'+t+'</text></g></g>'}
+function gBox(x,y,st,cls){return '<g '+(cls?'class="'+cls+'" ':'')+'style="'+(st||'')+'" transform="'+(st?'':'translate('+x+','+y+')')+'"><rect x="0" y="0" width="28" height="28" rx="3" fill="#D39A52" stroke="#8A5D26" stroke-width="2"/><rect x="11" y="0" width="6" height="28" fill="#F0D9A8"/></g>'}
+function gBld(x,w,c,k){let d='';if(k==='hub')d='<rect x="'+(x+18)+'" y="190" width="'+(w-36)+'" height="72" rx="4" fill="#DDEBEE" stroke="'+c+'" stroke-width="2"/>'+[0,1,2,3,4].map(i=>'<rect x="'+(x+18)+'" y="'+(196+i*13)+'" width="'+(w-36)+'" height="3" fill="'+c+'" opacity=".35"/>').join('');else d='<rect x="'+(x+w/2-15)+'" y="206" width="30" height="56" rx="4" fill="'+c+'" opacity=".9"/><rect x="'+(x+14)+'" y="170" width="26" height="22" rx="3" fill="#CFE8F5"/><rect x="'+(x+w-40)+'" y="170" width="26" height="22" rx="3" fill="#CFE8F5"/>';return '<path d="M'+(x-8)+' 152L'+(x+w/2)+' 106L'+(x+w+8)+' 152z" fill="'+c+'"/><rect x="'+x+'" y="150" width="'+w+'" height="112" rx="6" fill="#fff" stroke="'+c+'" stroke-width="3"/>'+d}
+function gTruck(a,b,d,dl,o){o=o||{};const c=o.c||CL.dr,moving=a!==b,wn=Math.ceil(d/.4);
+  const cargo=o.closed?'<rect x="0" y="184" width="94" height="60" rx="8" fill="#fff" stroke="'+c+'" stroke-width="3"/><rect x="10" y="198" width="74" height="9" rx="3" fill="'+c+'"/><rect x="34" y="214" width="26" height="20" rx="3" fill="#D39A52" stroke="#8A5D26" stroke-width="2"/>':'<rect x="0" y="230" width="94" height="12" rx="3" fill="#6B6B80"/>'+(o.boxes||[]).map(k=>gBox(6+k*28,202)).join('');
+  const wh=[22,112].map(cx=>'<g transform="translate('+cx+',252)"><circle r="12" fill="#2B2B38"/><g class="whl"><circle r="5" fill="#BBB"/><rect x="-1" y="-11" width="2" height="6" fill="#BBB"/></g></g>').join('');
+  const body=cargo+'<path d="M96 206h24l16 24v14H96z" fill="'+c+'"/><path d="M104 212h14l9 14h-23z" fill="#CFE8F5"/>'+wh;
+  return '<g class="mv'+(moving?' go':'')+(o.fo?'':'')+'" style="'+mvS(a,0,b,0,moving?d:.01,dl,'--wn:'+wn+';')+'">'+(o.flip?'<g transform="translate(136,0) scale(-1,1)">'+body+'</g>':'<g>'+body+'</g>')+'</g>'}
+function gScoot(a,b,d,dl){return '<g class="mv go" style="'+mvS(a,0,b,0,d,dl,'--wn:'+Math.ceil(d/.4)+';')+'"><g>'+[14,86].map(cx=>'<g transform="translate('+cx+',250)"><circle r="12" fill="#2B2B38"/><g class="whl"><circle r="5" fill="#BBB"/><rect x="-1" y="-11" width="2" height="6" fill="#BBB"/></g></g>').join('')+'<path d="M14 250L30 220h38l18 30" stroke="#3B82C4" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M68 220L74 192h12" stroke="#333" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="-10" y="176" width="36" height="32" rx="5" fill="#E08A1E" stroke="#9A5B0C" stroke-width="2"/><rect x="32" y="172" width="26" height="42" rx="11" fill="#E08A1E"/><circle cx="46" cy="160" r="13" fill="'+SK+'"/><path d="M33 158a13 13 0 0 1 26 0z" fill="#1F1F2E"/></g></g>'}
+function gDoc(ax,ay,bx,by,t,c,dl){return '<g class="mv" style="'+mvS(ax,ay,bx,by,1.2,dl)+'"><g class="fi" style="--dl:'+Math.max(0,dl-.5)+'s"><rect x="-22" y="-28" width="44" height="56" rx="5" fill="#fff" stroke="'+c+'" stroke-width="3"/><rect x="-14" y="-18" width="28" height="4" fill="'+c+'"/><rect x="-14" y="-9" width="22" height="4" fill="#BBB"/><rect x="-14" y="0" width="26" height="4" fill="#BBB"/><text x="0" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="'+c+'">'+t+'</text></g></g>'}
+function gCloud(x,y,dl){return '<g transform="translate('+x+','+y+')"><g class="fi" style="--dl:'+dl+'s"><path d="M-48 16a22 22 0 0 1 4-42 30 30 0 0 1 56-6 24 24 0 0 1 34 22 18 18 0 0 1-6 26z" fill="#EDE9F8" stroke="'+CL.is+'" stroke-width="3"/><text x="2" y="4" text-anchor="middle" font-size="17" font-weight="700" fill="'+CL.is+'">myDATA</text></g></g>'}
+function gChk(x,y,c,dl,bad){return '<g transform="translate('+x+','+y+')"><g class="pop" style="--dl:'+dl+'s"><circle r="22" fill="'+c+'"/>'+(bad?'<path d="M-9-9L9 9M9-9L-9 9" stroke="#fff" stroke-width="5" stroke-linecap="round"/>':'<path d="M-10 0l7 8 14-16" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')+'</g></g>'}
+function gQR(x,y,dl){const p=[1,1,1,0,1,1,0,1,1,0,1,0,1,1,1,1,0,1,0,1,1,1,0,0,1];let r='';p.forEach((v,i)=>{if(v)r+='<rect x="'+(i%5)*7+'" y="'+Math.floor(i/5)*7+'" width="6" height="6" fill="#222"/>'});return '<g transform="translate('+x+','+y+')"><g class="fo" style="--dl:'+(dl+1.6)+'s"><g class="fi" style="--dl:'+dl+'s"><rect x="-4" y="-4" width="43" height="43" rx="5" fill="#fff" stroke="#222" stroke-width="2"/>'+r+'<rect class="beam" x="-6" y="0" width="47" height="3" fill="#E53935"/></g></g></g>'}
+function sceneSVG(t,x){
+  const V=x.veh==='van',tc=V?{closed:true}:{},R=x.priv?CL.pr:CL.rc;
+  let h='<rect y="262" width="720" height="40" fill="#D9D6E6"/><rect y="262" width="720" height="3" fill="#B9B3D0"/>'+[0,1,2,3,4,5,6,7].map(i=>'<rect x="'+(20+i*92)+'" y="282" width="46" height="4" rx="2" fill="#fff"/>').join('');
+  const L=gBld(20,130,CL.is,'shop'),Rb=gBld(585,115,R,'home'),Hb=gBld(290,140,CL.hb,'hub');
+  const dr=(dl,ph)=>gPerson(592,CL.dr,{ph:ph,fi:dl});
+  switch(t){
+  case'idle':h+=L+Rb+gPerson(190,CL.is)+gTruck(300,300,0,0,tc);break;
+  case'issue':h+=L+Rb+gPerson(190,CL.is,{ph:1})+gTruck(300,300,0,0,tc)+gBub(190,x.t,CL.is,.2)+gDoc(240,190,390,70,'ΔΠ',CL.is,1.1)+gCloud(400,66,1.4)+gChk(470,40,CL.ok,2.5);break;
+  case'phys':h+=L+Rb+gPerson(168,CL.is)+gTruck(235,235,0,0,tc)+[0,1,2].map(i=>gBox(0,0,mvS(98,234,241+i*28,202,.9,.4+i*.7,''),'mv')).join('')+gBub(168,'Φόρτωση',CL.is,.1);break;
+  case'start':h+=L+Rb+gTruck(235,235,0,0,Object.assign({boxes:[0,1,2]},tc)).replace('class="mv"','class="mv"')+gPerson(392,CL.dr,{ph:1})+gQR(428,184,.4)+gBub(392,'Έναρξη Διακίνησης',CL.dr,1.9);break;
+  case'trans':h+=L+Rb+Hb+gTruck(150,150,0,0,{c:CL.dr})+gTruck(440,440,0,0,{c:CL.hb})+[0,1,2].map(i=>'<g transform="translate('+(156+i*28)+',202)"><g class="arc" style="--dx:290px;--dl:'+(1.3+i*.45)+'s">'+gBox(0,0,'')+'</g></g>').join('')+gPerson(360,CL.hb,{ph:1})+gBub(360,'Μεταφόρτωση',CL.hb,.3);break;
+  case'deliver':h+=L+Rb+gTruck(300,435,1.8,0,Object.assign({boxes:[0,1,2]},tc))+dr(1.9,1)+gBub(592,'Παράδοση',CL.dr,2.4);break;
+  case'receive':h+=L+Rb+gTruck(435,435,0,0,tc)+[0,1,2].map(i=>gBox(0,0,mvS(441+i*28,202,636,234,.9,1.2+i*.5,'--dl2:'+(2.1+i*.5)+'s;'),'mvfo')).join('')+gPerson(600,R,{ph:1})+gBub(600,'Παραλαβή',R,.3)+gChk(642,70,CL.ok,3.4);break;
+  case'partial':h+=L+Rb+gTruck(435,435,0,0,Object.assign({boxes:[2]},tc))+[0,1].map(i=>gBox(0,0,mvS(441+i*28,202,636,234,.9,1.4+i*.5,'--dl2:'+(2.3+i*.5)+'s;'),'mvfo')).join('')+gPerson(592,CL.dr,{ph:1})+gBub(592,'Μερική Παράδοση',CL.wn,.3);break;
+  case'dpp':h+=L+Rb+gTruck(435,435,0,0,Object.assign({boxes:[2]},tc))+gPerson(610,R,{ph:1})+gBub(610,'Έκδοση ΔΠΠ 10.2',R,.2)+gDoc(570,200,430,70,'ΔΠΠ',R,1.0)+gCloud(380,66,1.3)+gChk(300,50,CL.ok,2.4);break;
+  case'fail':h+=L+Rb+gTruck(435,435,0,0,Object.assign({boxes:[0,1,2]},tc))+gPerson(592,CL.dr,{ph:1})+gBub(592,'Μη Παράδοση',CL.bad,.3)+gChk(642,70,CL.bad,1.2,1);break;
+  case'ret':h+=L+Rb+gTruck(435,165,2.4,.2,Object.assign({boxes:[0,1,2],flip:true},tc))+gBub(300,'Σε επιστροφή',CL.wn,.4);break;
+  case'close':h+=L+Rb+gTruck(165,165,0,0,Object.assign({flip:true},tc))+[0,1,2].map(i=>gBox(0,0,mvS(171+i*28,202,92,234,.9,.5+i*.5,'--dl2:'+(1.4+i*.5)+'s;'),'mvfo')).join('')+gPerson(118,CL.is,{ph:1})+gBub(150,'Ολοκλήρωση',CL.is,.2)+gChk(85,70,CL.ok,2.9);break;
+  case'reject':h+=L+Rb+gTruck(435,435,0,0,Object.assign({boxes:[0,1,2]},tc))+gPerson(600,R,{ph:1})+gBub(600,'Απόρριψη',CL.bad,.3)+gChk(642,70,CL.bad,1.2,1);break;
+  case'cancel':h+=L+Rb+gTruck(300,300,0,0,tc)+gPerson(190,CL.is,{ph:1})+gBub(190,'Ακύρωση',CL.bad,.3)+gDoc(240,200,240,200,'ΔΠ',CL.is,0)+gChk(240,160,CL.bad,1.2,1);break;
+  case'hub':h+=L+Rb+Hb+gTruck(150,150,0,0,{closed:true})+gBox(0,0,mvS(300,234,362,234,.9,.6,'--dl2:1.5s;'),'mvfo')+gPerson(360,CL.hb,{ph:1})+gBub(360,'Σάρωση στο HUB',CL.hb,.3)+gChk(470,70,CL.ok,2);break;
+  case'last':h+=L+gBld(585,115,CL.pr,'home')+gScoot(300,470,1.8,0)+gPerson(610,CL.pr,{fi:1.9})+gBox(0,0,mvS(520,196,598,236,.8,2.4,'--dl2:3.2s;'),'mvfo')+gBub(520,'Ολοκλήρωση',CL.is,2.7)+gChk(642,70,CL.ok,3.4);break;
+  default:h+=L+Rb;}
+  return h}
+const TY={'Έκδοση Παραστατικού':'issue','Έκδοση Αντίστροφης Διακίνησης':'issue','Φόρτωση εμπορεύματος':'phys','Έναρξη Διακίνησης':'start','Μεταφόρτωση':'trans','Παράδοση':'deliver','Παραλαβή':'receive','Μερική Παράδοση':'partial','Έκδοση ΔΠΠ 10.2':'dpp','Σε επιστροφή':'ret','Μη Παράδοση':'fail','Απόρριψη Παραστατικού':'reject','Ακύρωση Παραστατικού':'cancel','Άφιξη και αναχώρηση από HUB':'hub'};
 const ico=n=>'<span class="bd c-'+n+'"><svg class="ico" aria-hidden="true"><use href="#i-'+n+'"/></svg></span>';
+let simI=0,simS=0;
+const simType=(st)=>st.t==='Ολοκλήρωση Διακίνησης'?(st.i==='scooter'?'last':'close'):(TY[st.t]||'idle');
+function simCtx(sc,st){return{veh:/courier/.test(sc.n)?'van':'truck',priv:/courier/.test(sc.n),t:st?st.t:''}}
 function drawSim(){
-  const sc=SIM[simI],steps=sc.steps,cur=simS>0?steps[simS-1].s:'–';
-  let h='<div class="chips" role="group" aria-label="Σενάριο">'+SIM.map((x,i)=>'<button type="button" class="chip" data-i="'+i+'" aria-pressed="'+(i===simI)+'">'+esc(x.n)+'</button>').join('')+'</div>';
-  const seen=[];steps.forEach(s=>{if(!seen.includes(s.s))seen.push(s.s)});
-  h+='<div class="sbar" aria-label="Κατάσταση δελτίου"><span>Κατάσταση:</span>'+(simS?'<span class="stt on">'+esc(cur)+'</span>':'<span class="stt">Δεν έχει εκδοθεί ακόμη</span>')+'</div>';
-  if(simS<steps.length){
-    const s=steps[simS];
-    h+='<div class="nextb">'+ico(s.i)+'<div><b>'+esc(s.a)+'</b><p>Επόμενη ενέργεια: «'+esc(s.t)+'». '+esc(s.n)+'</p><button type="button" class="btn p scan" id="simGo">'+(s.k==='scan'?'Σάρωση QR':'Εκτέλεση')+'</button></div></div>';
+  const sc=SIM[simI],steps=sc.steps,n=steps.length,cur=simS>0?steps[simS-1]:null;
+  const ty=cur?simType(cur):'idle';
+  let h='<div class="stage" aria-hidden="true"><svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg">'+sceneSVG(ty,simCtx(sc,cur))+'</svg></div>';
+  h+='<div class="sdots" aria-hidden="true">'+steps.map((_,i)=>'<i class="'+(i<simS-1?'on':(i===simS-1?'cur':''))+'"></i>').join('')+'</div>';
+  h+='<div class="sbar" aria-label="Κατάσταση δελτίου"><span>Κατάσταση:</span>'+(cur?'<span class="stt on">'+esc(cur.s)+'</span>':'<span class="stt">Δεν έχει εκδοθεί ακόμη</span>')+'</div>';
+  h+='<div class="scap" aria-live="polite">'+(cur?'<b>'+esc(cur.a)+'</b> · '+esc(cur.t)+'. '+esc(cur.n):'Πατήστε το κουμπί για να ξεκινήσει η διακίνηση.')+'</div>';
+  if(simS<n){const s=steps[simS];
+    h+='<div class="nextb" style="margin-top:12px">'+ico(s.i)+'<div><b>'+esc(s.a)+'</b><p>Επόμενη ενέργεια: «'+esc(s.t)+'»</p><button type="button" class="btn p scan" id="simGo">'+(s.k==='scan'?'Σάρωση QR':'Εκτέλεση')+' ▶</button></div></div>';
   }else{
-    h+='<div class="fin"><b>Η διαδικασία ολοκληρώθηκε: '+esc(cur)+'</b>'+esc(sc.r)+'</div>'+discHTML();
+    h+='<div class="fin"><b>Η διαδικασία ολοκληρώθηκε: '+esc(cur.s)+'</b>'+esc(sc.r)+'</div>'+discHTML();
   }
-  if(simS){h+='<ul class="slog">'+steps.slice(0,simS).map(s=>'<li><span><b>'+esc(s.a)+'</b>: '+esc(s.t)+'</span></li>').join('')+'</ul>'}
-  h+='<div class="tact">'+(simS?'<button type="button" class="btn" id="simRe">↺ Από την αρχή</button>':'')+(simS>=steps.length?'<button type="button" class="btn" id="simPr">🖨️ Εκτύπωση</button>':'')+'</div>';
-  $('#simB').innerHTML=h;glossify($('#simB'));
+  h+='<div class="tact">'+(simS?'<button type="button" class="btn" id="simRp">▶ Επανάληψη κίνησης</button><button type="button" class="btn" id="simRe">↺ Από την αρχή</button>':'')+(simS>=n?'<button type="button" class="btn" id="simPr">🖨️ Εκτύπωση</button>':'')+'</div>';
+  $('#simDB').innerHTML=h;$('#simT').textContent=sc.n;glossify($('#simDB'));
 }
-$('#simB').addEventListener('click',e=>{
-  const c=e.target.closest('.chip');if(c){simI=+c.dataset.i;simS=0;drawSim();return}
-  if(e.target.closest('#simGo')){simS++;drawSim();return}
-  if(e.target.closest('#simRe')){simS=0;drawSim();return}
-  if(e.target.closest('#simPr')){const sc=SIM[simI];
-    printHTML('Προσομοίωση δελτίου: '+sc.n,'Ψηφιακά Παραστατικά Διακίνησης',
-      '<ol>'+sc.steps.map(s=>'<li><b>'+esc(s.a)+'</b>: '+esc(s.t)+'. '+esc(s.n)+'</li>').join('')+'</ol><div class="fin"><b>Αποτέλεσμα: '+esc(sc.steps[sc.steps.length-1].s)+'</b>'+esc(sc.r)+'</div>')}
-});
+(function(){const b=$('#simB');b.innerHTML=SIM.map((x,i)=>'<button type="button" class="chip" data-i="'+i+'">▶ '+esc(x.n)+'</button>').join('');
+  b.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;simI=+c.dataset.i;simS=0;drawSim();$('#simDlg').showModal();$('#simDB').scrollTop=0});
+  $('#simX').addEventListener('click',()=>$('#simDlg').close());
+  $('#simDlg').addEventListener('click',e=>{if(e.target===$('#simDlg'))$('#simDlg').close()});
+  $('#simDB').addEventListener('click',e=>{
+    if(e.target.closest('#simGo')){simS++;drawSim();return}
+    if(e.target.closest('#simRp')){drawSim();return}
+    if(e.target.closest('#simRe')){simS=0;drawSim();return}
+    if(e.target.closest('#simPr')){const sc=SIM[simI];
+      printHTML('Προσομοίωση δελτίου: '+sc.n,'Ψηφιακά Παραστατικά Διακίνησης',
+        '<ol>'+sc.steps.map(s=>'<li><b>'+esc(s.a)+'</b>: '+esc(s.t)+'. '+esc(s.n)+'</li>').join('')+'</ol><div class="fin"><b>Αποτέλεσμα: '+esc(sc.steps[sc.steps.length-1].s)+'</b>'+esc(sc.r)+'</div>')}
+  })})();
 /* οδηγός ρόλου */
 let wPath=[];
 function wNode(){let n=WIZ;wPath.forEach(i=>n=n.o[i][1]);return n}
@@ -1177,13 +1263,13 @@ function drawDc(){
   o.innerHTML='<b>Ενδεικτική λήξη: '+esc(f)+'</b><br>Η προθεσμία υπολογίζεται σε ημερολογιακές ημέρες (όχι εργάσιμες), από την επομένη της παραλαβής.';
 }
 $('#dcDate').addEventListener('input',drawDc);$('#dcType').addEventListener('change',drawDc);
-drawSim();drawWiz();glossify($('#skanarisma'));
+drawWiz();glossify($('#skanarisma'));
 
 /* ---------- Εκκίνηση ---------- */
 renderList();drawQ();
 const h=location.hash.slice(1);
 if(/^p\d+$/.test(h))openCase(h,false);
-else if(['vasika','skanarisma','imerominies','erotiseis','test'].includes(h))goTab(h);
+else if(['vasika','skanarisma','prosomoiotis','imerominies','erotiseis','test'].includes(h))goTab(h);
 })();
 </script>
 </body>
