@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-37mAsPDLCPRu0yRe8D6UsbNfKIQH6Lt4RJDP+Fc1VaQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-TDJXTRjsywxuUuCbauvg2OKIhsIWg+SjjMhJrZbyNQc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="favicon.ico?v=2" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png?v=2"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png?v=2"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2"><title>Ψηφιακό Δελτίο Αποστολής: απλός οδηγός | ACBO</title>
 <meta name="description" content="Ποιο παραστατικό εκδίδω όταν μεταφέρω εμπορεύματα; Απλός οδηγός για το ψηφιακό δελτίο αποστολής με πάνω από 60 πραγματικές περιπτώσεις: συνεργεία, service, τεχνίτες, μεταφορείς, αγρότες, e-shop.">
@@ -277,6 +277,15 @@ em.nw{font-style:normal;margin-left:auto;align-self:flex-start;background:var(--
  .printarea ul,.printarea ol{margin:6px 0 6px 20px}
  .printarea .pu{margin-top:14px;font-size:12px;color:#555}
 }
+.simlist{display:grid;gap:10px;margin-top:12px;max-width:760px}
+.simt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:14px;padding:14px 16px;font:700 16.5px/1.3 var(--f-d);cursor:pointer;box-shadow:var(--shadow);transition:border-color .15s,transform .15s}
+.simt:hover,.simt:focus-visible{border-color:var(--accent);transform:translateY(-1px)}
+.simt .sn{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--accent-soft);color:var(--accent-strong);font-size:15px}
+.simt .stx{flex:1}.simt .sp{flex:none;color:var(--ok);font-size:15px}
+.stp{font:700 13px var(--f-d);color:var(--muted);margin-right:6px}
+.ring{transform-box:fill-box;transform-origin:center;animation:ring 1.2s ease-out infinite}
+@keyframes ring{from{transform:scale(.4);opacity:.9}to{transform:scale(1.8);opacity:0}}
+#simDlg .dlg-b{gap:12px}#simDlg .sbar{margin:0}#simDlg .tact{margin-top:0}
 /* ---- Προσομοιωτής: σκηνές ---- */
 #simDlg{width:min(900px,calc(100vw - 16px))}
 .stage{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(#E6F0FF,#F8F6FF 72%)}
@@ -347,9 +356,11 @@ em.nw{font-style:normal;margin-left:auto;align-self:flex-start;background:var(--
 .sct thead th{background:var(--deep);color:var(--deep-fg);font:700 14.5px var(--f-d)}
 .sct tbody th{width:130px;color:var(--accent-strong);font:700 15.5px var(--f-d);background:var(--accent-soft)}
 .sct tbody tr:last-child th,.sct tbody tr:last-child td{border-bottom:0}
-@media (max-width:760px){
+@media (max-width:1100px){
  .fl{flex-direction:column}.ar{transform:rotate(90deg);align-self:center}
  .nd{display:grid;grid-template-columns:auto 1fr;gap:0 12px;align-items:center}.bd{margin:0}
+}
+@media (max-width:760px){
  .sct thead{display:none}.sct,.sct tbody,.sct tr,.sct th,.sct td{display:block;width:100%}
  .sct tbody th{width:100%}.sct td::before{content:attr(data-l) ": ";font-weight:700;color:var(--accent-strong)}
  .sct td{border-bottom:0;padding:6px 14px}.sct tr{border-bottom:1px solid var(--line);padding-bottom:8px}
@@ -459,7 +470,6 @@ em.nw{font-style:normal;margin-left:auto;align-self:flex-start;background:var(--
 
   <div class="tools">
     <div class="tool" id="wiz"><h2 class="sec">Ποιος είμαι εγώ;</h2><p class="lcn">Απαντήστε σε λίγες ερωτήσεις και δείτε ποιον ρόλο έχετε και τι σαρώνετε.</p><div id="wizB"></div></div>
-    </div></div>
   </div>
 
 
@@ -534,8 +544,7 @@ em.nw{font-style:normal;margin-left:auto;align-self:flex-start;background:var(--
 
 <section class="panel" id="prosomoiotis" role="tabpanel" hidden>
   <h2 class="sec">Προσομοιωτής δελτίου</h2>
-  <p class="lead">Διαλέξτε μια μεταφορά. Ανοίγει ένα παράθυρο όπου πατάτε βήμα βήμα και βλέπετε την κίνηση σε κάθε στάδιο.</p>
-  <div class="tools"><div class="tool" id="sim"><div id="simB" class="chips"></div></div></div>
+  <div id="simB" class="simlist"></div>
 </section>
 
 <!-- ========== ΗΜΕΡΟΜΗΝΙΕΣ ========== -->
@@ -1157,79 +1166,158 @@ document.addEventListener('focusout',hideTip);
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('abbr.gl');if(a)showTip(a);else hideTip()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()});
 /* προσομοιωτής (παράθυρο με κινούμενες σκηνές) */
-SIM.forEach(sc=>{if(/Ακύρωση|ΕΕ/.test(sc.n))return;const f=sc.steps[0];sc.steps.splice(1,0,{a:f.a.replace(' (e-shop)',''),i:'issuer',t:'Φόρτωση εμπορεύματος',k:'phys',s:f.s,n:'Το εμπόρευμα φορτώνεται στο όχημα. Εδώ δεν υπάρχει σάρωση.'})});
-const CL={is:'#5B4B8A',dr:'#E08A1E',rc:'#2E8B6A',hb:'#1F8A9E',pr:'#3B82C4',bad:'#C62828',ok:'#2E8B6A',wn:'#C27A10'},SK='#F2C9A0';
-const mvS=(ax,ay,bx,by,d,dl,x)=>'--ax:'+ax+'px;--ay:'+ay+'px;--bx:'+bx+'px;--by:'+by+'px;--d:'+d+'s;--dl:'+dl+'s;'+(x||'');
-function gPerson(x,c,o){o=o||{};return '<g transform="translate(0,0)" '+(o.fi!=null?'class="fi" style="--dl:'+o.fi+'s"':'')+'><g transform="translate('+x+',0)"><ellipse cx="0" cy="262" rx="18" ry="4" fill="#0002"/><rect x="-10" y="234" width="8" height="28" rx="3" fill="#3A3A55"/><rect x="2" y="234" width="8" height="28" rx="3" fill="#3A3A55"/><rect x="-15" y="192" width="30" height="48" rx="13" fill="'+c+'"/><circle cx="0" cy="177" r="14" fill="'+SK+'"/><path d="M-14 175a14 14 0 0 1 28 0z" fill="#4A3A2A"/>'+(o.ph?'<rect x="6" y="204" width="8" height="18" rx="4" fill="'+c+'" transform="rotate(-25 10 212)"/><g class="tap"><rect x="9" y="188" width="14" height="24" rx="3" fill="#1F1F2E"/><rect x="11" y="191" width="10" height="17" rx="1.5" fill="#7FE3B5"/></g>':'')+'</g></g>'}
-function gBub(x,t,c,dl){const w=t.length*12.5+34;x=Math.min(Math.max(x,w/2+4),716-w/2);return '<g transform="translate('+x+',150)"><g class="pop" style="--dl:'+dl+'s"><rect x="'+(-w/2)+'" y="-44" width="'+w+'" height="40" rx="14" fill="'+c+'"/><path d="M-8 -5L0 8L8 -5z" fill="'+c+'"/><text x="0" y="-17" text-anchor="middle" font-size="19" font-weight="700" fill="#fff" font-family="inherit">'+t+'</text></g></g>'}
-function gBox(x,y,st,cls){return '<g '+(cls?'class="'+cls+'" ':'')+'style="'+(st||'')+'" transform="'+(st?'':'translate('+x+','+y+')')+'"><rect x="0" y="0" width="28" height="28" rx="3" fill="#D39A52" stroke="#8A5D26" stroke-width="2"/><rect x="11" y="0" width="6" height="28" fill="#F0D9A8"/></g>'}
-function gBld(x,w,c,k){let d='';if(k==='hub')d='<rect x="'+(x+18)+'" y="190" width="'+(w-36)+'" height="72" rx="4" fill="#DDEBEE" stroke="'+c+'" stroke-width="2"/>'+[0,1,2,3,4].map(i=>'<rect x="'+(x+18)+'" y="'+(196+i*13)+'" width="'+(w-36)+'" height="3" fill="'+c+'" opacity=".35"/>').join('');else d='<rect x="'+(x+w/2-15)+'" y="206" width="30" height="56" rx="4" fill="'+c+'" opacity=".9"/><rect x="'+(x+14)+'" y="170" width="26" height="22" rx="3" fill="#CFE8F5"/><rect x="'+(x+w-40)+'" y="170" width="26" height="22" rx="3" fill="#CFE8F5"/>';return '<path d="M'+(x-8)+' 152L'+(x+w/2)+' 106L'+(x+w+8)+' 152z" fill="'+c+'"/><rect x="'+x+'" y="150" width="'+w+'" height="112" rx="6" fill="#fff" stroke="'+c+'" stroke-width="3"/>'+d}
-function gTruck(a,b,d,dl,o){o=o||{};const c=o.c||CL.dr,moving=a!==b,wn=Math.ceil(d/.4);
-  const cargo=o.closed?'<rect x="0" y="184" width="94" height="60" rx="8" fill="#fff" stroke="'+c+'" stroke-width="3"/><rect x="10" y="198" width="74" height="9" rx="3" fill="'+c+'"/><rect x="34" y="214" width="26" height="20" rx="3" fill="#D39A52" stroke="#8A5D26" stroke-width="2"/>':'<rect x="0" y="230" width="94" height="12" rx="3" fill="#6B6B80"/>'+(o.boxes||[]).map(k=>gBox(6+k*28,202)).join('');
-  const wh=[22,112].map(cx=>'<g transform="translate('+cx+',252)"><circle r="12" fill="#2B2B38"/><g class="whl"><circle r="5" fill="#BBB"/><rect x="-1" y="-11" width="2" height="6" fill="#BBB"/></g></g>').join('');
-  const body=cargo+'<path d="M96 206h24l16 24v14H96z" fill="'+c+'"/><path d="M104 212h14l9 14h-23z" fill="#CFE8F5"/>'+wh;
-  return '<g class="mv'+(moving?' go':'')+(o.fo?'':'')+'" style="'+mvS(a,0,b,0,moving?d:.01,dl,'--wn:'+wn+';')+'">'+(o.flip?'<g transform="translate(136,0) scale(-1,1)">'+body+'</g>':'<g>'+body+'</g>')+'</g>'}
-function gScoot(a,b,d,dl){return '<g class="mv go" style="'+mvS(a,0,b,0,d,dl,'--wn:'+Math.ceil(d/.4)+';')+'"><g>'+[14,86].map(cx=>'<g transform="translate('+cx+',250)"><circle r="12" fill="#2B2B38"/><g class="whl"><circle r="5" fill="#BBB"/><rect x="-1" y="-11" width="2" height="6" fill="#BBB"/></g></g>').join('')+'<path d="M14 250L30 220h38l18 30" stroke="#3B82C4" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M68 220L74 192h12" stroke="#333" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="-10" y="176" width="36" height="32" rx="5" fill="#E08A1E" stroke="#9A5B0C" stroke-width="2"/><rect x="32" y="172" width="26" height="42" rx="11" fill="#E08A1E"/><circle cx="46" cy="160" r="13" fill="'+SK+'"/><path d="M33 158a13 13 0 0 1 26 0z" fill="#1F1F2E"/></g></g>'}
-function gDoc(ax,ay,bx,by,t,c,dl){return '<g class="mv" style="'+mvS(ax,ay,bx,by,1.2,dl)+'"><g class="fi" style="--dl:'+Math.max(0,dl-.5)+'s"><rect x="-22" y="-28" width="44" height="56" rx="5" fill="#fff" stroke="'+c+'" stroke-width="3"/><rect x="-14" y="-18" width="28" height="4" fill="'+c+'"/><rect x="-14" y="-9" width="22" height="4" fill="#BBB"/><rect x="-14" y="0" width="26" height="4" fill="#BBB"/><text x="0" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="'+c+'">'+t+'</text></g></g>'}
-function gCloud(x,y,dl){return '<g transform="translate('+x+','+y+')"><g class="fi" style="--dl:'+dl+'s"><path d="M-48 16a22 22 0 0 1 4-42 30 30 0 0 1 56-6 24 24 0 0 1 34 22 18 18 0 0 1-6 26z" fill="#EDE9F8" stroke="'+CL.is+'" stroke-width="3"/><text x="2" y="4" text-anchor="middle" font-size="17" font-weight="700" fill="'+CL.is+'">myDATA</text></g></g>'}
-function gChk(x,y,c,dl,bad){return '<g transform="translate('+x+','+y+')"><g class="pop" style="--dl:'+dl+'s"><circle r="22" fill="'+c+'"/>'+(bad?'<path d="M-9-9L9 9M9-9L-9 9" stroke="#fff" stroke-width="5" stroke-linecap="round"/>':'<path d="M-10 0l7 8 14-16" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')+'</g></g>'}
-function gQR(x,y,dl){const p=[1,1,1,0,1,1,0,1,1,0,1,0,1,1,1,1,0,1,0,1,1,1,0,0,1];let r='';p.forEach((v,i)=>{if(v)r+='<rect x="'+(i%5)*7+'" y="'+Math.floor(i/5)*7+'" width="6" height="6" fill="#222"/>'});return '<g transform="translate('+x+','+y+')"><g class="fo" style="--dl:'+(dl+1.6)+'s"><g class="fi" style="--dl:'+dl+'s"><rect x="-4" y="-4" width="43" height="43" rx="5" fill="#fff" stroke="#222" stroke-width="2"/>'+r+'<rect class="beam" x="-6" y="0" width="47" height="3" fill="#E53935"/></g></g></g>'}
-function sceneSVG(t,x){
-  const V=x.veh==='van',tc=V?{closed:true}:{},R=x.priv?CL.pr:CL.rc;
-  let h='<rect y="262" width="720" height="40" fill="#D9D6E6"/><rect y="262" width="720" height="3" fill="#B9B3D0"/>'+[0,1,2,3,4,5,6,7].map(i=>'<rect x="'+(20+i*92)+'" y="282" width="46" height="4" rx="2" fill="#fff"/>').join('');
-  const L=gBld(20,130,CL.is,'shop'),Rb=gBld(585,115,R,'home'),Hb=gBld(290,140,CL.hb,'hub');
-  const dr=(dl,ph)=>gPerson(592,CL.dr,{ph:ph,fi:dl});
-  switch(t){
-  case'idle':h+=L+Rb+gPerson(190,CL.is)+gTruck(300,300,0,0,tc);break;
-  case'issue':h+=L+Rb+gPerson(190,CL.is,{ph:1})+gTruck(300,300,0,0,tc)+gBub(190,x.t,CL.is,.2)+gDoc(240,190,390,70,'ΔΠ',CL.is,1.1)+gCloud(400,66,1.4)+gChk(470,40,CL.ok,2.5);break;
-  case'phys':h+=L+Rb+gPerson(168,CL.is)+gTruck(235,235,0,0,tc)+[0,1,2].map(i=>gBox(0,0,mvS(98,234,241+i*28,202,.9,.4+i*.7,''),'mv')).join('')+gBub(168,'Φόρτωση',CL.is,.1);break;
-  case'start':h+=L+Rb+gTruck(235,235,0,0,Object.assign({boxes:[0,1,2]},tc)).replace('class="mv"','class="mv"')+gPerson(392,CL.dr,{ph:1})+gQR(428,184,.4)+gBub(392,'Έναρξη Διακίνησης',CL.dr,1.9);break;
-  case'trans':h+=L+Rb+Hb+gTruck(150,150,0,0,{c:CL.dr})+gTruck(440,440,0,0,{c:CL.hb})+[0,1,2].map(i=>'<g transform="translate('+(156+i*28)+',202)"><g class="arc" style="--dx:290px;--dl:'+(1.3+i*.45)+'s">'+gBox(0,0,'')+'</g></g>').join('')+gPerson(360,CL.hb,{ph:1})+gBub(360,'Μεταφόρτωση',CL.hb,.3);break;
-  case'deliver':h+=L+Rb+gTruck(300,435,1.8,0,Object.assign({boxes:[0,1,2]},tc))+dr(1.9,1)+gBub(592,'Παράδοση',CL.dr,2.4);break;
-  case'receive':h+=L+Rb+gTruck(435,435,0,0,tc)+[0,1,2].map(i=>gBox(0,0,mvS(441+i*28,202,636,234,.9,1.2+i*.5,'--dl2:'+(2.1+i*.5)+'s;'),'mvfo')).join('')+gPerson(600,R,{ph:1})+gBub(600,'Παραλαβή',R,.3)+gChk(642,70,CL.ok,3.4);break;
-  case'partial':h+=L+Rb+gTruck(435,435,0,0,Object.assign({boxes:[2]},tc))+[0,1].map(i=>gBox(0,0,mvS(441+i*28,202,636,234,.9,1.4+i*.5,'--dl2:'+(2.3+i*.5)+'s;'),'mvfo')).join('')+gPerson(592,CL.dr,{ph:1})+gBub(592,'Μερική Παράδοση',CL.wn,.3);break;
-  case'dpp':h+=L+Rb+gTruck(435,435,0,0,Object.assign({boxes:[2]},tc))+gPerson(610,R,{ph:1})+gBub(610,'Έκδοση ΔΠΠ 10.2',R,.2)+gDoc(570,200,430,70,'ΔΠΠ',R,1.0)+gCloud(380,66,1.3)+gChk(300,50,CL.ok,2.4);break;
-  case'fail':h+=L+Rb+gTruck(435,435,0,0,Object.assign({boxes:[0,1,2]},tc))+gPerson(592,CL.dr,{ph:1})+gBub(592,'Μη Παράδοση',CL.bad,.3)+gChk(642,70,CL.bad,1.2,1);break;
-  case'ret':h+=L+Rb+gTruck(435,165,2.4,.2,Object.assign({boxes:[0,1,2],flip:true},tc))+gBub(300,'Σε επιστροφή',CL.wn,.4);break;
-  case'close':h+=L+Rb+gTruck(165,165,0,0,Object.assign({flip:true},tc))+[0,1,2].map(i=>gBox(0,0,mvS(171+i*28,202,92,234,.9,.5+i*.5,'--dl2:'+(1.4+i*.5)+'s;'),'mvfo')).join('')+gPerson(118,CL.is,{ph:1})+gBub(150,'Ολοκλήρωση',CL.is,.2)+gChk(85,70,CL.ok,2.9);break;
-  case'reject':h+=L+Rb+gTruck(435,435,0,0,Object.assign({boxes:[0,1,2]},tc))+gPerson(600,R,{ph:1})+gBub(600,'Απόρριψη',CL.bad,.3)+gChk(642,70,CL.bad,1.2,1);break;
-  case'cancel':h+=L+Rb+gTruck(300,300,0,0,tc)+gPerson(190,CL.is,{ph:1})+gBub(190,'Ακύρωση',CL.bad,.3)+gDoc(240,200,240,200,'ΔΠ',CL.is,0)+gChk(240,160,CL.bad,1.2,1);break;
-  case'hub':h+=L+Rb+Hb+gTruck(150,150,0,0,{closed:true})+gBox(0,0,mvS(300,234,362,234,.9,.6,'--dl2:1.5s;'),'mvfo')+gPerson(360,CL.hb,{ph:1})+gBub(360,'Σάρωση στο HUB',CL.hb,.3)+gChk(470,70,CL.ok,2);break;
-  case'last':h+=L+gBld(585,115,CL.pr,'home')+gScoot(300,470,1.8,0)+gPerson(610,CL.pr,{fi:1.9})+gBox(0,0,mvS(520,196,598,236,.8,2.4,'--dl2:3.2s;'),'mvfo')+gBub(520,'Ολοκλήρωση',CL.is,2.7)+gChk(642,70,CL.ok,3.4);break;
-  default:h+=L+Rb;}
+const SKN='#E7B48F',PC={is:'#5B4B8A',dr:'#D9711C',rc:'#2E8B6A',hb:'#1F7A8C',pr:'#3B6FB0',bad:'#C62828',ok:'#2E8B6A',wn:'#B8740E',ink:'#25233A'};
+const R101='Για ελλείμματα ή πλεονάσματα ο λήπτης εκδίδει ΔΠΠ 10.1 μέσα σε 15 ημέρες.';
+const ST={iss:'Έκδοση Παραστατικού',tr:'Σε Μεταφορά',del:'Παράδοση (εκκρεμεί επιβεβαίωση λήπτη)',ok:'Ολοκληρώθηκε'};
+const sI=(a,n)=>({sc:'issue',a:a||'Εκδότης',ro:'is',t:'Έκδοση Παραστατικού',k:'doc',s:ST.iss,n:n||'Εκδίδει το δελτίο πριν φορτωθεί το εμπόρευμα. Διαβιβάζεται αμέσως στο myDATA.'});
+const sL=(a)=>({sc:'load',a:a||'Εκδότης',ro:'is',t:'Φόρτωση',k:'phys',s:ST.iss,n:'Το εμπόρευμα φορτώνεται στο όχημα. Σε αυτό το βήμα δεν γίνεται σάρωση.'});
+const sS=(a,n)=>({sc:'start',a:a||'Μεταφορέας',ro:'dr',t:'Έναρξη Διακίνησης',k:'scan',s:ST.tr,n:n||'Σαρώνει το QR στη φόρτωση και δηλώνει όχημα και ώρα έναρξης.'});
+const sD=(a)=>({sc:'deliver',a:a||'Μεταφορέας',ro:'dr',t:'Παράδοση',k:'scan',s:ST.del,n:'Φτάνει στον προορισμό και σαρώνει «Παράδοση».'});
+const sR=(a,n)=>({sc:'receive',a:a||'Λήπτης',ro:'rc',t:'Παραλαβή',k:'scan',s:ST.ok,n:n||'Ο λήπτης σαρώνει «Παραλαβή» και η διακίνηση ολοκληρώνεται.'});
+const sRet={sc:'ret',a:'Μεταφορέας',ro:'dr',t:'Σε επιστροφή',k:'scan',s:'Σε επιστροφή',n:'Ο μεταφορέας επιστρέφει τα αγαθά στην εγκατάσταση του εκδότη.'};
+const sCl=(n)=>({sc:'close',a:'Εκδότης',ro:'is',t:'Ολοκλήρωση Διακίνησης',k:'scan',s:ST.ok,n:n});
+const BASE={L:['store','Εκδότης'],R:['store','Λήπτης'],v:'truck',iss:'L'};
+const SC=[
+ {n:'Απλή διακίνηση με έναν μεταφορέα',cfg:BASE,steps:[sI(),sL(),sS(),sD(),sR()],r:R101},
+ {n:'Διακίνηση με μεταφόρτωση',cfg:BASE,steps:[sI(),sL(),sS('Μεταφορέας Α'),
+   {sc:'trans',a:'Αποθήκη ή επόμενος μεταφορέας',ro:'hb',t:'Μεταφόρτωση',k:'scan',s:ST.tr,n:'Σαρώνει και δηλώνει δρομολόγιο και ώρα μεταφόρτωσης. Αν η μεταφόρτωση ξεπεράσει τις 24 ώρες, η αποθήκη γίνεται «Μεταφορέας».'},
+   sD('Μεταφορέας Β'),sR()],r:R101},
+ {n:'Μερική παράδοση',cfg:BASE,steps:[sI(),sL(),sS(),
+   {sc:'partial',a:'Μεταφορέας',ro:'dr',t:'Μερική Παράδοση',k:'scan',s:'Μερική Παράδοση',n:'Ο λήπτης παραλαμβάνει μόνο ένα μέρος και ο μεταφορέας δηλώνει «Μερική Παράδοση».'},
+   {sc:'dpp',a:'Λήπτης',ro:'rc',t:'Έκδοση ΔΠΠ 10.2',k:'doc',s:'Μερική Παράδοση',n:'Ο λήπτης εκδίδει ΔΠΠ 10.2 για την ποσότητα που παρέλαβε.'},
+   sRet,sCl('Ο εκδότης παραλαμβάνει πίσω τα υπόλοιπα, ολοκληρώνει και εκδίδει ΔΠΠ 10.2 για όσα επέστρεψαν.')],
+   r:'Εκδίδονται δύο ΔΠΠ 10.2: ο λήπτης για όσα παρέλαβε και ο εκδότης για όσα επέστρεψαν. Και τα δύο συσχετίζονται με το αρχικό δελτίο.'},
+ {n:'Μη παράδοση',cfg:BASE,steps:[sI(),sL(),sS(),
+   {sc:'fail',a:'Μεταφορέας',ro:'dr',t:'Μη Παράδοση',k:'scan',s:'Μη Παράδοση',n:'Δεν παραδόθηκε τίποτα και ο μεταφορέας δηλώνει «Μη Παράδοση».'},
+   sRet,sCl('Ο εκδότης παραλαμβάνει πίσω τα αγαθά, ολοκληρώνει και εκδίδει ΔΠΠ 10.2 για όσα επέστρεψαν.')],
+   r:'Ο λήπτης δεν εκδίδει ΔΠΠ. Ο εκδότης εκδίδει ΔΠΠ 10.2 για όσα επέστρεψαν, συσχετισμένο με το αρχικό δελτίο.'},
+ {n:'Απόρριψη από τον λήπτη',cfg:BASE,steps:[sI(),sL(),sS(),sD(),
+   {sc:'reject',a:'Λήπτης',ro:'rc',t:'Απόρριψη Παραστατικού',tag:'Απόρριψη',k:'scan',s:'Απορρίφθηκε',n:'Ο λήπτης απορρίπτει το δελτίο πριν ολοκληρωθεί η διακίνηση. Δεν εκδίδει ΔΠΠ.'},
+   sCl('Αφού επιστρέψουν τα αγαθά, ο εκδότης ολοκληρώνει και εκδίδει ΔΠΠ 10.2.')],
+   r:'Ο λήπτης δεν εκδίδει ΔΠΠ. Ο εκδότης εκδίδει ΔΠΠ 10.2 για όσα επέστρεψαν.'},
+ {n:'Ακύρωση πριν τη μεταφορά',cfg:BASE,steps:[sI(),
+   {sc:'cancel',a:'Εκδότης',ro:'is',t:'Ακύρωση Παραστατικού',tag:'Ακύρωση',k:'scan',s:'Ακυρώθηκε',n:'Η ακύρωση επιτρέπεται μόνο πριν ξεκινήσει η μεταφορά.'}],
+   r:'Αν η μεταφορά έχει ήδη ξεκινήσει, το δελτίο δεν ακυρώνεται.'},
+ {n:'Λιανική πώληση με courier',cfg:{L:['store','Εκδότης (e-shop)'],R:['apt','Ιδιώτης'],v:'van',iss:'L'},steps:[
+   sI('Εκδότης (e-shop)','Εκδίδει με «Διακίνηση» και «Μη Υπόχρεος Λήπτης». Διαβιβάζεται στο myDATA.'),sL('Εκδότης (e-shop)'),sS('Courier'),
+   {sc:'hub',a:'Κέντρο διαλογής (HUB)',ro:'hb',t:'Άφιξη και αναχώρηση από HUB',tag:'Σάρωση στο HUB',k:'scan',s:ST.tr,n:'Σάρωση σε κάθε πέρασμα από το κέντρο διαλογής.'},
+   {sc:'last',a:'Courier',ro:'dr',t:'Ολοκλήρωση Διακίνησης',k:'scan',s:ST.ok,n:'Παραδίδει στον ιδιώτη και ολοκληρώνει ο ίδιος τη διακίνηση. Ο ιδιώτης δεν σαρώνει.'}],
+   r:'Ο ιδιώτης δεν σαρώνει. Τη διακίνηση την ολοκληρώνει ο courier.'},
+ {n:'Αγορά από ΕΕ με Αντίστροφη Διακίνηση',cfg:{L:['border','Σύνορα · Τελωνείο'],R:['store','Εσείς (αγοραστής)'],v:'truck',iss:'R'},steps:[
+   {sc:'issue',a:'Εσείς (εκδότης του Αντίστροφου)',ro:'is',t:'Έκδοση Αντίστροφης Διακίνησης',tag:'Έκδοση Αντίστροφου',k:'doc',s:ST.iss,n:'Η διεύθυνσή σας δεν προκύπτει από τα έγγραφα μεταφοράς. Εκδίδετε εσείς Δελτίο Αποστολής «Αντίστροφη Διακίνηση» και το διαβιβάζετε στο myDATA. Είστε ο μόνος υπόχρεος έκδοσης.'},
+   {sc:'send',a:'Εσείς',ro:'is',t:'Αποστολή στον μεταφορέα',k:'phys',s:ST.iss,n:'Στέλνετε το δελτίο (με το QR) στον μεταφορέα που θα φέρει το εμπόρευμα.'},
+   sS('Μεταφορέας','Παραλαμβάνει το εμπόρευμα στα σύνορα, στο λιμάνι ή στο τελωνείο και σαρώνει «Έναρξη Διακίνησης».'),
+   sD(),sR('Εσείς (λήπτης)','Σαρώνετε «Παραλαβή» στην εγκατάστασή σας και η διακίνηση ολοκληρώνεται.')],
+   r:'Το εμπόρευμα μπαίνει στην αποθήκη σας με το Αντίστροφο. ΔΠΠ χρειάζεται μόνο για έλλειμμα ή πλεόνασμα.'}];
+
+const MV=(ax,ay,bx,by,d,dl,ex)=>'--ax:'+ax+'px;--ay:'+ay+'px;--bx:'+bx+'px;--by:'+by+'px;--d:'+d+'s;--dl:'+dl+'s;'+(ex||'');
+const gx=(x,y,s)=>'<g transform="translate('+x+','+y+')">'+s+'</g>';
+function gBg(){let h='<defs><filter id="ssh" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="2" stdDeviation="2.4" flood-color="#1c1838" flood-opacity=".16"/></filter><linearGradient id="ssky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9EFF9"/><stop offset="1" stop-color="#F6F4FB"/></linearGradient></defs><rect width="760" height="300" fill="url(#ssky)"/>';
+  [[0,150,62],[56,126,46],[98,162,70],[164,138,40],[240,116,56],[292,150,62],[350,130,44],[392,160,70],[455,122,52],[502,146,58],[556,134,44],[600,160,62],[660,124,50],[706,150,60]].forEach((b,i)=>h+='<rect x="'+b[0]+'" y="'+b[1]+'" width="'+b[2]+'" height="'+(238-b[1])+'" fill="'+(i%2?'#E3E0EE':'#ECEAF4')+'"/>');
+  h+='<rect y="236" width="760" height="13" fill="#E7E4EE"/><rect y="248" width="760" height="3" fill="#C8C3D6"/><rect y="251" width="760" height="49" fill="#585569"/>';
+  for(let i=0;i<10;i++)h+='<rect x="'+(14+i*78)+'" y="278" width="40" height="3" rx="1.5" fill="#fff" opacity=".5"/>';return h}
+function gLabel(x,y,t,c){const w=t.length*6.6+16;return '<g transform="translate('+x+','+y+')"><rect x="'+(-w/2)+'" y="0" width="'+w+'" height="16" rx="8" fill="'+c+'"/><text x="0" y="11.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">'+t+'</text></g>'}
+function gStore(x,w,c,label,doorLeft){const T=112,B=236;let h='<g filter="url(#ssh)"><rect x="'+x+'" y="'+T+'" width="'+w+'" height="'+(B-T)+'" fill="#FBFAFD"/></g><rect x="'+(x-4)+'" y="'+(T-7)+'" width="'+(w+8)+'" height="8" rx="2" fill="'+c+'"/>';
+  h+='<rect x="'+(x+8)+'" y="'+(T+8)+'" width="'+(w-16)+'" height="24" rx="4" fill="'+c+'"/><text x="'+(x+w/2)+'" y="'+(T+24.5)+'" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">'+label+'</text>';
+  const ay=T+38,n=10,sw=(w+4)/n;for(let i=0;i<n;i++)h+='<path d="M'+(x-2+i*sw)+' '+ay+'h'+sw+'l1.5 13h-'+sw+'z" fill="'+(i%2?'#fff':c)+'" opacity="'+(i%2?1:.85)+'"/>';
+  h+='<rect x="'+(x-2)+'" y="'+(ay+13)+'" width="'+(w+4)+'" height="2" fill="'+c+'"/>';
+  const dx=doorLeft?x+12:x+w-44,wx=doorLeft?x+52:x+12,ww=w-64,wy=ay+24;
+  h+='<rect x="'+wx+'" y="'+wy+'" width="'+ww+'" height="'+(B-14-wy)+'" rx="2" fill="#D5E6F3" stroke="#C3BDD3" stroke-width="2"/><path d="M'+(wx+10)+' '+(B-16)+'l26-'+(B-16-wy-2)+'h14l-26 '+(B-16-wy-2)+'z" fill="#fff" opacity=".45"/><rect x="'+(wx+ww/2-1)+'" y="'+wy+'" width="2" height="'+(B-14-wy)+'" fill="#C3BDD3"/>';
+  h+='<rect x="'+dx+'" y="'+(B-64)+'" width="32" height="64" rx="2" fill="#EEEBF4" stroke="'+c+'" stroke-width="2"/><rect x="'+(dx+6)+'" y="'+(B-58)+'" width="20" height="26" rx="2" fill="#D5E6F3"/><circle cx="'+(dx+(doorLeft?26:6))+'" cy="'+(B-30)+'" r="2" fill="'+c+'"/>';
   return h}
-const TY={'Έκδοση Παραστατικού':'issue','Έκδοση Αντίστροφης Διακίνησης':'issue','Φόρτωση εμπορεύματος':'phys','Έναρξη Διακίνησης':'start','Μεταφόρτωση':'trans','Παράδοση':'deliver','Παραλαβή':'receive','Μερική Παράδοση':'partial','Έκδοση ΔΠΠ 10.2':'dpp','Σε επιστροφή':'ret','Μη Παράδοση':'fail','Απόρριψη Παραστατικού':'reject','Ακύρωση Παραστατικού':'cancel','Άφιξη και αναχώρηση από HUB':'hub'};
-const ico=n=>'<span class="bd c-'+n+'"><svg class="ico" aria-hidden="true"><use href="#i-'+n+'"/></svg></span>';
+function gWare(x,w,c,label){const T=128,B=236;let h='<g filter="url(#ssh)"><rect x="'+x+'" y="'+T+'" width="'+w+'" height="'+(B-T)+'" fill="#F4F2F8"/></g><rect x="'+(x-4)+'" y="'+(T-6)+'" width="'+(w+8)+'" height="8" rx="2" fill="#8A84A0"/>';
+  h+='<rect x="'+(x+10)+'" y="'+(T+8)+'" width="'+(w-20)+'" height="22" rx="4" fill="'+c+'"/><text x="'+(x+w/2)+'" y="'+(T+23.5)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">'+label+'</text>';
+  const dx=x+w/2-44;h+='<rect x="'+dx+'" y="'+(T+40)+'" width="88" height="'+(B-T-40)+'" fill="#DAD6E5" stroke="#B9B3CC" stroke-width="2"/>';for(let y=T+46;y<B;y+=7)h+='<rect x="'+dx+'" y="'+y+'" width="88" height="1.5" fill="#B9B3CC"/>';return h}
+function gBorder(x,w,label){let h='<rect x="'+(x+8)+'" y="128" width="6" height="108" fill="#8A93AB"/><rect x="'+(x+w-14)+'" y="128" width="6" height="108" fill="#8A93AB"/><g filter="url(#ssh)"><rect x="'+x+'" y="114" width="'+w+'" height="18" rx="3" fill="#4F5B7C"/></g><text x="'+(x+w/2)+'" y="127" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">'+label+'</text>';
+  h+='<g filter="url(#ssh)"><rect x="'+(x+26)+'" y="168" width="64" height="68" rx="3" fill="#FBFAFD"/></g><rect x="'+(x+34)+'" y="178" width="48" height="26" rx="2" fill="#D5E6F3" stroke="#C3BDD3" stroke-width="2"/><rect x="'+(x+48)+'" y="210" width="20" height="26" fill="#EEEBF4" stroke="#4F5B7C" stroke-width="2"/>';
+  h+='<rect x="'+(x+w-40)+'" y="198" width="7" height="38" fill="#4F5B7C"/><line x1="'+(x+w-36)+'" y1="202" x2="'+(x+w+34)+'" y2="202" stroke="#fff" stroke-width="5"/><line x1="'+(x+w-36)+'" y1="202" x2="'+(x+w+34)+'" y2="202" stroke="#D33" stroke-width="5" stroke-dasharray="9 9"/>';return h}
+function gApt(x,w,c,label){const T=84,B=236;let h='<g filter="url(#ssh)"><rect x="'+x+'" y="'+T+'" width="'+w+'" height="'+(B-T)+'" fill="#FBFAFD"/></g><rect x="'+(x-4)+'" y="'+(T-6)+'" width="'+(w+8)+'" height="7" rx="2" fill="'+c+'"/>';
+  for(let r=0;r<4;r++)for(let k=0;k<3;k++)h+='<rect x="'+(x+16+k*((w-32)/3))+'" y="'+(T+12+r*28)+'" width="'+((w-32)/3-12)+'" height="18" rx="2" fill="#D5E6F3" stroke="#C3BDD3" stroke-width="1.5"/>';
+  h+='<rect x="'+(x+w/2-18)+'" y="'+(B-36)+'" width="36" height="36" rx="2" fill="#EEEBF4" stroke="'+c+'" stroke-width="2"/>'+gLabel(x+w/2,T-26,label,c);return h}
+function gBox(){return '<rect x="0" y="0" width="22" height="18" rx="2" fill="#C99159" stroke="#8C6236" stroke-width="1.5"/><rect x="9" y="0" width="4" height="18" fill="#EBD3A6"/><rect x="0" y="0" width="22" height="4" fill="#000" opacity=".08"/>'}
+function gBoxMv(ax,ay,bx,by,d,dl,fade){return '<g class="'+(fade?'mvfo':'mv')+'" style="'+MV(ax,ay,bx,by,d,dl,fade?'--dl2:'+(dl+d)+'s;':'')+'">'+gBox()+'</g>'}
+function gPerson(x,fy,c,o){o=o||{};const y=fy,pa=o.pants||'#33354A',hair=o.hair||'#3B2A20';
+  let h='<ellipse cx="'+x+'" cy="'+(y+1)+'" rx="15" ry="3" fill="#000" opacity=".13"/>';
+  h+='<path d="M'+(x-8)+' '+(y-34)+'h7l-1 31h-6z" fill="'+pa+'"/><path d="M'+(x+1)+' '+(y-34)+'h7l-1 31h-6z" fill="'+pa+'"/><rect x="'+(x-10)+'" y="'+(y-4)+'" width="10" height="5" rx="2.5" fill="#1D1D27"/><rect x="'+(x+1)+'" y="'+(y-4)+'" width="10" height="5" rx="2.5" fill="#1D1D27"/>';
+  h+='<path d="M'+(x-12)+' '+(y-56)+'q0-7 7-7h10q7 0 7 7l-1 24h-22z" fill="'+c+'"/>';
+  if(o.vest)h+='<path d="M'+(x-11)+' '+(y-56)+'q0-6 6-6h2l2 30h-10zM'+(x+11)+' '+(y-56)+'q0-6-6-6h-2l-2 30h10z" fill="#F39A2E"/><rect x="'+(x-11)+'" y="'+(y-44)+'" width="22" height="3" fill="#EDEDF2"/>';
+  h+='<path d="M'+(x-11)+' '+(y-57)+'l-4 21" stroke="'+c+'" stroke-width="6" stroke-linecap="round"/><circle cx="'+(x-15)+'" cy="'+(y-35)+'" r="3.2" fill="'+SKN+'"/>';
+  if(o.phone){h+='<path d="M'+(x+11)+' '+(y-57)+'l5 13l-4-9" stroke="'+c+'" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="'+(x+13)+'" cy="'+(y-51)+'" r="3.2" fill="'+SKN+'"/>';
+    h+='<g transform="translate('+(x+10)+','+(y-66)+') rotate(-8)"><rect width="10" height="16" rx="2" fill="#1E1E2C"/><rect x="1.5" y="2" width="7" height="11" rx="1" fill="#7FE3B5"/></g>';
+    h+='<g transform="translate('+(x+15)+','+(y-58)+')"><circle class="ring" r="9" fill="none" stroke="'+c+'" stroke-width="2"/><circle class="ring" style="animation-delay:.6s" r="9" fill="none" stroke="'+c+'" stroke-width="2"/></g>';}
+  else h+='<path d="M'+(x+11)+' '+(y-57)+'l4 21" stroke="'+c+'" stroke-width="6" stroke-linecap="round"/><circle cx="'+(x+15)+'" cy="'+(y-35)+'" r="3.2" fill="'+SKN+'"/>';
+  h+='<rect x="'+(x-3)+'" y="'+(y-68)+'" width="6" height="6" fill="'+SKN+'"/><circle cx="'+x+'" cy="'+(y-75)+'" r="8.5" fill="'+SKN+'"/><path d="M'+(x-8.8)+' '+(y-75)+'a8.8 8.8 0 0 1 17.6 0q-3-4-8.8-4t-8.8 4z" fill="'+hair+'"/>';
+  if(o.cap)h+='<path d="M'+(x-9)+' '+(y-77)+'a9 7 0 0 1 18 0zM'+(x+5)+' '+(y-78)+'h9v2.5h-9z" fill="'+o.cap+'"/>';
+  if(o.role)h+=gLabel(x,y+6,o.role,c);
+  return o.fi!=null?'<g class="fi" style="--dl:'+o.fi+'s">'+h+'</g>':h}
+function gWheel(cx,cy){return '<g transform="translate('+cx+','+cy+')"><circle r="12" fill="#22212C"/><g class="whl"><circle r="5.5" fill="#C9C7D4"/><rect x="-1" y="-10" width="2" height="5" fill="#C9C7D4"/><rect x="-1" y="5" width="2" height="5" fill="#C9C7D4"/></g></g>'}
+function gVehBody(c,van){const B=262;if(van)return '<path d="M0 '+(B-14)+'V'+(B-62)+'q0-8 8-8h84q9 0 14 7l16 22q4 5 4 11v16z" fill="#fff" stroke="#CFCADD" stroke-width="1.5"/><path d="M96 '+(B-64)+'h8l15 21h-23z" fill="#C4DCEC"/><rect x="62" y="'+(B-62)+'" width="26" height="16" rx="2" fill="#C4DCEC"/><rect x="0" y="'+(B-36)+'" width="126" height="6" fill="'+c+'"/><rect x="-2" y="'+(B-16)+'" width="130" height="5" rx="2" fill="#3B3A49"/><rect x="120" y="'+(B-28)+'" width="5" height="5" fill="#FFE08A"/>'+gWheel(24,B)+gWheel(104,B);
+  return '<rect x="0" y="'+(B-74)+'" width="112" height="60" rx="3" fill="#fff" stroke="#CFCADD" stroke-width="1.5"/><rect x="0" y="'+(B-32)+'" width="112" height="7" fill="'+c+'"/><path d="M5 '+(B-70)+'v40" stroke="#E3DFEC" stroke-width="1.5"/><rect x="-3" y="'+(B-42)+'" width="3" height="8" fill="#E05050"/>'+
+  '<path d="M114 '+(B-14)+'V'+(B-58)+'q0-5 5-5h25q7 0 10 6l11 20q3 4 3 9v14z" fill="'+c+'"/><path d="M120 '+(B-56)+'h23l10 18h-33z" fill="#C4DCEC"/><rect x="122" y="'+(B-34)+'" width="8" height="2.5" rx="1" fill="#000" opacity=".25"/><rect x="162" y="'+(B-28)+'" width="6" height="6" rx="1" fill="#FFE08A"/>'+
+  '<rect x="-3" y="'+(B-17)+'" width="174" height="6" rx="2" fill="#3B3A49"/>'+gWheel(28,B)+gWheel(140,B)}
+function gVeh(cfg,a,b,d,dl,flip){const van=cfg.v==='van',L=van?128:170,mv=a!==b;
+  const body=gVehBody(PC.dr,van);return '<g class="mv'+(mv?' go':'')+'" style="'+MV(a,0,b,0,mv?d:.01,dl,'--wn:'+Math.ceil(d/.45)+';')+'">'+(flip?'<g transform="translate('+L+',0) scale(-1,1)">'+body+'</g>':body)+'</g>'}
+function gScoot(a,b,d,dl){const B=262;return '<g class="mv go" style="'+MV(a,0,b,0,d,dl,'--wn:'+Math.ceil(d/.45)+';')+'">'+gWheel(12,B)+gWheel(80,B)+'<path d="M12 '+B+'L28 '+(B-26)+'h36l16 26" stroke="#3B6FB0" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M66 '+(B-26)+'l6-30h10" stroke="#333" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="-8" y="'+(B-62)+'" width="34" height="30" rx="4" fill="'+PC.dr+'"/><rect x="-8" y="'+(B-50)+'" width="34" height="4" fill="#fff" opacity=".6"/><path d="M34 '+(B-30)+'l4-24q1-6 7-6h4q6 0 6 6v8l12 6" stroke="'+PC.dr+'" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="47" cy="'+(B-70)+'" r="8" fill="'+SKN+'"/><path d="M38 '+(B-71)+'a9 9 0 0 1 18 0z" fill="#22212C"/></g>'}
+function gData(dl){return '<g class="fi" style="--dl:'+dl+'s"><g filter="url(#ssh)"><rect x="300" y="20" width="160" height="40" rx="10" fill="#fff" stroke="'+PC.is+'" stroke-width="2"/></g><rect x="314" y="29" width="18" height="6" rx="1.5" fill="'+PC.is+'"/><rect x="314" y="37" width="18" height="6" rx="1.5" fill="'+PC.is+'" opacity=".7"/><rect x="314" y="45" width="18" height="6" rx="1.5" fill="'+PC.is+'" opacity=".45"/><text x="392" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="'+PC.ink+'">myDATA · ΑΑΔΕ</text></g>'}
+function gDoc(ax,ay,bx,by,t,c,d,dl,fade){const q=[1,1,0,1,0,1,1,1,1];let qr='';q.forEach((v,i)=>{if(v)qr+='<rect x="'+(4+(i%3)*4)+'" y="'+(26+Math.floor(i/3)*4)+'" width="3.5" height="3.5" fill="#222"/>'});
+  const s='<g filter="url(#ssh)"><rect x="0" y="0" width="34" height="44" rx="3" fill="#fff" stroke="'+c+'" stroke-width="2"/></g><rect x="4" y="5" width="26" height="4" fill="'+c+'"/><rect x="4" y="12" width="20" height="3" fill="#C8C6D3"/><rect x="4" y="18" width="24" height="3" fill="#C8C6D3"/>'+qr+'<text x="25" y="40" text-anchor="middle" font-size="7.5" font-weight="700" fill="'+c+'">'+t+'</text>';
+  return '<g class="'+(fade?'mvfo':'mv')+'" style="'+MV(ax,ay,bx,by,d,dl,fade?'--dl2:'+(dl+d+.2)+'s;':'')+'"><g class="fi" style="--dl:'+Math.max(0,dl-.3)+'s">'+s+'</g></g>'}
+function gTag(x,y,role,t,c,dl,mark){const w=Math.max(t.length*8.3,role.length*6.4)+28+(mark?26:0);x=Math.min(Math.max(x,w/2+6),754-w/2);
+  let h='<g transform="translate('+x+','+y+')"><g class="pop" style="--dl:'+dl+'s"><g filter="url(#ssh)"><rect x="'+(-w/2)+'" y="-46" width="'+w+'" height="42" rx="10" fill="#fff"/></g><rect x="'+(-w/2)+'" y="-46" width="5" height="42" rx="2" fill="'+c+'"/><path d="M-7 -5l7 8 7-8z" fill="#fff"/>';
+  h+='<text x="'+(-w/2+14)+'" y="-31" font-size="10.5" font-weight="700" fill="'+c+'">'+role.toUpperCase()+'</text><text x="'+(-w/2+14)+'" y="-14" font-size="14" font-weight="700" fill="'+PC.ink+'">'+t+'</text>';
+  if(mark)h+='<g transform="translate('+(w/2-17)+',-25)"><g class="pop" style="--dl:'+(dl+1.1)+'s"><circle r="10" fill="'+(mark==='bad'?PC.bad:PC.ok)+'"/>'+(mark==='bad'?'<path d="M-4-4l8 8M4-4l-4 4-4 4" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>':'<path d="M-4.5 0l3 3.5 6.5-7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')+'</g></g>';
+  return h+'</g></g>'}
+function sceneSVG(sc,st){const cfg=sc.cfg,ty=st.sc,tag=st.tag||st.t;
+  const roleC={is:PC.is,dr:PC.dr,rc:PC.rc,hb:PC.hb}[st.ro],rc=cfg.R[0]==='apt'?PC.pr:PC.rc;
+  const Lb=()=>cfg.L[0]==='border'?gBorder(24,190,cfg.L[1]):gStore(24,168,PC.is,cfg.L[1],false);
+  const Rb=()=>cfg.R[0]==='apt'?gApt(586,150,PC.pr,cfg.R[1]):gStore(568,168,rc,cfg.R[1],true);
+  const isR=cfg.iss==='R',issX=isR?670:92,issRole=isR?'Εκδότης · Λήπτης':'Εκδότης',drv=cfg.v==='van'?'Courier':'Μεταφορέας';
+  const I=(o)=>gPerson(issX,244,PC.is,Object.assign({role:issRole,hair:'#2E2018'},o));
+  const RC=(o)=>gPerson(668,244,rc,Object.assign({role:cfg.R[0]==='apt'?'Ιδιώτης':'Λήπτης',hair:'#5A3A22'},o));
+  const DR=(x,o)=>gPerson(x,270,'#2F3B55',Object.assign({vest:1,cap:PC.dr,role:drv,pants:'#2A2A38'},o));
+  const T=(x,dl,mark,c)=>gTag(x,100,st.a,tag,c||roleC,dl,mark);
+  let h=gBg();
+  switch(ty){
+  case'issue':h+=Lb()+Rb()+gVeh(cfg,205,205,0,0)+I({phone:1})+T(issX,.2)+gData(.7)+gDoc(issX+4,150,363,22,isR?'ΑΝΤ':'ΔΑ',PC.is,1.1,1.0,1)+gTag(380,118,'myDATA','Διαβιβάστηκε',PC.is,2.3,'ok');break;
+  case'send':h+=Lb()+Rb()+gVeh(cfg,205,205,0,0)+I({phone:1})+DR(392,{phone:1,fi:.4})+gDoc(650,160,382,170,'ΑΝΤ',PC.is,1.3,.6,1)+T(issX,.1)+gTag(392,166,'Μεταφορέας','Έλαβε το QR',PC.dr,2.0,'ok');break;
+  case'load':h+=Lb()+Rb()+gVeh(cfg,205,205,0,0)+[0,1,2].map(i=>gBoxMv(150,214,232+i*14,206,.8,.4+i*.6,1)).join('')+I({})+T(issX,.1);break;
+  case'start':h+=Lb()+Rb()+gVeh(cfg,205,205,0,0)+DR(398,{phone:1})+T(398,.3,'ok');break;
+  case'trans':h+=gWare(290,180,PC.hb,'Αποθήκη μεταφόρτωσης')+gVeh(cfg,70,70,0,0)+gVeh(cfg,500,500,0,0)+[0,1,2].map(i=>'<g class="fo" style="--dl:'+(2.4+i*.5)+'s"><g transform="translate('+(110+i*14)+',202)"><g class="arc" style="--dx:'+(440)+'px;--dl:'+(1.2+i*.5)+'s">'+gBox()+'</g></g></g>').join('')+gPerson(380,244,PC.hb,{phone:1,role:'Αποθήκη / Μεταφορέας Β'})+T(380,.3,'ok');break;
+  case'hub':h+=gWare(290,180,PC.hb,'Κέντρο διαλογής (HUB)')+gVeh(cfg,90,90,0,0)+gVeh(cfg,540,540,0,0)+[0,1].map(i=>'<g class="fo" style="--dl:'+(2.4+i*.6)+'s"><g transform="translate('+(130+i*16)+',204)"><g class="arc" style="--dx:440px;--dl:'+(1.2+i*.6)+'s">'+gBox()+'</g></g></g>').join('')+gPerson(380,244,PC.hb,{phone:1,role:'HUB'})+T(380,.3,'ok');break;
+  case'deliver':h+=Lb()+Rb()+gVeh(cfg,205,385,1.8,0)+DR(578,{phone:1,fi:1.8})+T(578,2.1,'ok');break;
+  case'receive':h+=Lb()+Rb()+gVeh(cfg,385,385,0,0)+[0,1,2].map(i=>gBoxMv(450,206,592,218,.8,.9+i*.55,1)).join('')+RC({phone:1})+T(668,.2,'ok',rc);break;
+  case'partial':h+=Lb()+Rb()+gVeh(cfg,385,385,0,0)+[0,1].map(i=>gBoxMv(450,206,592,218,.8,.9+i*.55,1)).join('')+RC({fi:0})+DR(560,{phone:1})+T(560,.2,'ok',PC.wn);break;
+  case'dpp':h+=Lb()+Rb()+gVeh(cfg,385,385,0,0)+RC({phone:1})+gData(.6)+gDoc(660,150,363,22,'ΔΠΠ',rc,1.1,1.0,1)+T(668,.2,null,rc)+gTag(380,118,'myDATA','Διαβιβάστηκε',PC.is,2.3,'ok');break;
+  case'fail':h+=Lb()+Rb()+gVeh(cfg,385,385,0,0)+RC({fi:0})+DR(560,{phone:1})+T(560,.2,'bad',PC.bad);break;
+  case'ret':h+=Lb()+Rb()+gVeh(cfg,385,205,2.2,.3,1)+gTag(380,100,st.a,tag,PC.wn,.2);break;
+  case'close':h+=Lb()+Rb()+gVeh(cfg,205,205,0,0,1)+[0,1].map(i=>gBoxMv(250,206,150,218,.8,.6+i*.55,1)).join('')+I({phone:1})+T(issX,.2,'ok');break;
+  case'reject':h+=Lb()+Rb()+gVeh(cfg,385,385,0,0)+DR(560,{})+RC({phone:1})+T(668,.2,'bad',PC.bad);break;
+  case'cancel':h+=Lb()+Rb()+gVeh(cfg,205,205,0,0)+I({phone:1})+gTag(issX,100,st.a,tag,PC.bad,.2,'bad');break;
+  case'last':h+=Lb()+Rb()+gScoot(230,480,1.9,0)+RC({fi:1.6})+gBoxMv(500,206,640,214,.7,2.2,1)+gTag(520,100,st.a,tag,PC.dr,2.4,'ok');break;
+  default:h+=Lb()+Rb();}
+  return h}
 let simI=0,simS=0;
-const simType=(st)=>st.t==='Ολοκλήρωση Διακίνησης'?(st.i==='scooter'?'last':'close'):(TY[st.t]||'idle');
-function simCtx(sc,st){return{veh:/courier/.test(sc.n)?'van':'truck',priv:/courier/.test(sc.n),t:st?st.t:''}}
 function drawSim(){
-  const sc=SIM[simI],steps=sc.steps,n=steps.length,cur=simS>0?steps[simS-1]:null;
-  const ty=cur?simType(cur):'idle';
-  let h='<div class="stage" aria-hidden="true"><svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg">'+sceneSVG(ty,simCtx(sc,cur))+'</svg></div>';
-  h+='<div class="sdots" aria-hidden="true">'+steps.map((_,i)=>'<i class="'+(i<simS-1?'on':(i===simS-1?'cur':''))+'"></i>').join('')+'</div>';
-  h+='<div class="sbar" aria-label="Κατάσταση δελτίου"><span>Κατάσταση:</span>'+(cur?'<span class="stt on">'+esc(cur.s)+'</span>':'<span class="stt">Δεν έχει εκδοθεί ακόμη</span>')+'</div>';
-  h+='<div class="scap" aria-live="polite">'+(cur?'<b>'+esc(cur.a)+'</b> · '+esc(cur.t)+'. '+esc(cur.n):'Πατήστε το κουμπί για να ξεκινήσει η διακίνηση.')+'</div>';
-  if(simS<n){const s=steps[simS];
-    h+='<div class="nextb" style="margin-top:12px">'+ico(s.i)+'<div><b>'+esc(s.a)+'</b><p>Επόμενη ενέργεια: «'+esc(s.t)+'»</p><button type="button" class="btn p scan" id="simGo">'+(s.k==='scan'?'Σάρωση QR':'Εκτέλεση')+' ▶</button></div></div>';
-  }else{
-    h+='<div class="fin"><b>Η διαδικασία ολοκληρώθηκε: '+esc(cur.s)+'</b>'+esc(sc.r)+'</div>'+discHTML();
-  }
-  h+='<div class="tact">'+(simS?'<button type="button" class="btn" id="simRp">▶ Επανάληψη κίνησης</button><button type="button" class="btn" id="simRe">↺ Από την αρχή</button>':'')+(simS>=n?'<button type="button" class="btn" id="simPr">🖨️ Εκτύπωση</button>':'')+'</div>';
-  $('#simDB').innerHTML=h;$('#simT').textContent=sc.n;glossify($('#simDB'));
+  const sc=SC[simI],steps=sc.steps,n=steps.length,cur=steps[simS-1];
+  let h='<div class="stage" aria-hidden="true"><svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" font-family="inherit">'+sceneSVG(sc,cur)+'</svg></div>';
+  h+='<div class="sbar"><span class="stp">Βήμα '+simS+' από '+n+'</span><span>Κατάσταση:</span><span class="stt on">'+esc(cur.s)+'</span></div>';
+  h+='<div class="scap" aria-live="polite"><b>'+esc(cur.a)+'</b>: '+esc(cur.n)+'</div>';
+  if(simS<n){const s=steps[simS];h+='<div class="tact"><button type="button" class="btn p scan" id="simGo">▶ '+(s.k==='scan'?'Σάρωση: ':'')+esc(s.t)+'</button><button type="button" class="btn" id="simRp">↻ Ξανά η κίνηση</button></div>'}
+  else h+='<div class="fin"><b>Η διαδικασία ολοκληρώθηκε: '+esc(cur.s)+'</b>'+esc(sc.r)+'</div>'+discHTML()+'<div class="tact"><button type="button" class="btn" id="simRe">↺ Από την αρχή</button><button type="button" class="btn" id="simPr">🖨️ Εκτύπωση</button></div>';
+  $('#simDB').innerHTML=h;$('#simT').textContent=sc.n;glossify($('#simDB').querySelector('.scap'));
 }
-(function(){const b=$('#simB');b.innerHTML=SIM.map((x,i)=>'<button type="button" class="chip" data-i="'+i+'">▶ '+esc(x.n)+'</button>').join('');
-  b.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;simI=+c.dataset.i;simS=0;drawSim();$('#simDlg').showModal();$('#simDB').scrollTop=0});
+(function(){const b=$('#simB');b.innerHTML=SC.map((x,i)=>'<button type="button" class="simt" data-i="'+i+'"><span class="sn">'+(i+1)+'</span><span class="stx">'+esc(x.n)+'</span><span class="sp" aria-hidden="true">▶</span></button>').join('');
+  b.addEventListener('click',e=>{const c=e.target.closest('.simt');if(!c)return;simI=+c.dataset.i;simS=1;drawSim();$('#simDlg').showModal()});
   $('#simX').addEventListener('click',()=>$('#simDlg').close());
   $('#simDlg').addEventListener('click',e=>{if(e.target===$('#simDlg'))$('#simDlg').close()});
   $('#simDB').addEventListener('click',e=>{
     if(e.target.closest('#simGo')){simS++;drawSim();return}
     if(e.target.closest('#simRp')){drawSim();return}
-    if(e.target.closest('#simRe')){simS=0;drawSim();return}
-    if(e.target.closest('#simPr')){const sc=SIM[simI];
-      printHTML('Προσομοίωση δελτίου: '+sc.n,'Ψηφιακά Παραστατικά Διακίνησης',
-        '<ol>'+sc.steps.map(s=>'<li><b>'+esc(s.a)+'</b>: '+esc(s.t)+'. '+esc(s.n)+'</li>').join('')+'</ol><div class="fin"><b>Αποτέλεσμα: '+esc(sc.steps[sc.steps.length-1].s)+'</b>'+esc(sc.r)+'</div>')}
+    if(e.target.closest('#simRe')){simS=1;drawSim();return}
+    if(e.target.closest('#simPr')){const sc=SC[simI];
+      printHTML('Προσομοίωση δελτίου: '+sc.n,'Ψηφιακά Παραστατικά Διακίνησης','<ol>'+sc.steps.map(s=>'<li><b>'+esc(s.a)+'</b>: '+esc(s.t)+'. '+esc(s.n)+'</li>').join('')+'</ol><div class="fin"><b>Αποτέλεσμα: '+esc(sc.steps[sc.steps.length-1].s)+'</b>'+esc(sc.r)+'</div>')}
   })})();
+
 /* οδηγός ρόλου */
 let wPath=[];
 function wNode(){let n=WIZ;wPath.forEach(i=>n=n.o[i][1]);return n}
