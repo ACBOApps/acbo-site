@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qh3cKLkDKLE+fJilgZgVbJwAC5v/9OIY42VHry6FjUE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Yp5QcpYUbKqkKtEOK5E7YZPO898pLlYOb5xjzbbl+oc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="favicon.ico?v=2" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png?v=2"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png?v=2"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2"><title>Ψηφιακό Δελτίο Αποστολής: απλός οδηγός | ACBO</title>
 <meta name="description" content="Ποιο παραστατικό εκδίδω όταν μεταφέρω εμπορεύματα; Απλός οδηγός για το ψηφιακό δελτίο αποστολής με πάνω από 60 πραγματικές περιπτώσεις: συνεργεία, service, τεχνίτες, μεταφορείς, αγρότες, e-shop.">
@@ -286,7 +286,7 @@ em.nw{font-style:normal;margin-left:auto;align-self:flex-start;background:var(--
 .ring{transform-box:fill-box;transform-origin:center;animation:ring 1.2s ease-out infinite}
 @keyframes ring{from{transform:scale(.4);opacity:.9}to{transform:scale(1.8);opacity:0}}
 #simDlg .dlg-b{gap:12px}#simDlg .sbar{margin:0}#simDlg .tact{margin-top:0}
-.lsim{margin-top:12px;display:grid;gap:10px}.lsim .simopen{position:relative;justify-self:start;display:inline-flex;align-items:center;gap:12px;border:0;border-radius:999px;padding:12px 26px 12px 12px;font:800 17px/1.2 var(--f-d);color:#fff;background:linear-gradient(135deg,#2E8B6A,#3BAA7E 55%,#5B4B8A);box-shadow:0 8px 22px rgba(46,139,106,.35);cursor:pointer;animation:simfloat 2.6s ease-in-out infinite}
+.lsim{margin-top:12px;display:grid;gap:10px}.lsim .stk{display:grid}.lsim .stki{grid-area:1/1;display:grid;gap:8px;align-content:start;visibility:hidden}.lsim .stki.on{visibility:visible}.lsim .simopen{position:relative;justify-self:start;display:inline-flex;align-items:center;gap:12px;border:0;border-radius:999px;padding:12px 26px 12px 12px;font:800 17px/1.2 var(--f-d);color:#fff;background:linear-gradient(135deg,#2E8B6A,#3BAA7E 55%,#5B4B8A);box-shadow:0 8px 22px rgba(46,139,106,.35);cursor:pointer;animation:simfloat 2.6s ease-in-out infinite}
 .lsim .simopen .pi{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff;color:#2E8B6A;font-size:15px;padding-left:3px;box-sizing:border-box}
 .lsim .simopen::before{content:"";position:absolute;inset:-4px;border-radius:999px;border:3px solid #3BAA7E;opacity:0;animation:simring 2.6s ease-out infinite}
 .lsim .simopen:hover,.lsim .simopen:focus-visible{filter:brightness(1.08);animation-play-state:paused}
@@ -345,7 +345,7 @@ em.nw{font-style:normal;margin-left:auto;align-self:flex-start;background:var(--
 .nd.end{background:var(--deep);color:var(--deep-fg);border-color:var(--deep)}
 .nd.end b{color:#fff}.nd.end .bd{color:var(--deep)}
 .nd.warn{background:var(--warn-soft);border-color:#E3C48F}.nd.warn .bd{color:var(--warn)}
-.nd.bad{background:#FDECEA;border-color:#F1C5C0}.nd.bad .bd{color:#B3261E}.nd.bad b{color:#8E1B14}
+.nd.bad{background:#FDECEA;border-color:#F1C5C0}.nd.bad .pl.s{background:#fff;color:#B3261E;border-color:#E39A93}.nd.bad .bd{color:#B3261E}.nd.bad b{color:#8E1B14}
 .nd .bd.c-issuer{color:#6A4FC2}
 .nd .bd.c-receiver{color:#0F9272}
 .nd .bd.c-third{color:#D6458A}
@@ -1328,11 +1328,10 @@ function drawLS(el){const sc=SIMS[el.dataset.k],i=+el.dataset.s||0;
   if(!i){el.innerHTML='<button type="button" class="simopen" data-act="go"><span class="pi" aria-hidden="true">▶</span>Δείτε την προσομοίωση</button>';return}
   const steps=sc.steps,n=steps.length,cur=steps[i-1];
   let h='<div class="stage" aria-hidden="true"><svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" font-family="inherit">'+sceneSVG(sc,cur)+'</svg></div>';
-  h+='<div class="sbar"><span class="stp">Βήμα '+i+' από '+n+'</span><span>Κατάσταση:</span><span class="stt on">'+esc(cur.s)+'</span></div>';
-  h+='<div class="scap"><b>'+esc(cur.a)+'</b>: '+esc(cur.n)+'</div>';
+  h+='<div class="stk">'+steps.map((x,j)=>'<div class="stki'+(j===i-1?' on':'')+'"'+(j===i-1?'':' aria-hidden="true"')+'><div class="sbar"><span class="stp">Βήμα '+(j+1)+' από '+n+'</span><span>Κατάσταση:</span><span class="stt on">'+esc(x.s)+'</span></div><div class="scap"><b>'+esc(x.a)+'</b>: '+esc(x.n)+'</div></div>').join('')+'</div>';
   if(i<n){const s=steps[i];h+='<div class="tact"><button type="button" class="btn p scan" data-act="go">▶ '+(s.k==='scan'?'Σάρωση: ':'')+esc(s.t)+'</button><button type="button" class="btn" data-act="rp">↻ Ξανά η κίνηση</button><button type="button" class="btn" data-act="x">✕ Κλείσιμο</button></div>'}
   else h+='<div class="fin"><b>Η διαδικασία ολοκληρώθηκε: '+esc(cur.s)+'</b>'+esc(sc.r)+'</div>'+discHTML()+'<div class="tact"><button type="button" class="btn" data-act="re">↺ Από την αρχή</button><button type="button" class="btn" data-act="pr">🖨️ Εκτύπωση</button><button type="button" class="btn" data-act="x">✕ Κλείσιμο</button></div>';
-  el.innerHTML=h;glossify(el.querySelector('.scap'));
+  el.innerHTML=h;glossify(el.querySelector('.stki.on .scap'));
 }
 document.querySelectorAll('#skanarisma .lsim').forEach(drawLS);
 $('#skanarisma').addEventListener('click',e=>{const b=e.target.closest('.lsim [data-act]');if(!b)return;const el=b.closest('.lsim'),a=b.dataset.act,sc=SIMS[el.dataset.k];let i=+el.dataset.s||0;
