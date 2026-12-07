@@ -171,6 +171,14 @@ h2.sec{font-size:22px;margin:30px 0 4px}
 .foot .wrap{display:grid;gap:10px}
 .foot b{color:var(--fg)}
 .cta{margin-top:24px;background:var(--accent-soft);border-radius:14px;padding:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.printarea{display:none}
+@media print{
+ body.pr-area>*:not(.printarea){display:none!important}
+ body.pr-area .printarea{display:block;font:15px/1.5 system-ui,"Segoe UI",Roboto,sans-serif;color:#000}
+ .printarea h1{font-size:20px;margin:0 0 4px}.printarea .pm{color:#555;font-size:13px;margin-bottom:12px}
+ .printarea .notice{background:#fff!important;border:1.5px solid #C62828!important;border-left:6px solid #C62828!important;break-inside:avoid;margin-top:16px}
+ .printarea ul,.printarea ol{margin:6px 0 6px 20px}.printarea .pu{margin-top:14px;font-size:12px;color:#555}
+}
 @media print{.top,.tabs,.hero,.foot,.dlg-f,.x{display:none!important}dialog{position:static;box-shadow:none;width:100%;max-height:none}}
 .qz-nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}.qz-nav #nx{margin-left:auto}.btn[disabled]{opacity:.45;cursor:default}
 
@@ -641,10 +649,17 @@ function openCase(id,push){
   if(!dlg.open)dlg.showModal();
   b.scrollTop=0;
 }
+function printHTML(title,meta,html){
+  const n=document.querySelector('aside.notice'),d=document.createElement('div');d.className='printarea';
+  d.innerHTML='<h1>'+esc(title)+'</h1><div class="pm">'+esc(meta)+'</div>'+html+(n?'<aside class="notice" role="note">'+n.innerHTML+'</aside>':'')+'<div class="pu">ACBO Accounting & Bookkeeping · '+esc(location.origin+location.pathname)+' · Εκτυπώθηκε '+new Date().toLocaleDateString('el-GR')+'</div>';
+  document.body.appendChild(d);document.body.classList.add('pr-area');
+  const done=()=>{document.body.classList.remove('pr-area');d.remove();window.removeEventListener('afterprint',done)};
+  window.addEventListener('afterprint',done);window.print();
+}
 function foot(){return '<div class="dlg-f"><button class="btn p" type="button" data-a="copy">🔗 Αντιγραφή συνδέσμου</button><button class="btn" type="button" data-a="print">🖨️ Εκτύπωση</button></div>'}
 $('#dlgB').addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;
-  if(a.dataset.a==='print')window.print();
-  else{const u=location.href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{a.textContent='✓ Αντιγράφηκε'},()=>{prompt('Αντιγράψτε τον σύνδεσμο:',u)})}});
+  if(a.dataset.a==='print'){const bb=$('#dlgB').cloneNode(true);bb.querySelectorAll('.dlg-f,.opts').forEach(z=>z.remove());printHTML($('#dlgT').textContent,$('#dlgC').textContent,bb.innerHTML);return}
+  else{const u=$('#dlgT').textContent+'\n'+location.href+'\n\n'+'Ενημερωτικό υλικό της ACBO. Δεν αποτελεί νομική ή φορολογική συμβουλή. Ελέγξτε την ισχύουσα νομοθεσία και τις ανακοινώσεις της ΑΑΔΕ πριν προχωρήσετε σε ενέργειες.';(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{a.textContent='✓ Αντιγράφηκε'},()=>{prompt('Αντιγράψτε τον σύνδεσμο:',u)})}});
 $('#dlgX').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 dlg.addEventListener('close',()=>{if(/^#p\d+$/.test(location.hash))history.replaceState(null,'',location.pathname)});

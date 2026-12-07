@@ -972,7 +972,7 @@ function openCase(id,push){
 function foot(){return '<div class="dlg-f"><button class="btn p" type="button" data-a="copy">🔗 Αντιγραφή συνδέσμου</button><button class="btn" type="button" data-a="print">🖨️ Εκτύπωση</button></div>'}
 $('#dlgB').addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;
   if(a.dataset.a==='print'){const bb=$('#dlgB').cloneNode(true);bb.querySelectorAll('.dlg-f,.opts').forEach(z=>z.remove());printHTML($('#dlgT').textContent,$('#dlgC').textContent,bb.innerHTML);return}
-  else{const u=location.href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{a.textContent='✓ Αντιγράφηκε'},()=>{prompt('Αντιγράψτε τον σύνδεσμο:',u)})}});
+  else{const u=$('#dlgT').textContent+'\n'+location.href+'\n\n'+'Ενημερωτικό υλικό της ACBO. Δεν αποτελεί νομική ή φορολογική συμβουλή. Ελέγξτε την ισχύουσα νομοθεσία και τις ανακοινώσεις της ΑΑΔΕ πριν προχωρήσετε σε ενέργειες.';(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{a.textContent='✓ Αντιγράφηκε'},()=>{prompt('Αντιγράψτε τον σύνδεσμο:',u)})}});
 $('#dlgX').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 dlg.addEventListener('close',()=>{if(/^#p\d+$/.test(location.hash))history.replaceState(null,'',location.pathname)});

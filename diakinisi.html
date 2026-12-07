@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tUEfmKRvB5EF/whXNUsLUfw/qWuVYOaVIXpRn5cM+js='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9h/oJZYAXIThF0B6XpgE8bKwpu5VfsscFn2G68LcYW8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="favicon.ico?v=2" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png?v=2"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png?v=2"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2"><title>Ψηφιακό Δελτίο Αποστολής: απλός οδηγός | ACBO</title>
 <meta name="description" content="Ποιο παραστατικό εκδίδω όταν μεταφέρω εμπορεύματα; Απλός οδηγός για το ψηφιακό δελτίο αποστολής με πάνω από 60 πραγματικές περιπτώσεις: συνεργεία, service, τεχνίτες, μεταφορείς, αγρότες, e-shop.">
@@ -973,7 +973,7 @@ function openCase(id,push){
 function foot(){return '<div class="dlg-f"><button class="btn p" type="button" data-a="copy">🔗 Αντιγραφή συνδέσμου</button><button class="btn" type="button" data-a="print">🖨️ Εκτύπωση</button></div>'}
 $('#dlgB').addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;
   if(a.dataset.a==='print'){const bb=$('#dlgB').cloneNode(true);bb.querySelectorAll('.dlg-f,.opts').forEach(z=>z.remove());printHTML($('#dlgT').textContent,$('#dlgC').textContent,bb.innerHTML);return}
-  else{const u=location.href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{a.textContent='✓ Αντιγράφηκε'},()=>{prompt('Αντιγράψτε τον σύνδεσμο:',u)})}});
+  else{const u=$('#dlgT').textContent+'\n'+location.href+'\n\n'+'Ενημερωτικό υλικό της ACBO. Δεν αποτελεί νομική ή φορολογική συμβουλή. Ελέγξτε την ισχύουσα νομοθεσία και τις ανακοινώσεις της ΑΑΔΕ πριν προχωρήσετε σε ενέργειες.';(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{a.textContent='✓ Αντιγράφηκε'},()=>{prompt('Αντιγράψτε τον σύνδεσμο:',u)})}});
 $('#dlgX').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 dlg.addEventListener('close',()=>{if(/^#p\d+$/.test(location.hash))history.replaceState(null,'',location.pathname)});
