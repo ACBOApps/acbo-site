@@ -1,7 +1,7 @@
 """Κατεβάζει τα RSS του Taxheaven και γράφει το news.json (μόνο τίτλος, σύντομη περίληψη, σύνδεσμος).
 Δεν αντιγράφεται το πλήρες περιεχόμενο, σύμφωνα με τους όρους του Taxheaven.
 Τρέχει αυτόματα από το GitHub Actions. Αν ένα feed αποτύχει, κρατιούνται τα προηγούμενα στοιχεία του."""
-import json, re, sys, html, urllib.request
+import json, re, sys, html, unicodedata, urllib.request
 SAFE_LINK = re.compile(r"^https://[^\s\"'<>]+$")  # σύνδεσμος χωρίς κενά/εισαγωγικά/<>
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
@@ -72,6 +72,87 @@ def write_deadlines(root):
                   open(DL_OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("deadlines:", len(dl))
 
+# ---- Πιθανά επιδοτούμενα προγράμματα: αυτόματη συλλογή από τα ίδια feeds (μόνο τίτλος, σύντομη περίληψη, σύνδεσμος) ----
+PR_OUT = "programs.json"
+PR_DAYS = 180   # πόσο κρατιούνται οι ειδήσεις
+PR_MAX = 120
+def norm(t):
+    t = unicodedata.normalize("NFD", (t or "").lower())
+    return "".join(c for c in t if unicodedata.category(c) != "Mn").replace("ς", "σ")
+PR_INC = re.compile(r"επιδοτ|επιχορηγ|\bεσπα\b|χρηματοδοτ|αναπτυξιακ\w* νομ|ταμει\w* ανακαμψ|εξοικονομ|κρατικ\w* ενισχυσ|de minimis"
+                    r"|προγραμμα\w* (απασχολησ|επιχειρηματικ|ενισχυσ|καταρτισ|επιδοτ)|voucher|ενισχυσ\w* (των |της )?(επιχειρ|μικρ|νε|υφισταμ|ιδρυσ|λειτουργ|αγροτ)"
+                    r"|επενδυτικ\w* σχεδι|προσκλησ\w* .{0,40}(υποβολ|επιχειρ|προτασ)|δραση\w* .{0,40}(επιχειρ|ενισχυσ|μμε)|συστηματα αποθηκευσ|\bδυπα\b.{0,80}(προγραμμ|επιχορηγ|αιτησ|δραση|voucher|καταρτισ|θεσε)|(προγραμμ|επιχορηγ|αιτησ|δραση|voucher|καταρτισ|θεσε)\w*.{0,80}\bδυπα\b|ενιαι\w* αιτησ\w* ενισχυσ|αγροτικ\w* ενισχυσ")
+PR_EXC = re.compile(r"επιδομα|συνταξ|φορολογικ\w* δηλωσ\w* (φυσικ|νομικ)")
+pr_pool = []
+def collect_programs(root, key, label):
+    today = datetime.utcnow().date().isoformat()
+    for it in root.iter("item"):
+        title = clean(it.findtext("title"), 180)
+        link = (it.findtext("link") or "").strip()
+        if not title or not link.startswith("https://www.taxheaven.gr/") or not SAFE_LINK.match(link):
+            continue
+        desc = clean(it.findtext("description"), 220)
+        n = norm(title + " " + desc)
+        if not PR_INC.search(n) or PR_EXC.search(n):
+            continue
+        date = to_iso(it.findtext("pubDate") or it.findtext("date"))
+        if key == "dat" and date < today:
+            continue
+        pr_pool.append({"feed": key, "source": label, "title": title, "summary": desc, "link": link, "date": date})
+
+# ---- Ανοιχτά προγράμματα ΔΥΠΑ (δημόσια σελίδα, robots.txt: Allow all). Μόνο τίτλος και σύνδεσμος, μόνο όσα είναι «Ανοιχτό πρόγραμμα» ----
+DYPA = "https://www.dypa.gov.gr/active-employment-policies"
+DY_RE = re.compile(r'<div class="prog"><div class="status (open|closed)[^"]*">.*?<span class="name">(.*?)</span><a href="(https://www\.dypa\.gov\.gr/active-employment-policies/[^"\s<>]+)" class="progLink"', re.S)
+def fetch_dypa():
+    got, seen_pages = [], set()
+    for pg in range(1, 21):
+        try:
+            h = fetch(DYPA + ("?page=%d" % pg if pg > 1 else "")).decode("utf-8", "replace")
+        except Exception as e:
+            print("ΔΥΠΑ: αποτυχία σελίδας", pg, e, file=sys.stderr)
+            return None if pg == 1 else got
+        rows = DY_RE.findall(h)
+        key = tuple(r[2] for r in rows)
+        if not rows or key in seen_pages:
+            break
+        seen_pages.add(key)
+        for st, name, link in rows:
+            if st == "open" and SAFE_LINK.match(link):
+                got.append({"feed": "dypa", "source": "ΔΥΠΑ", "title": clean(name, 200), "summary": "", "link": link})
+    print("ΔΥΠΑ: ανοιχτά προγράμματα", len(got))
+    return got
+
+def write_programs():
+    from datetime import timedelta
+    try:
+        old = json.load(open(PR_OUT, encoding="utf-8")).get("items", [])
+    except Exception:
+        old = []
+    cut = (datetime.utcnow().date() - timedelta(days=PR_DAYS)).isoformat()
+    today = datetime.utcnow().date().isoformat()
+    dy = None
+    try:
+        dy = fetch_dypa()
+    except Exception as e:
+        print("ΔΥΠΑ: σφάλμα", e, file=sys.stderr)
+    old_dy = {i["link"]: i for i in old if isinstance(i, dict) and i.get("feed") == "dypa"}
+    by = {i["link"]: i for i in old if isinstance(i, dict) and i.get("link") and i.get("feed") != "dypa"}
+    if dy is None:            # η ΔΥΠΑ δεν απάντησε: κρατάμε τα προηγούμενα
+        by.update(old_dy)
+    else:                     # μόνο όσα είναι ανοιχτά τώρα, με την ημερομηνία που πρωτοεμφανίστηκαν
+        for i in dy:
+            by[i["link"]] = {**i, "date": old_dy.get(i["link"], {}).get("date", today)}
+    for i in pr_pool:
+        by[i["link"]] = {**by.get(i["link"], {}), **i}
+    keep = [i for i in by.values() if i.get("feed") == "dypa" or (i["date"] >= today if i.get("feed") == "dat" else i["date"] >= cut)]
+    keep.sort(key=lambda i: i["date"], reverse=True)
+    keep = keep[:PR_MAX]
+    if keep == old:
+        print("programs: καμία αλλαγή", len(keep)); return
+    json.dump({"source": "Taxheaven.gr", "items": keep, "updated": datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC")},
+              open(PR_OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("programs:", len(keep))
+
 items = []
 for key, label, fn in FEEDS:
     try:
@@ -91,11 +172,17 @@ for key, label, fn in FEEDS:
             raise ValueError("κενό feed")
         if key == "dat":
             write_deadlines(root)
+        collect_programs(root, key, label)
         items += got
         print("OK", fn, len(got))
     except Exception as e:
         print("ΑΠΟΤΥΧΙΑ", fn, e, file=sys.stderr)
         items += [i for i in old if i.get("feed") == key]
+
+try:
+    write_programs()
+except Exception as e:
+    print("programs: σφάλμα", e, file=sys.stderr)
 
 items.sort(key=lambda i: i["date"], reverse=True)
 new = {"source": "Taxheaven.gr", "items": items}
