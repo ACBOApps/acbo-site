@@ -79,10 +79,10 @@ PR_MAX = 120
 def norm(t):
     t = unicodedata.normalize("NFD", (t or "").lower())
     return "".join(c for c in t if unicodedata.category(c) != "Mn").replace("ς", "σ")
-PR_INC = re.compile(r"επιδοτ|επιχορηγ|\bεσπα\b|χρηματοδοτ|αναπτυξιακ\w* νομ|ταμει\w* ανακαμψ|εξοικονομ|κρατικ\w* ενισχυσ|de minimis"
+PR_INC = re.compile(r"επιδοτ|επιχορηγ|\bεσπα\b|χρηματοδοτ\w* (προγραμμ|εργαλει|επιχειρ|επενδ|μμε|σχεδι)|αναπτυξιακ\w* νομ|ταμει\w* ανακαμψ|εξοικονομ|κρατικ\w* ενισχυσ|de minimis"
                     r"|προγραμμα\w* (απασχολησ|επιχειρηματικ|ενισχυσ|καταρτισ|επιδοτ)|voucher|ενισχυσ\w* (των |της )?(επιχειρ|μικρ|νε|υφισταμ|ιδρυσ|λειτουργ|αγροτ)"
                     r"|επενδυτικ\w* σχεδι|προσκλησ\w* .{0,40}(υποβολ|επιχειρ|προτασ)|δραση\w* .{0,40}(επιχειρ|ενισχυσ|μμε)|συστηματα αποθηκευσ|\bδυπα\b.{0,80}(προγραμμ|επιχορηγ|αιτησ|δραση|voucher|καταρτισ|θεσε)|(προγραμμ|επιχορηγ|αιτησ|δραση|voucher|καταρτισ|θεσε)\w*.{0,80}\bδυπα\b|ενιαι\w* αιτησ\w* ενισχυσ|αγροτικ\w* ενισχυσ")
-PR_EXC = re.compile(r"επιδομα|συνταξ|φορολογικ\w* δηλωσ\w* (φυσικ|νομικ)")
+PR_EXC = re.compile(r"επιδομα|συνταξ|φορολογικ\w* δηλωσ\w* (φυσικ|νομικ)|τροποποιητικ\w* δηλωσ|δηλωσ\w* φορολογιασ|χρηματοδοτικ\w* ιδρυματ|ενοικιου|εισφορ\w* .{0,30}χορηγησ|διαβιβασ\w* στην α\.?α\.?δ\.?ε")
 pr_pool = []
 def collect_programs(root, key, label):
     today = datetime.utcnow().date().isoformat()
@@ -103,11 +103,24 @@ def collect_programs(root, key, label):
 # ---- Ανοιχτά προγράμματα ΔΥΠΑ (δημόσια σελίδα, robots.txt: Allow all). Μόνο τίτλος και σύνδεσμος, μόνο όσα είναι «Ανοιχτό πρόγραμμα» ----
 DYPA = "https://www.dypa.gov.gr/active-employment-policies"
 DY_RE = re.compile(r'<div class="prog"><div class="status (open|closed)[^"]*">.*?<span class="name">(.*?)</span><a href="(https://www\.dypa\.gov\.gr/active-employment-policies/[^"\s<>]+)" class="progLink"', re.S)
+def fetch_retry(url, tries=3):
+    import time
+    last = None
+    for k in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+                                                       "Accept": "text/html,application/xhtml+xml", "Accept-Language": "el-GR,el;q=0.9,en;q=0.5"})
+            return urllib.request.urlopen(req, timeout=60).read()
+        except Exception as e:
+            last = e
+            time.sleep(5 * (k + 1))
+    raise last
+
 def fetch_dypa():
     got, seen_pages = [], set()
     for pg in range(1, 21):
         try:
-            h = fetch(DYPA + ("?page=%d" % pg if pg > 1 else "")).decode("utf-8", "replace")
+            h = fetch_retry(DYPA + ("?page=%d" % pg if pg > 1 else "")).decode("utf-8", "replace")
         except Exception as e:
             print("ΔΥΠΑ: αποτυχία σελίδας", pg, e, file=sys.stderr)
             return None if pg == 1 else got
@@ -136,7 +149,8 @@ def write_programs():
     except Exception as e:
         print("ΔΥΠΑ: σφάλμα", e, file=sys.stderr)
     old_dy = {i["link"]: i for i in old if isinstance(i, dict) and i.get("feed") == "dypa"}
-    by = {i["link"]: i for i in old if isinstance(i, dict) and i.get("link") and i.get("feed") != "dypa"}
+    ok = lambda i: PR_INC.search(norm(i.get("title", "") + " " + i.get("summary", ""))) and not PR_EXC.search(norm(i.get("title", "") + " " + i.get("summary", "")))
+    by = {i["link"]: i for i in old if isinstance(i, dict) and i.get("link") and i.get("feed") != "dypa" and ok(i)}
     if dy is None:            # η ΔΥΠΑ δεν απάντησε: κρατάμε τα προηγούμενα
         by.update(old_dy)
     else:                     # μόνο όσα είναι ανοιχτά τώρα, με την ημερομηνία που πρωτοεμφανίστηκαν
