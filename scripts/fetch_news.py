@@ -116,14 +116,28 @@ def fetch_retry(url, tries=3):
             time.sleep(5 * (k + 1))
     raise last
 
+DY_WORKER = "https://acbo-forms.cold-poetry-1424.workers.dev/dypa"
+def dypa_via_worker():
+    """Η ΔΥΠΑ δεν απαντά στους servers του GitHub: τα ζητάμε από τον Cloudflare Worker του site."""
+    try:
+        d = json.loads(fetch_retry(DY_WORKER, tries=2).decode("utf-8"))
+    except Exception as e:
+        print("ΔΥΠΑ μέσω Worker: αποτυχία", e, file=sys.stderr); return None
+    if not d.get("ok"):
+        print("ΔΥΠΑ μέσω Worker: καμία απάντηση από ΔΥΠΑ", file=sys.stderr); return None
+    got = [{"feed": "dypa", "source": "ΔΥΠΑ", "title": clean(i.get("title"), 200), "summary": "", "link": i.get("link", "")}
+           for i in d.get("items", []) if isinstance(i, dict) and str(i.get("link", "")).startswith("https://www.dypa.gov.gr/active-employment-policies/") and SAFE_LINK.match(i.get("link", ""))]
+    print("ΔΥΠΑ μέσω Worker: ανοιχτά προγράμματα", len(got))
+    return got
+
 def fetch_dypa():
     got, seen_pages = [], set()
     for pg in range(1, 21):
         try:
-            h = fetch_retry(DYPA + ("?page=%d" % pg if pg > 1 else "")).decode("utf-8", "replace")
+            h = fetch_retry(DYPA + ("?page=%d" % pg if pg > 1 else ""), tries=1 if pg == 1 else 2).decode("utf-8", "replace")
         except Exception as e:
             print("ΔΥΠΑ: αποτυχία σελίδας", pg, e, file=sys.stderr)
-            return None if pg == 1 else got
+            return dypa_via_worker() if pg == 1 else got
         rows = DY_RE.findall(h)
         key = tuple(r[2] for r in rows)
         if not rows or key in seen_pages:

@@ -114,6 +114,38 @@ async function autoReply(env, to) {
   } catch (e) { console.log('ACBO form: autoreply error', String(e)); }
 }
 
+
+// Ανοιχτά προγράμματα ΔΥΠΑ για τη σελίδα «Πιθανές επιδοτήσεις».
+// Η ΔΥΠΑ δεν απαντά στους servers του GitHub, οπότε ο bot τα ζητά από εδώ.
+// Διαβάζει ΜΟΝΟ τη σταθερή δημόσια σελίδα της ΔΥΠΑ (καμία διεύθυνση από τον χρήστη), κρατά τίτλο και σύνδεσμο, cache 3 ώρες.
+const DYPA_URL = 'https://www.dypa.gov.gr/active-employment-policies';
+const DYPA_RE = /<div class="prog"><div class="status (open|closed)[^"]*">[\s\S]*?<span class="name">([\s\S]*?)<\/span><a href="(https:\/\/www\.dypa\.gov\.gr\/active-employment-policies\/[^"\s<>]+)" class="progLink"/g;
+const unesc = t => t.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+async function dypa(ctx) {
+  const cache = typeof caches !== 'undefined' ? caches.default : null;
+  const key = new Request('https://cache.acbo.local/dypa-v1');
+  if (cache) { const hit = await cache.match(key); if (hit) return hit; }
+  const items = [], seen = new Set();
+  let pagesOk = 0;
+  for (let pg = 1; pg <= 20; pg++) {
+    let h;
+    try {
+      const r = await fetch(DYPA_URL + (pg > 1 ? '?page=' + pg : ''), { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; ACBO-site/1.0; +https://www.acbo.gr)', 'Accept-Language': 'el-GR,el;q=0.9' } });
+      if (!r.ok) break;
+      h = await r.text();
+    } catch { break; }
+    const rows = [...h.matchAll(DYPA_RE)];
+    const sig = rows.map(x => x[3]).join('|');
+    if (!rows.length || seen.has(sig)) break;
+    seen.add(sig); pagesOk++;
+    for (const x of rows) if (x[1] === 'open') items.push({ title: unesc(x[2]).slice(0, 220), link: x[3] });
+  }
+  const ok = pagesOk > 0;
+  const res = new Response(JSON.stringify({ ok, items }), { status: ok ? 200 : 502, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=10800', 'X-Content-Type-Options': 'nosniff' } });
+  if (ok && cache) { const p = cache.put(key, res.clone()); if (ctx && ctx.waitUntil) ctx.waitUntil(p); else await p; }
+  return res;
+}
+
 export default {
   async fetch(req, env, ctx) {
     const allowed = env.ALLOWED_ORIGINS ? env.ALLOWED_ORIGINS.split(',').map((s) => s.trim()) : DEFAULT_ORIGINS;
@@ -124,6 +156,9 @@ export default {
       return new Response(null, { status: 204, headers: okOrigin ? {
         'Access-Control-Allow-Origin': okOrigin, 'Access-Control-Allow-Methods': 'POST', 'Access-Control-Max-Age': '86400', 'Vary': 'Origin',
       } : {} });
+    }
+    if (req.method === 'GET' && new URL(req.url).pathname === '/dypa') {
+      return dypa(ctx);
     }
     if (req.method === 'GET' && new URL(req.url).pathname === '/health') {
       const ok = await health(env);

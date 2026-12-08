@@ -7,6 +7,7 @@ globalThis.fetch=async(u,o)=>{calls.push([String(u),o]);
  if(String(u).includes('turnstile'))return new Response(JSON.stringify({success:ts,hostname:tsHost}));
  if(String(u).includes('oauth2'))return token?new Response(JSON.stringify({access_token:'tok'})):new Response('{}',{status:400});
  if(String(u).includes('sendMail'))return new Response('',{status:graph});
+ if(String(u).startsWith('https://www.dypa.gov.gr/')){const pg=(String(u).match(/page=(\d+)/)||[0,'1'])[1];if(pg==='1')return new Response('<div class="prog"><div class="status open"><div></div> Ανοιχτό </div><span class="name">Πρόγραμμα A &amp; B</span><a href="https://www.dypa.gov.gr/active-employment-policies/a" class="progLink"></a></div><div class="prog"><div class="status closed"><div></div></div><span class="name">Κλειστό</span><a href="https://www.dypa.gov.gr/active-employment-policies/b" class="progLink"></a></div>');return new Response('<p>τέλος</p>')}
  throw new Error('unexpected '+u)};
 const post=(fields,{origin=ORIGIN,e=env,method='POST'}={})=>{const fd=new FormData();for(const[k,v]of Object.entries(fields))fd.append(k,v);
  return worker.fetch(new Request("https://w.test/",{method,headers:origin?{Origin:origin,"CF-Connecting-IP":"1.2.3.4"}:{},body:method==='POST'?fd:undefined}),e)};
@@ -51,3 +52,4 @@ const hb=JSON.parse(calls.find(c=>c[0].includes('sendMail'))[1].body);assert.equ
  const bad=async(u,o)=>{if(String(u).includes('no-reply'))throw new Error('boom');return globalThis.__f(u,o)};globalThis.__f=globalThis.fetch;globalThis.fetch=bad;
  r=await post(base,{e:e2});assert.equal(r.status,200);globalThis.fetch=globalThis.__f}
 console.log('ΟΛΑ ΤΑ ΤΕΣΤ ΠΕΡΑΣΑΝ');
+{const r=await worker.fetch(new Request('https://w.test/dypa'),env,{});const j=await r.json();assert.equal(r.status,200);assert.equal(j.ok,true);assert.deepEqual(j.items,[{title:'Πρόγραμμα A & B',link:'https://www.dypa.gov.gr/active-employment-policies/a'}]);console.log('dypa ok')}
