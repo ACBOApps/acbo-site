@@ -152,13 +152,16 @@ export default {
     const origin = req.headers.get('Origin') || '';
     const okOrigin = allowed.includes(origin) ? origin : '';
 
+    if (req.method === 'GET' && new URL(req.url).pathname === '/dypa') {
+      const r = await dypa(ctx);
+      const h = new Headers(r.headers);
+      if (okOrigin) { h.set('Access-Control-Allow-Origin', okOrigin); h.set('Vary', 'Origin'); }
+      return new Response(r.body, { status: r.status, headers: h });
+    }
     if (req.method === 'OPTIONS') {
       return new Response(null, { status: 204, headers: okOrigin ? {
         'Access-Control-Allow-Origin': okOrigin, 'Access-Control-Allow-Methods': 'POST', 'Access-Control-Max-Age': '86400', 'Vary': 'Origin',
       } : {} });
-    }
-    if (req.method === 'GET' && new URL(req.url).pathname === '/dypa') {
-      return dypa(ctx);
     }
     if (req.method === 'GET' && new URL(req.url).pathname === '/health') {
       const ok = await health(env);

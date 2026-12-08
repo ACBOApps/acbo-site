@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://www.acbo.gr/">
 <link rel="icon" href="favicon.ico?v=2" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png?v=2"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png?v=2"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2"><title>ACBO Accounting & Bookkeeping | Λογιστικές και φοροτεχνικές υπηρεσίες σε Αθήνα και Θεσσαλονίκη</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-174XTVkfUW3hRDVFzb/U/9WscqdizYjErNf9CvaVCmo=' 'sha256-C/lILVkJ8A4NDSkfPZ6F9PdGpOiIbplw1jKyX9a/cbc=' 'sha256-I4fWOieusOexXKqRq+xd/nrvIEoZEfnCyJUP51zoesU=' 'sha256-oOvgXCe3TgbQg/jhJvs5jKVPjnDG7k6mFuywuonXFS4=' https://challenges.cloudflare.com https://www.clarity.ms https://scripts.clarity.ms; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://*.clarity.ms https://c.bing.com; font-src 'self'; connect-src 'self' https://acbo-forms.cold-poetry-1424.workers.dev https://*.clarity.ms https://c.bing.com; frame-src https://challenges.cloudflare.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-C/lILVkJ8A4NDSkfPZ6F9PdGpOiIbplw1jKyX9a/cbc=' 'sha256-I4fWOieusOexXKqRq+xd/nrvIEoZEfnCyJUP51zoesU=' 'sha256-oOvgXCe3TgbQg/jhJvs5jKVPjnDG7k6mFuywuonXFS4=' 'sha256-snCzO4mXtkq4tpDGhShOcl92qMvdaDpDnCJBzdIAu18=' https://challenges.cloudflare.com https://www.clarity.ms https://scripts.clarity.ms; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://*.clarity.ms https://c.bing.com; font-src 'self'; connect-src 'self' https://acbo-forms.cold-poetry-1424.workers.dev https://*.clarity.ms https://c.bing.com; frame-src https://challenges.cloudflare.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="Λογιστικές και φοροτεχνικές υπηρεσίες σε Αθήνα και Θεσσαλονίκη: τήρηση βιβλίων, ΦΠΑ, μισθοδοσία, myDATA και φορολογικές δηλώσεις. ACBO Accounting & Bookkeeping και TaxExpert T.P.M.">
 <meta property="og:type" content="website">
@@ -2118,6 +2118,9 @@ q('#epChips').addEventListener('click',e=>{const b=e.target.closest('button[data
 q('#epReg').addEventListener('change',renderEp);q('#epQ').addEventListener('input',renderEp);
 function live(){const el=q('[data-ep-live]');if(el)el.textContent=ITEMS.length?ITEMS.length+' πρόσφατες ειδήσεις':''}
 renderEp();
-fetch('programs.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{ITEMS=prep(d&&Array.isArray(d.items)?d.items:[]);loaded=true;live();renderEp()}).catch(()=>{loaded=true;renderEp()});
+let RAW=[],DY=null;const apply=()=>{const T=new Date().toISOString().slice(0,10);const base=DY?RAW.filter(i=>i.feed!=='dypa').concat(DY.map(i=>{const old=RAW.find(x=>x.link===i.link);return {feed:'dypa',source:'ΔΥΠΑ',title:String(i.title||''),summary:'',link:String(i.link||''),date:old?old.date:T}})):RAW;ITEMS=prep(base);live();renderEp()};
+fetch('programs.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{RAW=d&&Array.isArray(d.items)?d.items:[];loaded=true;apply()}).catch(()=>{loaded=true;renderEp()});
+/* Ζωντανά τα ανοιχτά προγράμματα της ΔΥΠΑ μέσω του Worker του site (αν δεν απαντήσει, μένουν τα αποθηκευμένα) */
+fetch('https://acbo-forms.cold-poetry-1424.workers.dev/dypa',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.ok&&Array.isArray(d.items)&&d.items.length){DY=d.items.filter(i=>i&&typeof i.title==='string'&&/^https:\/\/www\.dypa\.gov\.gr\/active-employment-policies\/[^\s"'<>]+$/.test(i.link));if(DY.length)apply();else DY=null}}).catch(()=>{});
 })();
 </script>

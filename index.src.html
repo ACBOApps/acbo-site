@@ -2112,6 +2112,9 @@ q('#epChips').addEventListener('click',e=>{const b=e.target.closest('button[data
 q('#epReg').addEventListener('change',renderEp);q('#epQ').addEventListener('input',renderEp);
 function live(){const el=q('[data-ep-live]');if(el)el.textContent=ITEMS.length?ITEMS.length+' πρόσφατες ειδήσεις':''}
 renderEp();
-fetch('programs.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{ITEMS=prep(d&&Array.isArray(d.items)?d.items:[]);loaded=true;live();renderEp()}).catch(()=>{loaded=true;renderEp()});
+let RAW=[],DY=null;const apply=()=>{const T=new Date().toISOString().slice(0,10);const base=DY?RAW.filter(i=>i.feed!=='dypa').concat(DY.map(i=>{const old=RAW.find(x=>x.link===i.link);return {feed:'dypa',source:'ΔΥΠΑ',title:String(i.title||''),summary:'',link:String(i.link||''),date:old?old.date:T}})):RAW;ITEMS=prep(base);live();renderEp()};
+fetch('programs.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{RAW=d&&Array.isArray(d.items)?d.items:[];loaded=true;apply()}).catch(()=>{loaded=true;renderEp()});
+/* Ζωντανά τα ανοιχτά προγράμματα της ΔΥΠΑ μέσω του Worker του site (αν δεν απαντήσει, μένουν τα αποθηκευμένα) */
+fetch('https://acbo-forms.cold-poetry-1424.workers.dev/dypa',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.ok&&Array.isArray(d.items)&&d.items.length){DY=d.items.filter(i=>i&&typeof i.title==='string'&&/^https:\/\/www\.dypa\.gov\.gr\/active-employment-policies\/[^\s"'<>]+$/.test(i.link));if(DY.length)apply();else DY=null}}).catch(()=>{});
 })();
 </script>
