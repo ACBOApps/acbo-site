@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Yp5QcpYUbKqkKtEOK5E7YZPO898pLlYOb5xjzbbl+oc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ghFr1xGgETvPvGZNIPydb9VKdBBRmpDD/sWsu/bxsI8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="favicon.ico?v=2" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png?v=2"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png?v=2"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2"><title>Ψηφιακό Δελτίο Αποστολής: απλός οδηγός | ACBO</title>
 <meta name="description" content="Ποιο παραστατικό εκδίδω όταν μεταφέρω εμπορεύματα; Απλός οδηγός για το ψηφιακό δελτίο αποστολής με πάνω από 60 πραγματικές περιπτώσεις: συνεργεία, service, τεχνίτες, μεταφορείς, αγρότες, e-shop.">
@@ -374,6 +374,41 @@ em.nw{font-style:normal;margin-left:auto;align-self:flex-start;background:var(--
  .sct tbody th{width:100%}.sct td::before{content:attr(data-l) ": ";font-weight:700;color:var(--accent-strong)}
  .sct td{border-bottom:0;padding:6px 14px}.sct tr{border-bottom:1px solid var(--line);padding-bottom:8px}
 }
+
+/* ---- Βάθος & ζωντάνια (κάρτες, σκηνή, κουμπιά) ---- */
+.lane{background:linear-gradient(180deg,#fff 0%,#FAF9FE 100%);border:1px solid #DDD8EC;box-shadow:0 1px 0 #fff inset,0 2px 4px rgba(50,35,100,.05),0 14px 32px rgba(50,35,100,.09)}
+.lane h3{display:flex;align-items:center;gap:10px}.lane h3::before{content:"";flex:none;width:6px;height:22px;border-radius:3px;background:linear-gradient(180deg,#8A78C9,#4F4378)}
+.nd{background:linear-gradient(180deg,#F6F3FC 0%,#E9E4F6 100%);border:1.5px solid #D6CFEA;box-shadow:0 1px 0 #fff inset,0 3px 0 #D8D1EC,0 10px 18px rgba(50,35,100,.10);transition:transform .18s,box-shadow .18s}
+.nd:hover{transform:translateY(-3px);box-shadow:0 1px 0 #fff inset,0 6px 0 #D8D1EC,0 16px 26px rgba(50,35,100,.16)}
+.nd.sc{background:linear-gradient(180deg,#F0FAF5 0%,#DDF1E8 100%);border-color:#9CCDB5;box-shadow:0 1px 0 #fff inset,0 3px 0 #BFE0CF,0 10px 18px rgba(30,110,75,.12)}
+.nd.sc:hover{box-shadow:0 1px 0 #fff inset,0 6px 0 #BFE0CF,0 16px 26px rgba(30,110,75,.18)}
+.nd.end{background:linear-gradient(160deg,#5B4B8A 0%,#3A2F66 100%);border-color:#3A2F66;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 3px 0 #2A2150,0 12px 22px rgba(42,33,80,.35)}
+.nd.warn{box-shadow:0 1px 0 #fff inset,0 3px 0 #EBD3A6,0 10px 18px rgba(154,91,18,.12)}
+.nd.bad{box-shadow:0 1px 0 #fff inset,0 3px 0 #F1C5C0,0 10px 18px rgba(179,38,30,.12)}
+.bd{background:radial-gradient(circle at 32% 25%,#fff 0%,#F0ECFA 70%);box-shadow:0 0 0 3px rgba(255,255,255,.7),0 6px 12px rgba(50,35,100,.22),0 2px 0 rgba(50,35,100,.12);width:52px;height:52px}
+.ar{font-weight:800;color:var(--accent)}
+.pl{box-shadow:0 1px 0 rgba(50,35,100,.08)}
+.stage{border:1px solid #CFCAE3;background:linear-gradient(#DCE7F8,#F1EEFA 72%);box-shadow:0 1px 0 #fff inset,0 16px 34px rgba(50,35,100,.20),0 3px 0 #D3CDE6}
+.sbar .stt.on{background:linear-gradient(180deg,#5B4B8A,#453B6E);box-shadow:0 3px 0 #2A2150,0 6px 12px rgba(42,33,80,.3)}
+.tool,.wres,.fin{box-shadow:0 1px 0 #fff inset,0 2px 4px rgba(50,35,100,.05),0 12px 26px rgba(50,35,100,.09)}
+.fin{background:linear-gradient(160deg,#5B4B8A,#3A2F66)}
+.simt{box-shadow:0 1px 0 #fff inset,0 3px 0 #E4DEF1,0 10px 20px rgba(50,35,100,.08)}
+.btn{box-shadow:0 2px 0 #E4DEF1}
+.btn.scan{background:linear-gradient(180deg,#3AA37C 0%,#2E7D5B 100%);border-color:#256B4D;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 0 #1E5A40,0 10px 18px rgba(30,110,75,.35);font-size:16px;padding:13px 22px;font-weight:700}
+.btn.scan:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.btn.scan:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 1px 0 #1E5A40}
+/* ---- Συννεφάκι «πατήστε εδώ για το επόμενο βήμα» ---- */
+.tact.hasnx{margin-top:58px;position:relative}
+.nxw{position:relative;display:inline-block}
+.nxb{position:absolute;left:0;bottom:calc(100% + 14px);z-index:3;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;background:#FFF4C9;color:#4A3500;border:2px solid #E8B923;border-radius:14px;padding:9px 14px;font:700 14.5px/1.2 var(--f-d);box-shadow:0 8px 18px rgba(120,85,0,.28);animation:nxbob 1.4s ease-in-out infinite;pointer-events:none}
+.nxb::after{content:"";position:absolute;left:26px;top:100%;width:16px;height:16px;background:#FFF4C9;border-right:2px solid #E8B923;border-bottom:2px solid #E8B923;transform:translateY(-8px) rotate(45deg);border-radius:0 0 4px 0}
+.nxb i{font-style:normal;font-size:18px;display:inline-block;animation:nxpt 1.4s ease-in-out infinite}
+.nxw .btn.scan{animation:nxglow 1.8s ease-in-out infinite}
+@keyframes nxbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes nxpt{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@keyframes nxglow{0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 0 #1E5A40,0 10px 18px rgba(30,110,75,.35),0 0 0 0 rgba(46,125,91,.55)}60%{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 0 #1E5A40,0 10px 18px rgba(30,110,75,.35),0 0 0 12px rgba(46,125,91,0)}}
+@media (max-width:520px){.nxb{white-space:normal;max-width:calc(100vw - 80px);font-size:13.5px}.tact.hasnx{margin-top:66px}}
+@media (prefers-reduced-motion:reduce){.nxb,.nxb i,.nxw .btn.scan{animation:none}}
 </style>
 </head>
 <body>
@@ -1228,12 +1263,14 @@ const SIMS={
 };
 const MV=(ax,ay,bx,by,d,dl,ex)=>'--ax:'+ax+'px;--ay:'+ay+'px;--bx:'+bx+'px;--by:'+by+'px;--d:'+d+'s;--dl:'+dl+'s;'+(ex||'');
 const gx=(x,y,s)=>'<g transform="translate('+x+','+y+')">'+s+'</g>';
-function gBg(){let h='<defs><filter id="ssh" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="2" stdDeviation="2.4" flood-color="#1c1838" flood-opacity=".16"/></filter><linearGradient id="ssky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9EFF9"/><stop offset="1" stop-color="#F6F4FB"/></linearGradient></defs><rect width="760" height="300" fill="url(#ssky)"/>';
-  [[0,150,62],[56,126,46],[98,162,70],[164,138,40],[240,116,56],[292,150,62],[350,130,44],[392,160,70],[455,122,52],[502,146,58],[556,134,44],[600,160,62],[660,124,50],[706,150,60]].forEach((b,i)=>h+='<rect x="'+b[0]+'" y="'+b[1]+'" width="'+b[2]+'" height="'+(238-b[1])+'" fill="'+(i%2?'#E3E0EE':'#ECEAF4')+'"/>');
-  h+='<rect y="236" width="760" height="13" fill="#E7E4EE"/><rect y="248" width="760" height="3" fill="#C8C3D6"/><rect y="251" width="760" height="49" fill="#585569"/>';
+function gBg(){let h='<defs><filter id="ssh" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="2" stdDeviation="2.4" flood-color="#1c1838" flood-opacity=".16"/></filter><linearGradient id="ssky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCE7F8"/><stop offset=".7" stop-color="#F1EEFA"/><stop offset="1" stop-color="#FBF3EE"/></linearGradient><linearGradient id="sfac" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#ECE8F5"/></linearGradient><linearGradient id="sfar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6E3F1"/><stop offset="1" stop-color="#F3F1F9"/></linearGradient><linearGradient id="snear" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#EDEAF5"/><stop offset="1" stop-color="#DCD8EA"/></linearGradient><linearGradient id="sroad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6A6780"/><stop offset="1" stop-color="#4A4860"/></linearGradient><radialGradient id="ssun" cx=".86" cy=".05" r=".6"><stop offset="0" stop-color="#FFF1D6" stop-opacity=".95"/><stop offset="1" stop-color="#FFF1D6" stop-opacity="0"/></radialGradient><linearGradient id="svig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1838" stop-opacity="0"/><stop offset="1" stop-color="#1c1838" stop-opacity=".16"/></linearGradient></defs><rect width="760" height="300" fill="url(#ssky)"/><rect width="760" height="300" fill="url(#ssun)"/><g opacity=".9">'+[[20,170,50],[80,150,40],[150,176,56],[220,146,44],[290,168,52],[360,150,48],[430,178,56],[500,152,44],[565,172,54],[630,148,46],[690,170,56]].map(b=>'<rect x="'+b[0]+'" y="'+b[1]+'" width="'+b[2]+'" height="'+(238-b[1])+'" fill="url(#sfar)" opacity=".75"/>').join('')+'</g>';
+  [[0,150,62],[56,126,46],[98,162,70],[164,138,40],[240,116,56],[292,150,62],[350,130,44],[392,160,70],[455,122,52],[502,146,58],[556,134,44],[600,160,62],[660,124,50],[706,150,60]].forEach((b,i)=>h+='<rect x="'+b[0]+'" y="'+b[1]+'" width="'+b[2]+'" height="'+(238-b[1])+'" fill="url(#snear)" opacity="'+(i%2?'.85':'1')+'"/><rect x="'+(b[0]+b[2]-4)+'" y="'+b[1]+'" width="4" height="'+(238-b[1])+'" fill="#1c1838" opacity=".05"/>');
+  h+='<rect y="236" width="760" height="13" fill="#EDEAF3"/><rect y="236" width="760" height="2" fill="#fff" opacity=".7"/><rect y="248" width="760" height="3" fill="#B9B3CC"/><rect y="251" width="760" height="49" fill="url(#sroad)"/><rect y="251" width="760" height="3" fill="#000" opacity=".18"/>';
   for(let i=0;i<10;i++)h+='<rect x="'+(14+i*78)+'" y="278" width="40" height="3" rx="1.5" fill="#fff" opacity=".5"/>';return h}
+const gSh=(cx,rx,y)=>'<ellipse cx="'+cx+'" cy="'+(y||240)+'" rx="'+rx+'" ry="6" fill="#1c1838" opacity=".2"/>';
+const gSide=(x,w,T,B)=>'<path d="M'+(x+w)+' '+T+'l10 6v'+(B-T-6)+'l-10 -2z" fill="#CFCAE0"/><path d="M'+(x-4)+' '+(T-1)+'h'+(w+8)+'l10 6h-'+(w+8)+'z" fill="#fff" opacity=".35"/>';
 function gLabel(x,y,t,c){const w=t.length*6.6+16;return '<g transform="translate('+x+','+y+')"><rect x="'+(-w/2)+'" y="0" width="'+w+'" height="16" rx="8" fill="'+c+'"/><text x="0" y="11.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">'+t+'</text></g>'}
-function gStore(x,w,c,label,doorLeft){const T=112,B=236;let h='<g filter="url(#ssh)"><rect x="'+x+'" y="'+T+'" width="'+w+'" height="'+(B-T)+'" fill="#FBFAFD"/></g><rect x="'+(x-4)+'" y="'+(T-7)+'" width="'+(w+8)+'" height="8" rx="2" fill="'+c+'"/>';
+function gStore(x,w,c,label,doorLeft){const T=112,B=236;let h=gSh(x+w/2+4,w*.62)+gSide(x,w,T,B)+'<g filter="url(#ssh)"><rect x="'+x+'" y="'+T+'" width="'+w+'" height="'+(B-T)+'" fill="url(#sfac)"/></g><rect x="'+(x-4)+'" y="'+(T-7)+'" width="'+(w+8)+'" height="8" rx="2" fill="'+c+'"/>';
   h+='<rect x="'+(x+8)+'" y="'+(T+8)+'" width="'+(w-16)+'" height="24" rx="4" fill="'+c+'"/><text x="'+(x+w/2)+'" y="'+(T+24.5)+'" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">'+label+'</text>';
   const ay=T+38,n=10,sw=(w+4)/n;for(let i=0;i<n;i++)h+='<path d="M'+(x-2+i*sw)+' '+ay+'h'+sw+'l1.5 13h-'+sw+'z" fill="'+(i%2?'#fff':c)+'" opacity="'+(i%2?1:.85)+'"/>';
   h+='<rect x="'+(x-2)+'" y="'+(ay+13)+'" width="'+(w+4)+'" height="2" fill="'+c+'"/>';
@@ -1241,13 +1278,13 @@ function gStore(x,w,c,label,doorLeft){const T=112,B=236;let h='<g filter="url(#s
   h+='<rect x="'+wx+'" y="'+wy+'" width="'+ww+'" height="'+(B-14-wy)+'" rx="2" fill="#D5E6F3" stroke="#C3BDD3" stroke-width="2"/><path d="M'+(wx+10)+' '+(B-16)+'l26-'+(B-16-wy-2)+'h14l-26 '+(B-16-wy-2)+'z" fill="#fff" opacity=".45"/><rect x="'+(wx+ww/2-1)+'" y="'+wy+'" width="2" height="'+(B-14-wy)+'" fill="#C3BDD3"/>';
   h+='<rect x="'+dx+'" y="'+(B-64)+'" width="32" height="64" rx="2" fill="#EEEBF4" stroke="'+c+'" stroke-width="2"/><rect x="'+(dx+6)+'" y="'+(B-58)+'" width="20" height="26" rx="2" fill="#D5E6F3"/><circle cx="'+(dx+(doorLeft?26:6))+'" cy="'+(B-30)+'" r="2" fill="'+c+'"/>';
   return h}
-function gWare(x,w,c,label){const T=128,B=236;let h='<g filter="url(#ssh)"><rect x="'+x+'" y="'+T+'" width="'+w+'" height="'+(B-T)+'" fill="#F4F2F8"/></g><rect x="'+(x-4)+'" y="'+(T-6)+'" width="'+(w+8)+'" height="8" rx="2" fill="#8A84A0"/>';
+function gWare(x,w,c,label){const T=128,B=236;let h=gSh(x+w/2+4,w*.62)+gSide(x,w,T,B)+'<g filter="url(#ssh)"><rect x="'+x+'" y="'+T+'" width="'+w+'" height="'+(B-T)+'" fill="url(#sfac)"/></g><rect x="'+(x-4)+'" y="'+(T-6)+'" width="'+(w+8)+'" height="8" rx="2" fill="#8A84A0"/>';
   h+='<rect x="'+(x+10)+'" y="'+(T+8)+'" width="'+(w-20)+'" height="22" rx="4" fill="'+c+'"/><text x="'+(x+w/2)+'" y="'+(T+23.5)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">'+label+'</text>';
   const dx=x+w/2-44;h+='<rect x="'+dx+'" y="'+(T+40)+'" width="88" height="'+(B-T-40)+'" fill="#DAD6E5" stroke="#B9B3CC" stroke-width="2"/>';for(let y=T+46;y<B;y+=7)h+='<rect x="'+dx+'" y="'+y+'" width="88" height="1.5" fill="#B9B3CC"/>';return h}
 function gBorder(x,w,label){let h='<rect x="'+(x+8)+'" y="128" width="6" height="108" fill="#8A93AB"/><rect x="'+(x+w-14)+'" y="128" width="6" height="108" fill="#8A93AB"/><g filter="url(#ssh)"><rect x="'+x+'" y="114" width="'+w+'" height="18" rx="3" fill="#4F5B7C"/></g><text x="'+(x+w/2)+'" y="127" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">'+label+'</text>';
   h+='<g filter="url(#ssh)"><rect x="'+(x+26)+'" y="168" width="64" height="68" rx="3" fill="#FBFAFD"/></g><rect x="'+(x+34)+'" y="178" width="48" height="26" rx="2" fill="#D5E6F3" stroke="#C3BDD3" stroke-width="2"/><rect x="'+(x+48)+'" y="210" width="20" height="26" fill="#EEEBF4" stroke="#4F5B7C" stroke-width="2"/>';
   h+='<rect x="'+(x+w-40)+'" y="198" width="7" height="38" fill="#4F5B7C"/><line x1="'+(x+w-36)+'" y1="202" x2="'+(x+w+34)+'" y2="202" stroke="#fff" stroke-width="5"/><line x1="'+(x+w-36)+'" y1="202" x2="'+(x+w+34)+'" y2="202" stroke="#D33" stroke-width="5" stroke-dasharray="9 9"/>';return h}
-function gApt(x,w,c,label){const T=84,B=236;let h='<g filter="url(#ssh)"><rect x="'+x+'" y="'+T+'" width="'+w+'" height="'+(B-T)+'" fill="#FBFAFD"/></g><rect x="'+(x-4)+'" y="'+(T-6)+'" width="'+(w+8)+'" height="7" rx="2" fill="'+c+'"/>';
+function gApt(x,w,c,label){const T=84,B=236;let h=gSh(x+w/2+4,w*.62)+gSide(x,w,T,B)+'<g filter="url(#ssh)"><rect x="'+x+'" y="'+T+'" width="'+w+'" height="'+(B-T)+'" fill="url(#sfac)"/></g><rect x="'+(x-4)+'" y="'+(T-6)+'" width="'+(w+8)+'" height="7" rx="2" fill="'+c+'"/>';
   for(let r=0;r<4;r++)for(let k=0;k<3;k++)h+='<rect x="'+(x+16+k*((w-32)/3))+'" y="'+(T+12+r*28)+'" width="'+((w-32)/3-12)+'" height="18" rx="2" fill="#D5E6F3" stroke="#C3BDD3" stroke-width="1.5"/>';
   h+='<rect x="'+(x+w/2-18)+'" y="'+(B-36)+'" width="36" height="36" rx="2" fill="#EEEBF4" stroke="'+c+'" stroke-width="2"/>'+gLabel(x+w/2,T-26,label,c);return h}
 function gBox(){return '<rect x="0" y="0" width="22" height="18" rx="2" fill="#C99159" stroke="#8C6236" stroke-width="1.5"/><rect x="9" y="0" width="4" height="18" fill="#EBD3A6"/><rect x="0" y="0" width="22" height="4" fill="#000" opacity=".08"/>'}
@@ -1272,8 +1309,8 @@ function gVehBody(c,van){const B=262;if(van)return '<path d="M0 '+(B-14)+'V'+(B-
   '<path d="M114 '+(B-14)+'V'+(B-58)+'q0-5 5-5h25q7 0 10 6l11 20q3 4 3 9v14z" fill="'+c+'"/><path d="M120 '+(B-56)+'h23l10 18h-33z" fill="#C4DCEC"/><rect x="122" y="'+(B-34)+'" width="8" height="2.5" rx="1" fill="#000" opacity=".25"/><rect x="162" y="'+(B-28)+'" width="6" height="6" rx="1" fill="#FFE08A"/>'+
   '<rect x="-3" y="'+(B-17)+'" width="174" height="6" rx="2" fill="#3B3A49"/>'+gWheel(28,B)+gWheel(140,B)}
 function gVeh(cfg,a,b,d,dl,flip){const van=cfg.v==='van',L=van?128:170,mv=a!==b;
-  const body=gVehBody(PC.dr,van);return '<g class="mv'+(mv?' go':'')+'" style="'+MV(a,0,b,0,mv?d:.01,dl,'--wn:'+Math.ceil(d/.45)+';')+'">'+(flip?'<g transform="translate('+L+',0) scale(-1,1)">'+body+'</g>':body)+'</g>'}
-function gScoot(a,b,d,dl){const B=262;return '<g class="mv go" style="'+MV(a,0,b,0,d,dl,'--wn:'+Math.ceil(d/.45)+';')+'">'+gWheel(12,B)+gWheel(80,B)+'<path d="M12 '+B+'L28 '+(B-26)+'h36l16 26" stroke="#3B6FB0" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M66 '+(B-26)+'l6-30h10" stroke="#333" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="-8" y="'+(B-62)+'" width="34" height="30" rx="4" fill="'+PC.dr+'"/><rect x="-8" y="'+(B-50)+'" width="34" height="4" fill="#fff" opacity=".6"/><path d="M34 '+(B-30)+'l4-24q1-6 7-6h4q6 0 6 6v8l12 6" stroke="'+PC.dr+'" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="47" cy="'+(B-70)+'" r="8" fill="'+SKN+'"/><path d="M38 '+(B-71)+'a9 9 0 0 1 18 0z" fill="#22212C"/></g>'}
+  const body=gVehBody(PC.dr,van);return '<g class="mv'+(mv?' go':'')+'" style="'+MV(a,0,b,0,mv?d:.01,dl,'--wn:'+Math.ceil(d/.45)+';')+'"><ellipse cx="'+(L/2)+'" cy="266" rx="'+(L*.62)+'" ry="6" fill="#000" opacity=".28"/>'+(flip?'<g transform="translate('+L+',0) scale(-1,1)">'+body+'</g>':body)+'</g>'}
+function gScoot(a,b,d,dl){const B=262;return '<g class="mv go" style="'+MV(a,0,b,0,d,dl,'--wn:'+Math.ceil(d/.45)+';')+'"><ellipse cx="46" cy="266" rx="56" ry="5" fill="#000" opacity=".28"/>'+gWheel(12,B)+gWheel(80,B)+'<path d="M12 '+B+'L28 '+(B-26)+'h36l16 26" stroke="#3B6FB0" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M66 '+(B-26)+'l6-30h10" stroke="#333" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="-8" y="'+(B-62)+'" width="34" height="30" rx="4" fill="'+PC.dr+'"/><rect x="-8" y="'+(B-50)+'" width="34" height="4" fill="#fff" opacity=".6"/><path d="M34 '+(B-30)+'l4-24q1-6 7-6h4q6 0 6 6v8l12 6" stroke="'+PC.dr+'" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="47" cy="'+(B-70)+'" r="8" fill="'+SKN+'"/><path d="M38 '+(B-71)+'a9 9 0 0 1 18 0z" fill="#22212C"/></g>'}
 function gData(dl){return '<g class="fi" style="--dl:'+dl+'s"><g filter="url(#ssh)"><rect x="300" y="20" width="160" height="40" rx="10" fill="#fff" stroke="'+PC.is+'" stroke-width="2"/></g><rect x="314" y="29" width="18" height="6" rx="1.5" fill="'+PC.is+'"/><rect x="314" y="37" width="18" height="6" rx="1.5" fill="'+PC.is+'" opacity=".7"/><rect x="314" y="45" width="18" height="6" rx="1.5" fill="'+PC.is+'" opacity=".45"/><text x="342" y="45" font-size="13" font-weight="700" fill="'+PC.ink+'">myDATA · ΑΑΔΕ</text></g>'}
 function gDoc(ax,ay,bx,by,t,c,d,dl,fade){const q=[1,1,0,1,0,1,1,1,1];let qr='';q.forEach((v,i)=>{if(v)qr+='<rect x="'+(4+(i%3)*4)+'" y="'+(26+Math.floor(i/3)*4)+'" width="3.5" height="3.5" fill="#222"/>'});
   const s='<g filter="url(#ssh)"><rect x="0" y="0" width="34" height="44" rx="3" fill="#fff" stroke="'+c+'" stroke-width="2"/></g><rect x="4" y="5" width="26" height="4" fill="'+c+'"/><rect x="4" y="12" width="20" height="3" fill="#C8C6D3"/><rect x="4" y="18" width="24" height="3" fill="#C8C6D3"/>'+qr+'<text x="25" y="40" text-anchor="middle" font-size="7.5" font-weight="700" fill="'+c+'">'+t+'</text>';
@@ -1329,7 +1366,7 @@ function drawLS(el){const sc=SIMS[el.dataset.k],i=+el.dataset.s||0;
   const steps=sc.steps,n=steps.length,cur=steps[i-1];
   let h='<div class="stage" aria-hidden="true"><svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" font-family="inherit">'+sceneSVG(sc,cur)+'</svg></div>';
   h+='<div class="stk">'+steps.map((x,j)=>'<div class="stki'+(j===i-1?' on':'')+'"'+(j===i-1?'':' aria-hidden="true"')+'><div class="sbar"><span class="stp">Βήμα '+(j+1)+' από '+n+'</span><span>Κατάσταση:</span><span class="stt on">'+esc(x.s)+'</span></div><div class="scap"><b>'+esc(x.a)+'</b>: '+esc(x.n)+'</div></div>').join('')+'</div>';
-  if(i<n){const s=steps[i];h+='<div class="tact"><button type="button" class="btn p scan" data-act="go">▶ '+(s.k==='scan'?'Σάρωση: ':'')+esc(s.t)+'</button><button type="button" class="btn" data-act="rp">↻ Ξανά η κίνηση</button><button type="button" class="btn" data-act="x">✕ Κλείσιμο</button></div>'}
+  if(i<n){const s=steps[i];h+='<div class="tact hasnx"><span class="nxw"><span class="nxb" aria-hidden="true"><i>👇</i>Πατήστε εδώ για το επόμενο βήμα ('+(i+1)+' από '+n+')</span><button type="button" class="btn p scan" data-act="go">▶ '+(s.k==='scan'?'Σάρωση: ':'')+esc(s.t)+'</button></span><button type="button" class="btn" data-act="rp">↻ Ξανά η κίνηση</button><button type="button" class="btn" data-act="x">✕ Κλείσιμο</button></div>'}
   else h+='<div class="fin"><b>Η διαδικασία ολοκληρώθηκε: '+esc(cur.s)+'</b>'+esc(sc.r)+'</div>'+discHTML()+'<div class="tact"><button type="button" class="btn" data-act="re">↺ Από την αρχή</button><button type="button" class="btn" data-act="pr">🖨️ Εκτύπωση</button><button type="button" class="btn" data-act="x">✕ Κλείσιμο</button></div>';
   el.innerHTML=h;glossify(el.querySelector('.stki.on .scap'));
 }
