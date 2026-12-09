@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ghFr1xGgETvPvGZNIPydb9VKdBBRmpDD/sWsu/bxsI8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-k4hwTY8vF2s7alKKjlzoB8rJ5ajVzfDggouHi+fT0iQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="favicon.ico?v=2" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png?v=2"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png?v=2"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2"><title>Ψηφιακό Δελτίο Αποστολής: απλός οδηγός | ACBO</title>
 <meta name="description" content="Ποιο παραστατικό εκδίδω όταν μεταφέρω εμπορεύματα; Απλός οδηγός για το ψηφιακό δελτίο αποστολής με πάνω από 60 πραγματικές περιπτώσεις: συνεργεία, service, τεχνίτες, μεταφορείς, αγρότες, e-shop.">
@@ -1212,6 +1212,7 @@ const sD=(a)=>({sc:'deliver',a:a||'Μεταφορέας',ro:'dr',t:'Παράδο
 const sR=(a,n,ro)=>({sc:'receive',a:a||'Λήπτης',ro:ro||'rc',t:'Παραλαβή',k:'scan',s:ST.ok,n:n||'Σαρώνει «Παραλαβή» σε πραγματικό χρόνο και η διακίνηση ολοκληρώνεται.'});
 const sRet=(t,k)=>({sc:'ret',a:'Μεταφορέας',ro:'dr',t:t||'Σε επιστροφή',k:k||'scan',s:'Σε επιστροφή',n:'Ο μεταφορέας επιστρέφει τα αγαθά στην εγκατάσταση του εκδότη.'});
 const sCl=(n)=>({sc:'close',a:'Εκδότης',ro:'is',t:'Ολοκλήρωση Διακίνησης',k:'scan',s:ST.ok,n:n});
+const sDI=()=>({sc:'dppi',a:'Εκδότης',ro:'is',t:'Έκδοση ΔΠΠ 10.2',k:'doc',s:'ΔΠΠ 10.2 διαβιβάστηκε',n:'Εκδίδει ΔΠΠ 10.2 για όσα επέστρεψαν, συσχετισμένο με το αρχικό δελτίο. Διαβιβάζεται αμέσως στο myDATA.'});
 const sF=(n)=>({sc:'foreign',a:'Αλλοδαπός προμηθευτής',ro:'fx',t:'Χωρίς ελληνικό δελτίο',k:'phys',s:ST.no,n:n});
 const MYL='Εκδίδει με «Διακίνηση» και «Μη Υπόχρεος Λήπτης». Διαβιβάζεται στο myDATA.';
 const BASE={L:['store','Εκδότης'],R:['store','Λήπτης'],v:'truck',iss:'L'};
@@ -1233,12 +1234,12 @@ const SIMS={
    {sc:'hub',a:'Κέντρο διαλογής (HUB)',ro:'hb',t:'Άφιξη και αναχώρηση από HUB',tag:'Σάρωση στο HUB',k:'scan',s:ST.tr,n:'Σαρώνει στην άφιξη και στην αναχώρηση από το κέντρο διαλογής.'},
    {sc:'last',a:'Courier τελευταίου χιλιομέτρου',ro:'dr',t:'Ολοκλήρωση Διακίνησης',k:'scan',s:ST.ok,n:'Παραδίδει στον ιδιώτη και ολοκληρώνει ο ίδιος τη διακίνηση.'}],r:'Ο ιδιώτης δεν σαρώνει. Τη διακίνηση την ολοκληρώνει ο courier.'},
  '6':{cfg:BASE,steps:[sI(),sL(),sS(),{sc:'fail',a:'Μεταφορέας',ro:'dr',t:'Μη Παράδοση',k:'scan',s:'Μη Παράδοση',n:'Δεν παραδόθηκε τίποτα και ο μεταφορέας δηλώνει «Μη Παράδοση».'},
-   X(sRet(),{n:'Ο μεταφορέας σαρώνει «Σε επιστροφή» και γυρίζει τα αγαθά στον εκδότη. Αν αλλάξουν όχημα, ο επόμενος μεταφορέας σαρώνει ξανά «Σε επιστροφή».'}),sCl('Παραλαμβάνει τα αγαθά, ολοκληρώνει τη διακίνηση και εκδίδει ΔΠΠ 10.2 για όσα επιστρέφουν.')],r:'Ο λήπτης δεν εκδίδει ΔΠΠ. Ο εκδότης εκδίδει ΔΠΠ 10.2 για όσα επιστρέφουν, συσχετισμένο με το αρχικό δελτίο.'},
+   X(sRet(),{n:'Ο μεταφορέας σαρώνει «Σε επιστροφή» και γυρίζει τα αγαθά στον εκδότη. Αν αλλάξουν όχημα, ο επόμενος μεταφορέας σαρώνει ξανά «Σε επιστροφή».'}),sCl('Παραλαμβάνει τα αγαθά και ολοκληρώνει τη διακίνηση.'),sDI()],r:'Ο λήπτης δεν εκδίδει ΔΠΠ. Ο εκδότης εκδίδει ΔΠΠ 10.2 για όσα επιστρέφουν, συσχετισμένο με το αρχικό δελτίο.'},
  '7':{cfg:BASE,steps:[sI(),sL(),sS(),{sc:'partial',a:'Μεταφορέας',ro:'dr',t:'Μερική Παράδοση',k:'scan',s:'Μερική Παράδοση',n:'Παραδίδεται μόνο ένα μέρος και ο μεταφορέας δηλώνει «Μερική Παράδοση».'},
    {sc:'dpp',a:'Λήπτης',ro:'rc',t:'Έκδοση ΔΠΠ 10.2',k:'doc',s:'Μερική Παράδοση',n:'Ο λήπτης εκδίδει ΔΠΠ 10.2 για όσα παρέλαβε. Δεν ολοκληρώνει ο ίδιος τη διακίνηση.'},
-   X(sRet(),{n:'Ο μεταφορέας σαρώνει «Σε επιστροφή» και γυρίζει τα αγαθά στον εκδότη. Αν αλλάξουν όχημα, ο επόμενος μεταφορέας σαρώνει ξανά «Σε επιστροφή».'}),sCl('Ολοκληρώνει και εκδίδει ΔΠΠ 10.2 για όσα επιστρέφουν.')],r:'Εκδίδονται δύο ΔΠΠ 10.2: ο λήπτης για όσα παρέλαβε και ο εκδότης για όσα επέστρεψαν.'},
+   X(sRet(),{n:'Ο μεταφορέας σαρώνει «Σε επιστροφή» και γυρίζει τα αγαθά στον εκδότη. Αν αλλάξουν όχημα, ο επόμενος μεταφορέας σαρώνει ξανά «Σε επιστροφή».'}),sCl('Παραλαμβάνει τα αγαθά και ολοκληρώνει τη διακίνηση.'),sDI()],r:'Εκδίδονται δύο ΔΠΠ 10.2: ο λήπτης για όσα παρέλαβε και ο εκδότης για όσα επέστρεψαν.'},
  '8':{cfg:BASE,steps:[sI(),sL(),sS(),{sc:'reject',a:'Λήπτης',ro:'rc',t:'Απόρριψη Παραστατικού',tag:'Απόρριψη',k:'scan',s:'Απορρίφθηκε',n:'Απορρίπτει το δελτίο. Μπορεί να γίνει πριν από τη μεταφορά, κατά τη μεταφορά ή μετά την παράδοση, πάντως πριν ολοκληρωθεί η διακίνηση. Δεν εκδίδει ΔΠΠ.'},
-   X(sRet(),{n:'Ο μεταφορέας σαρώνει «Σε επιστροφή» και γυρίζει τα αγαθά στον εκδότη. Αν αλλάξουν όχημα, ο επόμενος μεταφορέας σαρώνει ξανά «Σε επιστροφή».'}),sCl('Ολοκληρώνει και εκδίδει ΔΠΠ 10.2 για όσα επιστρέφουν.')],r:'Ο λήπτης δεν εκδίδει ΔΠΠ. Ο εκδότης εκδίδει ΔΠΠ 10.2 για όσα επέστρεψαν. Αν τα αγαθά πάνε σε άλλον λήπτη χωρίς να γυρίσουν, εκδίδεται νέο δελτίο, συσχετισμένο με το αρχικό.'},
+   X(sRet(),{n:'Ο μεταφορέας σαρώνει «Σε επιστροφή» και γυρίζει τα αγαθά στον εκδότη. Αν αλλάξουν όχημα, ο επόμενος μεταφορέας σαρώνει ξανά «Σε επιστροφή».'}),sCl('Παραλαμβάνει τα αγαθά και ολοκληρώνει τη διακίνηση.'),sDI()],r:'Ο λήπτης δεν εκδίδει ΔΠΠ. Ο εκδότης εκδίδει ΔΠΠ 10.2 για όσα επέστρεψαν. Αν τα αγαθά πάνε σε άλλον λήπτη χωρίς να γυρίσουν, εκδίδεται νέο δελτίο, συσχετισμένο με το αρχικό.'},
  '9':{cfg:FX,steps:[sF('Γράφει στο CMR ή στη φορτωτική τη διεύθυνση της εγκατάστασής σας. Δεν εκδίδεται ελληνικό δελτίο, άρα δεν υπάρχει QR.'),
    {sc:'intl',a:'Διεθνής μεταφορέας',ro:'fx',t:'Μεταφορά χωρίς QR',k:'phys',s:ST.no,n:'Η μεταφορά καλύπτεται από τα διεθνή έγγραφα. Δεν γίνεται σάρωση.'},
    {sc:'count',a:'Εσείς',ro:'rc',t:'Παραλαβή και καταμέτρηση',k:'phys',s:ST.no,n:'Παραλαμβάνετε και καταμετράτε όλα τα είδη.'},
@@ -1337,6 +1338,8 @@ function sceneSVG(sc,st){const cfg=sc.cfg,ty=st.sc,tag=st.tag||st.t;
   const _Lb=Lb;const LbM=()=>_Lb()+Mb();
   switch(ty){
   case'order':h+=LbM()+Rb()+LB({phone:1})+gDoc(380,170,100,120,'ΠΑΡ',PC.rc,1.3,.9,1)+'<g class="fi" style="--dl:2s"><path d="M440 150Q540 70 640 150" fill="none" stroke="'+PC.th+'" stroke-width="3" stroke-dasharray="7 6"/><path d="M632 140l10 12-15 2z" fill="'+PC.th+'"/></g>'+gTag(380,100,st.a,tag,PC.rc,.2)+gTag(640,186,'Παράδοση','στον Παραλήπτη Τρίτο',PC.th,2.3);break;
+  case'idle':h+=LbM()+Rb()+V(205,205,0,0);break;
+  case'dppi':h+=LbM()+Rb()+V(205,205,0,0)+I({phone:1})+T(issX,.2)+gData(.7)+gDoc(issX+4,150,363,22,'ΔΠΠ',PC.is,1.1,1.0,1)+gTag(380,106,'myDATA','Διαβιβάστηκε',PC.is,2.3,'ok');break;
   case'issue':h+=LbM()+Rb()+(isR?V(205,205,0,0):V(205,205,0,0))+I({phone:1})+T(issX,.2)+gData(.7)+gDoc(issX+4,150,363,22,isR?'ΑΝΤ':'ΔΑ',PC.is,1.1,1.0,1)+gTag(380,106,'myDATA','Διαβιβάστηκε',PC.is,2.3,'ok');break;
   case'send':h+=LbM()+Rb()+V(205,205,0,0)+I({phone:1})+DR(392,{phone:1,fi:.4})+gDoc(650,160,382,170,'ΑΝΤ',PC.is,1.3,.6,1)+T(issX,.1)+gTag(392,166,drv,'Έλαβε το QR',PC.dr,2.0,'ok');break;
   case'load':h+=LbM()+Rb()+V(205,205,0,0)+[0,1,2].map(i=>gBoxMv(150,214,232+i*14,206,.8,.4+i*.6,1)).join('')+I({})+(cfg.v&&sc.cfg.vc===PC.fx?DR(398,{}):'')+T(issX,.1);break;
@@ -1360,19 +1363,20 @@ function sceneSVG(sc,st){const cfg=sc.cfg,ty=st.sc,tag=st.tag||st.t;
   case'done14':h+=LbM()+Rb()+V(205,780,3,.9)+I({phone:1})+T(issX,.2,'ok');break;
   default:h+=LbM()+Rb();}
   return h}
-function drawLS(el){const sc=SIMS[el.dataset.k],i=+el.dataset.s||0;
+function drawLS(el){const sc=SIMS[el.dataset.k],i=+el.dataset.s||0,open=el.dataset.o==='1';
   if(!sc){el.remove();return}
-  if(!i){el.innerHTML='<button type="button" class="simopen" data-act="go"><span class="pi" aria-hidden="true">▶</span>Δείτε την προσομοίωση</button>';return}
-  const steps=sc.steps,n=steps.length,cur=steps[i-1];
+  if(!open){el.innerHTML='<button type="button" class="simopen" data-act="go"><span class="pi" aria-hidden="true">▶</span>Δείτε την προσομοίωση</button>';return}
+  const steps=sc.steps,n=steps.length,cur=i?steps[i-1]:{sc:'idle'};
   let h='<div class="stage" aria-hidden="true"><svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" font-family="inherit">'+sceneSVG(sc,cur)+'</svg></div>';
-  h+='<div class="stk">'+steps.map((x,j)=>'<div class="stki'+(j===i-1?' on':'')+'"'+(j===i-1?'':' aria-hidden="true"')+'><div class="sbar"><span class="stp">Βήμα '+(j+1)+' από '+n+'</span><span>Κατάσταση:</span><span class="stt on">'+esc(x.s)+'</span></div><div class="scap"><b>'+esc(x.a)+'</b>: '+esc(x.n)+'</div></div>').join('')+'</div>';
-  if(i<n){const s=steps[i];h+='<div class="tact hasnx"><span class="nxw"><span class="nxb" aria-hidden="true"><i>👇</i>Πατήστε εδώ για το επόμενο βήμα ('+(i+1)+' από '+n+')</span><button type="button" class="btn p scan" data-act="go">▶ '+(s.k==='scan'?'Σάρωση: ':'')+esc(s.t)+'</button></span><button type="button" class="btn" data-act="rp">↻ Ξανά η κίνηση</button><button type="button" class="btn" data-act="x">✕ Κλείσιμο</button></div>'}
+  if(!i)h+='<div class="stk"><div class="stki on"><div class="sbar"><span class="stp">Έναρξη</span><span>Κατάσταση:</span><span class="stt on">Δεν έχει ξεκινήσει</span></div><div class="scap"><b>Πριν ξεκινήσουμε</b>: Η προσομοίωση έχει '+n+' βήματα. Πατήστε το κουμπί παρακάτω για να γίνει το πρώτο.</div></div></div>';
+  else h+='<div class="stk">'+steps.map((x,j)=>'<div class="stki'+(j===i-1?' on':'')+'"'+(j===i-1?'':' aria-hidden="true"')+'><div class="sbar"><span class="stp">Βήμα '+(j+1)+' από '+n+'</span><span>Κατάσταση:</span><span class="stt on">'+esc(x.s)+'</span></div><div class="scap"><b>'+esc(x.a)+'</b>: '+esc(x.n)+'</div></div>').join('')+'</div>';
+  if(i<n){const s=steps[i];h+='<div class="tact hasnx"><span class="nxw"><span class="nxb" aria-hidden="true"><i>👇</i>Πατήστε εδώ για το επόμενο βήμα ('+(i+1)+' από '+n+')</span><button type="button" class="btn p scan" data-act="go">▶ '+(s.k==='scan'?'Σάρωση: ':'')+esc(s.t)+'</button></span>'+(i?'<button type="button" class="btn" data-act="rp">↻ Ξανά η κίνηση</button>':'')+'<button type="button" class="btn" data-act="x">✕ Κλείσιμο</button></div>'}
   else h+='<div class="fin"><b>Η διαδικασία ολοκληρώθηκε: '+esc(cur.s)+'</b>'+esc(sc.r)+'</div>'+discHTML()+'<div class="tact"><button type="button" class="btn" data-act="re">↺ Από την αρχή</button><button type="button" class="btn" data-act="pr">🖨️ Εκτύπωση</button><button type="button" class="btn" data-act="x">✕ Κλείσιμο</button></div>';
   el.innerHTML=h;glossify(el.querySelector('.stki.on .scap'));
 }
 document.querySelectorAll('#skanarisma .lsim').forEach(drawLS);
 $('#skanarisma').addEventListener('click',e=>{const b=e.target.closest('.lsim [data-act]');if(!b)return;const el=b.closest('.lsim'),a=b.dataset.act,sc=SIMS[el.dataset.k];let i=+el.dataset.s||0;
-  if(a==='go')i++;else if(a==='re')i=1;else if(a==='x')i=0;
+  if(a==='go'){if(el.dataset.o==='1')i++;else{el.dataset.o='1';i=0}}else if(a==='re')i=0;else if(a==='x'){i=0;delete el.dataset.o}
   else if(a==='pr'){const lane=el.closest('.lane');printHTML(lane.querySelector('h3').textContent,'Ψηφιακά Παραστατικά Διακίνησης · Προσομοίωση','<ol>'+sc.steps.map(s=>'<li><b>'+esc(s.a)+'</b>: '+esc(s.t)+'. '+esc(s.n)+'</li>').join('')+'</ol><div class="fin"><b>Αποτέλεσμα: '+esc(sc.steps[sc.steps.length-1].s)+'</b>'+esc(sc.r)+'</div>');return}
   el.dataset.s=i;drawLS(el);if(a==='x')el.closest('.lane').scrollIntoView({block:'nearest'})});
 
