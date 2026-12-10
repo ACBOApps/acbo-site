@@ -10,6 +10,22 @@
    "date": "2026-12-14"
   },
   {
+   "feed": "new",
+   "source": "Νέα & Ειδήσεις",
+   "title": "Στο νέο Ο.Π.Σ. e-ΕΦΚΑ η αναβαθμισμένη Ηλεκτρονική Υπηρεσία «Επίδομα Μητρότητας»",
+   "summary": "",
+   "link": "https://www.taxheaven.gr/news/75375/sto-neo-ops-e-efka-h-anabaomismenh-hlektronikh-yphresia-epidoma-mhtrothtas",
+   "date": "2026-12-10"
+  },
+  {
+   "feed": "new",
+   "source": "Νέα & Ειδήσεις",
+   "title": "Εκτός λειτουργίας από Παρασκευή 23:00 μέχρι Σάββατο 02:00 υπηρεσίες του gov.gr, της φορολογικής διοίκησης κ.ά.",
+   "summary": "Νέα αναβάθμιση των υποδομών της Γενικής Γραμματείας Πληροφοριακών Συστημάτων και Ψηφιακής Διακυβέρνησης και μη διαθεσιμότητα Ψηφιακών…",
+   "link": "https://www.taxheaven.gr/news/75374/ektos-leitoyrgias-apo-paraskeyh-2300-mexri-sabbato-0200-yphresies-toy-govgr-ths-forologikhs-dioikhshs-ka",
+   "date": "2026-12-10"
+  },
+  {
    "feed": "dat",
    "source": "Φορολογικό ημερολόγιο",
    "title": "Υποβολή δήλωσης στοιχείων ασφαλισμένων στην ηλεκτρονική πλατφόρμα του e-Ε.Φ.Κ.Α. από τους αντισυμβαλλόμενους των εργαζομένων, για την εκκίνηση της…",
@@ -44,9 +60,9 @@
   {
    "feed": "new",
    "source": "Νέα & Ειδήσεις",
-   "title": "ΥΠΕΘΟΟ – ΑΑΔΕ: Σε έως 120 δόσεις η ρύθμιση οφειλών – Διευρύνονται οι δυνατότητες αποπληρωμής",
+   "title": "Σε εφαρμογή η ρύθμιση οφειλών 120 δόσεων - Διευρύνονται οι δυνατότητες αποπληρωμής",
    "summary": "Σε εφαρμογή τίθεται η διευρυμένη ρύθμιση τμηματικής καταβολής οφειλών, την οποία νομοθέτησε το Υπουργείο Εθνικής Οικονομίας και…",
-   "link": "https://www.taxheaven.gr/news/75373/ypeooo-aade-se-ews-120-doseis-h-ryomish-ofeilwn-dieyrynontai-oi-dynatothtes-apoplhrwmhs",
+   "link": "https://www.taxheaven.gr/news/75373/se-efarmogh-h-ryomish-ofeilwn-120-dosewn-dieyrynontai-oi-dynatothtes-apoplhrwmhs",
    "date": "2026-12-09"
   },
   {
@@ -63,22 +79,6 @@
    "title": "ΑΑΔΕ: Έναρξη υποβολής ενδικοφανών προσφυγών για πληρωμές εκκαθάρισης 2025 και προκαταβολής 2026 των Παρεμβάσεων Αγροτικής Ανάπτυξης",
    "summary": "Σε λειτουργία η εφαρμογή ψηφιακής υποβολής ενδικοφανών προσφυγών από τους δικαιούχους πληρωμών εκκαθάρισης 2025 και τους δικαιούχους…",
    "link": "https://www.taxheaven.gr/news/75371/aade-enarxh-ypobolhs-endikofanwn-prosfygwn-gia-plhrwmes-ekkaoarishs-2025-kai-prokatabolhs-2026-twn-parembasewn-agrotikhs-anaptyxhs",
-   "date": "2026-12-09"
-  },
-  {
-   "feed": "new",
-   "source": "Νέα & Ειδήσεις",
-   "title": "Επιτάχυνση των αγοραστών στο τέλος της ελληνικής συνεδρίασης - Από τα χαμηλά των 2.547 μονάδων ο Γενικός Δείκτης εκτινάχθηκε στις 2.581 μονάδες με…",
-   "summary": "",
-   "link": "https://www.taxheaven.gr/news/75370/epitaxynsh-twn-agorastwn-sto-telos-ths-ellhnikhs-synedriashs-apo-ta-xamhla-twn-2547-monadwn-o-genikos-deikths-ektinaxohke-stis-2581-monades-me-ayxhmenes-synallages",
-   "date": "2026-12-09"
-  },
-  {
-   "feed": "new",
-   "source": "Νέα & Ειδήσεις",
-   "title": "Εταιρείες α.ν. 89/1967 - Αλλαγές στον υπολογισμό των ελλειμμάτων εισαχθέντων κεφαλαίων και πρόσθετη προθεσμία κάλυψης",
-   "summary": "",
-   "link": "https://www.taxheaven.gr/news/75369/etaireies-an-891967-allages-ston-ypologismo-twn-elleimmatwn-eisaxoentwn-kefalaiwn-kai-prosoeth-prooesmia-kalypshs",
    "date": "2026-12-09"
   },
   {
@@ -122,5 +122,5 @@
    "date": "2026-12-09"
   }
  ],
- "updated": "2026-12-09 20:55 UTC"
+ "updated": "2026-12-10 09:35 UTC"
 }
