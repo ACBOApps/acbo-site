@@ -4,6 +4,22 @@
   {
    "feed": "dat",
    "source": "Φορολογικό ημερολόγιο",
+   "title": "Διαβίβαση στην Α.Α.Δ.Ε., στοιχείων από πιστωτικά και χρηματοδοτικά ιδρύματα, ιδρύματα πληρωμών και τα Ελληνικά Ταχυδρομεία, μηνός Νοεμβρίου",
+   "summary": "Διαβίβαση στην Α.Α.Δ.Ε., στοιχείων από πιστωτικά κ...",
+   "link": "https://www.taxheaven.gr/calendar/event/11684",
+   "date": "2026-12-21"
+  },
+  {
+   "feed": "dat",
+   "source": "Φορολογικό ημερολόγιο",
+   "title": "Υποβολή δήλωσης απόδοσης του ειδικού φόρου τηλεοπτικών διαφημίσεων μηνός Νοεμβρίου",
+   "summary": "Υποβολή δήλωσης απόδοσης του ειδικού φόρου τηλεοπτ...",
+   "link": "https://www.taxheaven.gr/calendar/event/11683",
+   "date": "2026-12-21"
+  },
+  {
+   "feed": "dat",
+   "source": "Φορολογικό ημερολόγιο",
    "title": "Υποβολή Δηλώσεων Βραχυχρόνιας Διαμονής, για αναχωρήσεις μισθωτών ακινήτων που πραγματοποιήθηκαν κατά τον προηγούμενο μήνα",
    "summary": "Υποβολή Δηλώσεων Βραχυχρόνιας Διαμονής, για αναχωρ...",
    "link": "https://www.taxheaven.gr/calendar/event/11681",
@@ -20,22 +36,6 @@
   {
    "feed": "dat",
    "source": "Φορολογικό ημερολόγιο",
-   "title": "Υποβολή δήλωσης απόδοσης του ειδικού φόρου τηλεοπτικών διαφημίσεων μηνός Νοεμβρίου",
-   "summary": "Υποβολή δήλωσης απόδοσης του ειδικού φόρου τηλεοπτ...",
-   "link": "https://www.taxheaven.gr/calendar/event/11683",
-   "date": "2026-12-21"
-  },
-  {
-   "feed": "dat",
-   "source": "Φορολογικό ημερολόγιο",
-   "title": "Διαβίβαση στην Α.Α.Δ.Ε., στοιχείων από πιστωτικά και χρηματοδοτικά ιδρύματα, ιδρύματα πληρωμών και τα Ελληνικά Ταχυδρομεία, μηνός Νοεμβρίου",
-   "summary": "Διαβίβαση στην Α.Α.Δ.Ε., στοιχείων από πιστωτικά κ...",
-   "link": "https://www.taxheaven.gr/calendar/event/11684",
-   "date": "2026-12-21"
-  },
-  {
-   "feed": "dat",
-   "source": "Φορολογικό ημερολόγιο",
    "title": "Υποβολή ενδικοφανών προσφυγών και αιτήσεων αναστολής των οποίων η προθεσμία υποβολής έληγε κατά το χρονικό διάστημα από την Πέμπτη 10.12.2026 έως και…",
    "summary": "Υποβολή ενδικοφανών προσφυγών και αιτήσεων αναστολ...",
    "link": "https://www.taxheaven.gr/calendar/event/11748",
@@ -44,41 +44,49 @@
   {
    "feed": "new",
    "source": "Νέα & Ειδήσεις",
-   "title": "ΠΟΜΙΔΑ για το ερανιστικό νομοσχέδιο του ΥΠΕΣ: Θετικές οι ρυθμίσεις αλλά με περιθώρια σημαντικής βελτίωσης",
-   "summary": "Η εισήγηση του Προέδρου της ΠΟΜΙΔΑ στην Επιτροπή της Βουλής για το νομοσχέδιο του ΥΠΕΣ",
-   "link": "https://www.taxheaven.gr/news/75452/pomida-gia-to-eranistiko-nomosxedio-toy-ypes-oetikes-oi-ryomiseis-alla-me-periowria-shmantikhs-beltiwshs",
-   "date": "2026-12-17"
-  },
-  {
-   "feed": "new",
-   "source": "Νέα & Ειδήσεις",
-   "title": "Brexit και εμπορικά σήματα: Τα όρια της προστασίας τους στην ΕΕ μετά την αποχώρηση του Ηνωμένου Βασιλείου",
-   "summary": "Προτάσεις του Γενικού Εισαγγελέα του Δικαστηρίου Dean Spielmann στην υπόθεση Shopify κατά EUIPO",
-   "link": "https://www.taxheaven.gr/news/75451/brexit-kai-emporika-shmata-ta-oria-ths-prostasias-toys-sthn-ee-meta-thn-apoxwrhsh-toy-hnwmenoy-basileioy",
-   "date": "2026-12-17"
-  },
-  {
-   "feed": "new",
-   "source": "Νέα & Ειδήσεις",
-   "title": "ΥΠΕΚΑ - Νέα προγράμματα απασχόλησης και συντάξεις Ιανουαρίου με αύξηση 2,9% και πλήρη κατάργηση της προσωπικής διαφοράς",
-   "summary": "Νωρίτερα οι συντάξεις Ιανουαρίου με αύξηση 2,9% και πλήρη κατάργηση της προσωπικής διαφοράς",
-   "link": "https://www.taxheaven.gr/news/75450/ypeka-nea-programmata-apasxolhshs-kai-syntaxeis-ianoyarioy-me-ayxhsh-29-kai-plhrh-katarghsh-ths-proswpikhs-diaforas",
-   "date": "2026-12-17"
-  },
-  {
-   "feed": "new",
-   "source": "Νέα & Ειδήσεις",
-   "title": "ΓΕΜΗ - Έως 31 Δεκεμβρίου 2026 η δημοσίευση φορολογικών δηλώσεων μεγάλων επιχειρήσεων και ομίλων",
-   "summary": "Υπόχρεοι, εξαιρέσεις και διαδικασία με εγκύκλιο του ΓΕΜΗ",
-   "link": "https://www.taxheaven.gr/news/75449/gemh-ews-31-dekembrioy-2026-h-dhmosieysh-forologikwn-dhlwsewn-megalwn-epixeirhsewn-kai-omilwn",
-   "date": "2026-12-17"
-  },
-  {
-   "feed": "new",
-   "source": "Νέα & Ειδήσεις",
-   "title": "Πρόστιμο 408.268,84 ευρώ σε εστιατόριο για είσπραξη μετρητών άνω των 500 ευρώ που δεν κατατέθηκαν σε τράπεζα εντός δύο εργάσιμων ημερών",
+   "title": "Ντόμινο ανόδου στα χρηματιστήρια μετά την ανάκαμψη στις ΗΠΑ - Νέα ανοδική κίνηση στο Euronext Athens με αυξημένες συναλλαγές",
    "summary": "",
-   "link": "https://www.taxheaven.gr/news/75448/prostimo-40826884-eyrw-se-estiatorio-gia-eispraxh-metrhtwn-anw-twn-500-eyrw-poy-den-katateohkan-se-trapeza-entos-dyo-ergasimwn-hmerwn",
+   "link": "https://www.taxheaven.gr/news/75458/ntomino-anodoy-sta-xrhmatisthria-meta-thn-anakampsh-stis-hpa-nea-anodikh-kinhsh-sto-euronext-athens-me-ayxhmenes-synallages",
+   "date": "2026-12-17"
+  },
+  {
+   "feed": "new",
+   "source": "Νέα & Ειδήσεις",
+   "title": "Τα νέα όρια ημερήσιων μισθών και τεκμαρτών ημερομισθίων από 01/01/2027",
+   "summary": "",
+   "link": "https://www.taxheaven.gr/news/75457/ta-nea-oria-hmerhsiwn-misown-kai-tekmartwn-hmeromisoiwn-apo-01012027",
+   "date": "2026-12-17"
+  },
+  {
+   "feed": "new",
+   "source": "Νέα & Ειδήσεις",
+   "title": "Δημόσια Διαβούλευση για τη διευρυμένη ευθύνη παραγωγού στα αστικά λύματα",
+   "summary": "",
+   "link": "https://www.taxheaven.gr/news/75456/dhmosia-diaboyleysh-gia-th-dieyrymenh-eyoynh-paragwgoy-sta-astika-lymata",
+   "date": "2026-12-17"
+  },
+  {
+   "feed": "new",
+   "source": "Νέα & Ειδήσεις",
+   "title": "Αυξάνει τα επιτόκια κατά 25 μονάδες βάσης η ΕΚΤ και αναθεωρεί ανοδικά τις προβλέψεις για τον πληθωρισμό",
+   "summary": "Νέες προβλέψεις των εμπειρογνωμόνων του Ευρωσυστήματος, σύμφωνα με τις οποίες γενικός πληθωρισμός θα διαμορφωθεί σε μέσο ρυθμό 3,1% το 2026…",
+   "link": "https://www.taxheaven.gr/news/75455/ayxanei-ta-epitokia-kata-25-monades-bashs-h-ekt-kai-anaoewrei-anodika-tis-problepseis-gia-ton-plhowrismo",
+   "date": "2026-12-17"
+  },
+  {
+   "feed": "new",
+   "source": "Νέα & Ειδήσεις",
+   "title": "Ενίσχυση αλιευτικών καυσίμων - Παρατείνεται η υποβολή και διευρύνεται η συμμετοχή και για μικρά σκάφη παράκτιας αλιείας",
+   "summary": "",
+   "link": "https://www.taxheaven.gr/news/75454/enisxysh-alieytikwn-kaysimwn-parateinetai-h-ypobolh-kai-dieyrynetai-h-symmetoxh-kai-gia-mikra-skafh-paraktias-alieias",
+   "date": "2026-12-17"
+  },
+  {
+   "feed": "law",
+   "source": "Αποφάσεις & Εγκύκλιοι",
+   "title": "Εγκύκλιος e-ΕΦΚΑ 26/2026 - Αναπροσαρμογή, από 01.01.2027, των ορίων των ημερήσιων μισθών και των τεκμαρτών ημερομισθίων των ασφαλιστικών κλάσεων",
+   "summary": "Αναπροσαρμογή, από 01.01.2027, των ορίων των ημερήσιων μισθών και των τεκμαρτών ημερομισθίων των ασφαλιστικών κλάσεων",
+   "link": "https://www.taxheaven.gr/circulars/56258/egkyklios-e-efka-26-2026",
    "date": "2026-12-17"
   },
   {
@@ -112,15 +120,7 @@
    "summary": "Παράταση υποβολής στοιχείων δαπανών των ετών 2022-2025 στο Μητρώο Επιχορηγούμενων Φορέων (άρθρο 83 του ν. 4727/2020) μέχρι την 31.12.2026",
    "link": "https://www.taxheaven.gr/circulars/56254/45906-ex-16-12-2026",
    "date": "2026-12-17"
-  },
-  {
-   "feed": "law",
-   "source": "Αποφάσεις & Εγκύκλιοι",
-   "title": "Α.1286/2026 - Διαδικασία Πληρωμής Παρέμβασης Π3-77-3.1 «Ανάπτυξη συνεργασιών Επιχειρησιακών Ομάδων (ΕΟ) της Ευρωπαϊκής Σύμπραξης Καινοτομίας για…",
-   "summary": "Διαδικασία Πληρωμής Παρέμβασης Π3-77-3.1 «Ανάπτυξη συνεργασιών Επιχειρησιακών Ομάδων (ΕΟ) της Ευρωπαϊκής Σύμπραξης Καινοτομίας για…",
-   "link": "https://www.taxheaven.gr/circulars/56253/a-1286-2026",
-   "date": "2026-12-17"
   }
  ],
- "updated": "2026-12-17 13:01 UTC"
+ "updated": "2026-12-17 19:46 UTC"
 }
