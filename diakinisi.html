@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-rLQxF3k3FDlKddmpaHZw/iPluqVOd+DN8TKr9mxvWMY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-XlD/u1dQOMcu0P5saF9YeLX6GgdkyLEKau07wrVVW6g='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="favicon.ico?v=2" sizes="any"><link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png?v=2"><link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png?v=2"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2"><title>Ψηφιακό Δελτίο Αποστολής: απλός οδηγός | ACBO</title>
 <meta name="description" content="Ποιο παραστατικό εκδίδω όταν μεταφέρω εμπορεύματα; Απλός οδηγός για το ψηφιακό δελτίο αποστολής με πάνω από 60 πραγματικές περιπτώσεις: συνεργεία, service, τεχνίτες, μεταφορείς, αγρότες, e-shop.">
@@ -81,7 +81,21 @@ main{padding-bottom:48px}
 .card{display:flex;gap:12px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:12px;padding:14px;font:600 16px/1.35 var(--f-b);cursor:pointer;transition:transform .15s,border-color .15s}
 .card:hover{transform:translateY(-2px);border-color:var(--accent)}
 .card .n{flex:0 0 auto;min-width:30px;height:30px;border-radius:9px;background:var(--accent-soft);color:var(--accent-strong);display:grid;place-items:center;font-size:13px}
-.empty{color:var(--muted);padding:30px 0;text-align:center}
+.empty{background:var(--accent-soft);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:14px 16px;margin-top:14px}.empty b{font:700 17px var(--f-d);color:var(--accent-strong)}.empty p{margin:4px 0 0}
+.who4q{font:700 19px var(--f-d);margin:0 0 10px}
+.who4b{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.who4b button{border:2px solid var(--line);background:var(--surface);color:var(--fg);border-radius:14px;padding:14px 8px;font:700 16px var(--f-d);cursor:pointer;box-shadow:var(--row-sh)}
+.who4b button span{display:block;font-size:28px;margin-bottom:4px}
+.who4b button:hover{border-color:var(--accent)}
+.who4b button[aria-pressed="true"]{border-color:var(--accent-strong);background:var(--accent-soft)}
+.who4n{color:var(--muted);font-size:15px;margin:10px 0 0}.who4n button{border:0;background:none;color:var(--accent-strong);font:700 15px var(--f-b);text-decoration:underline;cursor:pointer;padding:0;margin-left:6px}
+@media (max-width:640px){.who4b{grid-template-columns:1fr 1fr}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.tiles>div{background:var(--accent-soft);border-radius:12px;padding:10px 12px}
+.tiles small{display:block;color:var(--muted);font-weight:600;font-size:13px}
+.apill{display:inline-block;font:700 12.5px/1 var(--f-b);padding:5px 10px;border-radius:999px;margin:0 6px 6px 0;background:#fff;color:var(--accent-strong)}
+.ans-h b{display:block}
+.apill.soon{color:var(--warn)}.apill.now{color:var(--ok)}
 /* dialog */
 dialog{border:0;padding:0;border-radius:18px;width:min(760px,calc(100vw - 20px));max-height:calc(100dvh - 20px);background:var(--surface);color:var(--fg);box-shadow:0 30px 80px rgba(0,0,0,.35)}
 dialog::backdrop{background:rgba(20,16,40,.55)}
@@ -119,7 +133,7 @@ dialog::backdrop{background:rgba(20,16,40,.55)}
 .ref{font-size:13.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
 .flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:600}
 .flow .bx{border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--accent-strong);border-radius:10px;padding:8px 10px;text-align:center;flex:1 1 110px}
-.flow .ar{color:var(--muted);font-size:14px;text-align:center;flex:0 1 auto}
+.flow .ar{color:var(--muted);font-size:14px;text-align:center;flex:0 1 auto;transform:none}
 @media (max-width:560px){.flow{flex-direction:column;align-items:stretch}.flow .bx{flex:none}.flow .ar{transform:none}}
 .dlg-f{display:flex;gap:8px;flex-wrap:wrap}
 .btn{border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:10px 16px;font:600 14px/1 var(--f-b);cursor:pointer;text-decoration:none}
@@ -441,11 +455,11 @@ em.nw{font-style:normal;margin-left:auto;align-self:flex-start;background:var(--
 
 <nav class="tabs" aria-label="Ενότητες">
   <div class="wrap" role="tablist">
-    <button class="tab" role="tab" data-t="vasika" aria-selected="false">📘 Τα βασικά</button>
-    <button class="tab" role="tab" data-t="erotiseis" aria-selected="false">❓ Ερωτήσεις</button>
     <button class="tab" role="tab" data-t="odigos" aria-selected="true">🔎 Βρείτε την περίπτωσή σας</button>
+    <button class="tab" role="tab" data-t="imerominies" aria-selected="false">📅 Ημερομηνίες και λίστα 2027</button>
     <button class="tab" role="tab" data-t="skanarisma" aria-selected="false">📲 Σάρωση QR</button>
-    <button class="tab" role="tab" data-t="imerominies" aria-selected="false">📅 Ημερομηνίες</button>
+    <button class="tab" role="tab" data-t="erotiseis" aria-selected="false">❓ Ερωτήσεις</button>
+    <button class="tab" role="tab" data-t="vasika" aria-selected="false">📘 Για να καταλάβετε</button>
     <button class="tab" role="tab" data-t="test" aria-selected="false">✅ Τεστ</button>
   </div>
 </nav>
@@ -474,10 +488,19 @@ em.nw{font-style:normal;margin-left:auto;align-self:flex-start;background:var(--
 <!-- ========== ΟΔΗΓΟΣ ========== -->
 <section class="panel" id="odigos" role="tabpanel">
   <div class="find">
+    <div class="who4" id="who4" role="group" aria-label="Τι κάνετε στην επιχείρησή σας;">
+      <p class="who4q">Τι κάνετε στην επιχείρησή σας;</p>
+      <div class="who4b">
+        <button type="button" data-g="move" aria-pressed="false"><span aria-hidden="true">🚚</span>Μεταφέρω</button>
+        <button type="button" data-g="sell" aria-pressed="false"><span aria-hidden="true">🛒</span>Πουλάω</button>
+        <button type="button" data-g="recv" aria-pressed="false"><span aria-hidden="true">📦</span>Παραλαμβάνω</button>
+        <button type="button" data-g="shop" aria-pressed="false"><span aria-hidden="true">🏪</span>Λιανική, υπηρεσίες</button>
+      </div>
+    </div>
     <label class="search"><span aria-hidden="true">🔎</span><input id="q" type="search" placeholder="Αναζήτηση, π.χ. «συνεργείο», «courier», «επιστροφή», «λαϊκή»" autocomplete="off" aria-label="Αναζήτηση περίπτωσης"></label>
   </div>
   <div id="list"></div>
-  <p class="empty" id="empty" hidden>Δεν βρέθηκε αποτέλεσμα. Δοκιμάστε άλλη λέξη ή <a href="./#epikoinonia">ρωτήστε μας</a>.</p>
+  <div class="empty" id="empty" hidden><b>Δεν βρήκατε την περίπτωσή σας;</b><p>Δοκιμάστε άλλη λέξη ή <a href="./#epikoinonia">γράψτε μας</a> και θα την προσθέσουμε.</p></div>
 </section>
 
 <!-- ========== ΒΑΣΙΚΑ ========== -->
@@ -621,6 +644,7 @@ em.nw{font-style:normal;margin-left:auto;align-self:flex-start;background:var(--
   <h2 class="sec">Λίστα για να είστε έτοιμοι την 1/1/2027</h2>
   <p class="lead">Σημειώστε όσα έχετε ολοκληρώσει. Οι επιλογές σας αποθηκεύονται σε αυτή τη συσκευή.</p>
   <ul class="check" id="check"></ul>
+  <p style="margin:14px 0 0"><button class="btn p" type="button" id="chkPrint">🖨️ Εκτύπωση για τον πελάτη</button></p>
 
   <h2 class="sec" style="margin-top:26px">Υπολογιστής προθεσμίας ΔΠΠ</h2>
   <div class="dcalc">
@@ -1022,18 +1046,24 @@ const C=[
 const catName={};CATS.forEach(c=>catName[c[0]]=c);
 C.forEach((x,i)=>x.id='p'+(i+1));
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ς/g,'σ');
-let curCat='all';
+let curCat='all',curGrp=null;
+const GRP={move:['metaf','scan','dianomi','entos','eidikes','strava'],sell:['basic','dianomi','ekso','agro','entos','eidikes'],recv:['basic','ekso','scan','strava','eidikes'],shop:['lian','cars','service','tech','agro','eidikes']};
+const SYN={'φορτηγατζησ':['μεταφορεασ','μεταφορικη'],'φορτηγατζη':['μεταφορεασ','μεταφορικη'],'μαγαζι':['λιανικη','καταστημα'],'καταστημα':['λιανικη'],'χωραφι':['αγροτεσ','αγροτησ'],'αγροτησ':['αγροτεσ'],'τεχνιτησ':['τεχνιτεσ','εργολαβοι'],'μηχανικοσ':['συνεργεια','αυτοκινητα'],'γκαραζ':['συνεργεια','αυτοκινητα'],'κουριερ':['courier','μεταφορεσ'],'ντελιβερι':['διανομη','διανομεσ'],'ευρωπη':['εε','εξωτερικο'],'εξωτερικο':['εε','τριτεσ χωρεσ'],'κλασικο':['απλογραφικα']};
 $('#q').addEventListener('input',()=>{if($('#q').value.trim())curCat='all';renderList()});
+$('#who4').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b)return;curGrp=curGrp===b.dataset.g?null:b.dataset.g;curCat='all';$('#q').value='';renderList()});
 function renderList(){
   const q=norm($('#q').value.trim()),words=q.split(/\s+/).filter(Boolean);
   const L=$('#list');
+  if(words.length)document.querySelectorAll('#who4 button').forEach(b=>b.setAttribute('aria-pressed','false'));
   if(!words.length&&curCat==='all'){
-    L.innerHTML='<div class="catgrid">'+CATS.map(c=>'<button class="cat-t" type="button" data-c="'+c[0]+'"><span class="ci" aria-hidden="true">'+c[1]+'</span><b>'+esc(c[2])+'</b><small>'+C.filter(x=>x.c===c[0]).length+' περιπτώσεις</small><span class="go" aria-hidden="true">→</span></button>').join('')+'</div>';
+    document.querySelectorAll('#who4 button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===curGrp));
+    const shown=CATS.filter(c=>!curGrp||GRP[curGrp].includes(c[0]));
+    L.innerHTML=(curGrp?'<p class="who4n">Εμφανίζονται '+shown.length+' κατηγορίες για αυτό που κάνετε.<button type="button" data-all>Δείτε όλες</button></p>':'')+'<div class="catgrid">'+shown.map(c=>'<button class="cat-t" type="button" data-c="'+c[0]+'"><span class="ci" aria-hidden="true">'+c[1]+'</span><b>'+esc(c[2])+'</b><small>'+C.filter(x=>x.c===c[0]).length+' περιπτώσεις</small><span class="go" aria-hidden="true">→</span></button>').join('')+'</div>';
     $('#empty').hidden=true;return}
   let html=curCat!=='all'?'<div class="crumb"><button type="button" data-back>← Όλες οι κατηγορίες</button><b>'+catName[curCat][1]+' '+esc(catName[curCat][2])+'</b></div>':'',n=0;
   CATS.forEach(cat=>{
     if(curCat!=='all'&&curCat!==cat[0])return;
-    const items=C.filter(x=>x.c===cat[0]&&words.every(w=>norm(x.t+' '+x.k+' '+cat[2]).includes(w)));
+    const items=C.filter(x=>x.c===cat[0]&&words.every(w=>{const h=norm(x.t+' '+x.k+' '+cat[2]);return h.includes(w)||(SYN[w]||[]).some(y=>y.split(' ').every(z=>h.includes(z)))}));
     if(!items.length)return;n+=items.length;
     html+='<div class="grp"><h2><i>'+cat[1]+'</i>'+esc(cat[2])+'</h2><div class="cards">'+items.map(x=>'<button class="card" type="button" data-id="'+x.id+'"><span class="n">'+x.id.slice(1)+'</span><span>'+esc(x.t)+'</span></button>').join('')+'</div></div>';
   });
@@ -1041,18 +1071,24 @@ function renderList(){
 }
 $('#list').addEventListener('click',e=>{
   const t=e.target.closest('.cat-t');if(t){curCat=t.dataset.c;renderList();$('#list').scrollIntoView({behavior:'smooth',block:'nearest'});return}
+  if(e.target.closest('[data-all]')){curGrp=null;renderList();return}
   if(e.target.closest('[data-back]')){curCat='all';renderList();return}
   const b=e.target.closest('.card');if(b)openCase(b.dataset.id)});
 
 const dlg=$('#dlg');
 function ansHTML(r){
-  const rows=[];
-  if(r.who)rows.push(['Ποιος το εκδίδει',r.who]);
-  if(r.when)rows.push(['Πότε',r.when]);
-  if(r.other)rows.push(['Ο αντισυμβαλλόμενος',r.other]);
-  let h='<div class="ans'+(r.no?' none':'')+'"><div class="ans-h"><small>'+(r.no?'✓ Δεν απαιτείται παραστατικό διακίνησης':'📄 Τι εκδίδεται')+'</small><b>'+esc(r.doc)+'</b></div><div class="ans-b">';
+  const tiles=[];
+  if(r.who)tiles.push(['Ποιος το εκδίδει',r.who]);
+  if(r.when)tiles.push(['Πότε',r.when]);
+  if(r.other)tiles.push(['Ο αντισυμβαλλόμενος',r.other]);
+  const all=[r.doc,r.who,r.when,r.other,r.warn].concat(r.steps||[]).join(' ');
+  const ttl=(document.getElementById('dlgT')||{}).textContent||'';
+  const soon=/1\/1\/2027/.test(all), onlySoon=/1\/1\/2027/.test(ttl);
+  const bd=r.no?'':(onlySoon?'<span class="apill soon">Από 1/1/2027</span>':'<span class="apill now">Ισχύει τώρα</span>'+(soon?'<span class="apill soon">Σάρωση QR από 1/1/2027</span>':''));
+  let h='<div class="ans'+(r.no?' none':'')+'"><div class="ans-h"><small>'+(r.no?'✓ Δεν απαιτείται παραστατικό διακίνησης':'📄 Τι εκδίδεται')+'</small>'+bd+'<b>'+esc(r.doc)+'</b></div><div class="ans-b">';
+  const t=tiles.filter(x=>x[1]&&x[1]!=='–');
+  if(t.length)h+='<div class="tiles">'+t.map(x=>'<div><small>'+x[0]+'</small>'+esc(x[1])+'</div>').join('')+'</div>';
   if(r.flow)h+='<div class="flow" aria-label="Διαδρομή"><span class="bx">'+esc(r.flow[0])+'</span><span class="ar">→ '+esc(r.flow[1])+' →</span><span class="bx">'+esc(r.flow[2])+'</span></div>';
-  rows.filter(x=>x[1]&&x[1]!=='–').forEach(x=>h+='<div class="row"><span>'+x[0]+'</span><div>'+esc(x[1])+'</div></div>');
   if(r.steps)h+='<div class="row"><span>Βήμα-βήμα</span><ol class="steps">'+r.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol></div>';
   if(/Δελτίο Ποσοτικής Παραλαβής|ΔΠΠ/.test(r.doc+(r.steps||[]).join(' ')))h+='<div class="red">⛔ '+DPPW+'</div>';
   if(r.warn)h+='<div class="warn">⚠️ '+esc(r.warn)+'</div>';
@@ -1094,6 +1130,8 @@ const CHK=['Μιλήσαμε με την εταιρεία του προγράμ�
 let saved={};try{saved=JSON.parse(localStorage.getItem('acbo-psd-check')||'{}')}catch(e){}
 $('#check').innerHTML=CHK.map((t,i)=>'<li><input type="checkbox" id="ck'+i+'"'+(saved[i]?' checked':'')+'><label for="ck'+i+'">'+esc(t)+'</label></li>').join('');
 $('#check').addEventListener('change',e=>{const m=e.target.id.match(/ck(\d+)/);if(!m)return;saved[m[1]]=e.target.checked;try{localStorage.setItem('acbo-psd-check',JSON.stringify(saved))}catch(err){}});
+
+$('#chkPrint').addEventListener('click',()=>printHTML('Λίστα για να είστε έτοιμοι την 1/1/2027','Ψηφιακό Δελτίο Αποστολής · ACBO','<ul style="list-style:none;margin:0;padding:0">'+CHK.map((t,i)=>'<li style="margin:0 0 8px">'+(saved[i]?'☑ ':'☐ ')+esc(t)+'</li>').join('')+'</ul>'));
 
 /* ---------- Ερωτήσεις ---------- */
 const FAQ=[
