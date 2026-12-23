@@ -34,6 +34,14 @@
    "date": "2026-12-28"
   },
   {
+   "feed": "new",
+   "source": "Νέα & Ειδήσεις",
+   "title": "Η επίκληση του επιχειρηματικού σκοπού δεν αρκεί για επιστροφή ΦΠΑ σε δαπάνες στέγασης και σίτισης προσωπικού",
+   "summary": "",
+   "link": "https://www.taxheaven.gr/news/75498/h-epiklhsh-toy-epixeirhmatikoy-skopoy-den-arkei-gia-epistrofh-fpa-se-dapanes-stegashs-kai-sitishs-proswpikoy",
+   "date": "2026-12-23"
+  },
+  {
    "feed": "dat",
    "source": "Φορολογικό ημερολόγιο",
    "title": "Υποβολή αίτησης - υπεύθυνης δήλωσης στο myBusinessSupport, για τη χορήγηση κρατικής οικονομικής ενίσχυσης ήσσονος σημασίας (de minimis) στους…",
@@ -71,14 +79,6 @@
    "title": "Το ψηφισθέν νομοσχέδιο για τη συμπλήρωση του Κώδικα Τοπικής Αυτοδιοίκησης, τη ρύθμιση δημοτικών τελών κ.ά.",
    "summary": "",
    "link": "https://www.taxheaven.gr/news/75494/to-pshfisoen-nomosxedio-gia-th-symplhrwsh-toy-kwdika-topikhs-aytodioikhshs-th-ryomish-dhmotikwn-telwn-ka",
-   "date": "2026-12-22"
-  },
-  {
-   "feed": "new",
-   "source": "Νέα & Ειδήσεις",
-   "title": "Επιστροφή ενοικίου - Δελτίο τύπου ΥΠΕΘΟΟ-ΑΑΔΕ για τη δυνατότητα διορθώσεων στο έντυπο Ε1",
-   "summary": "ΥΠΕΘΟΟ-ΑΑΔΕ: Δυνατότητα διορθώσεων για την καταβολή της επιστροφής ενοικίου και οδηγίες αναφορικά με τη δαπάνη ενοικίου στο Ε1",
-   "link": "https://www.taxheaven.gr/news/75493/epistrofh-enoikioy-deltio-typoy-ypeooo-aade-gia-th-dynatothta-diorowsewn-sto-entypo-e1",
    "date": "2026-12-22"
   },
   {
@@ -122,5 +122,5 @@
    "date": "2026-12-22"
   }
  ],
- "updated": "2026-12-22 16:45 UTC"
+ "updated": "2026-12-23 06:00 UTC"
 }
