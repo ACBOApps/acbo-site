@@ -44,6 +44,22 @@
   {
    "feed": "new",
    "source": "Νέα & Ειδήσεις",
+   "title": "Αντί σχολίου - Ανασκόπηση 22-12-2026 έως 27-12-2026",
+   "summary": "",
+   "link": "https://www.taxheaven.gr/news/75521/anti-sxolioy-anaskophsh-22-12-2026-ews-27-12-2026",
+   "date": "2026-12-27"
+  },
+  {
+   "feed": "new",
+   "source": "Νέα & Ειδήσεις",
+   "title": "Ψηφιακή Διακίνηση Β΄ Φάση: Είναι έτοιμη η αγορά;",
+   "summary": "",
+   "link": "https://www.taxheaven.gr/news/75520/pshfiakh-diakinhsh-b-fash-einai-etoimh-h-agora",
+   "date": "2026-12-27"
+  },
+  {
+   "feed": "new",
+   "source": "Νέα & Ειδήσεις",
    "title": "Η φορολογία των νομικών προσώπων και των μερισμάτων στις χώρες του ΟΟΣΑ το 2026",
    "summary": "",
    "link": "https://www.taxheaven.gr/news/75519/h-forologia-twn-nomikwn-proswpwn-kai-twn-merismatwn-stis-xwres-toy-oosa-to-2026",
@@ -82,22 +98,6 @@
    "date": "2026-12-24"
   },
   {
-   "feed": "new",
-   "source": "Νέα & Ειδήσεις",
-   "title": "ΕΦΕΕ Θεσσαλονίκης - Αίτημα εξάμηνης παράτασης έναρξης υποχρεωτικής εφαρμογής της Β1 Φάσης του Ψηφιακού Δελτίου Αποστολής",
-   "summary": "Έκδοση πρακτικού οδηγού και θέσπιση περιόδου προσαρμογής χωρίς κυρώσεις",
-   "link": "https://www.taxheaven.gr/news/75516/efee-oessalonikhs-aithma-examhnhs-paratashs-enarxhs-ypoxrewtikhs-efarmoghs-ths-b1-fashs-toy-pshfiakoy-deltioy-apostolhs",
-   "date": "2026-12-24"
-  },
-  {
-   "feed": "new",
-   "source": "Νέα & Ειδήσεις",
-   "title": "Καταβολή αναδρομικών σε 109 συνταξιούχους του τ. Δημοσίου σε εκτέλεση αποφάσεων του Ελεγκτικού Συνεδρίου",
-   "summary": "",
-   "link": "https://www.taxheaven.gr/news/75515/katabolh-anadromikwn-se-109-syntaxioyxoys-toy-t-dhmosioy-se-ektelesh-apofasewn-toy-elegktikoy-synedrioy",
-   "date": "2026-12-24"
-  },
-  {
    "feed": "law",
    "source": "Αποφάσεις & Εγκύκλιοι",
    "title": "2257/23-12-2026 - Βασικοί Διαπραγματευτές Αγοράς έτους 2027",
@@ -122,5 +122,5 @@
    "date": "2026-12-24"
   }
  ],
- "updated": "2026-12-27 19:46 UTC"
+ "updated": "2026-12-28 01:05 UTC"
 }
