@@ -44,6 +44,22 @@
   {
    "feed": "new",
    "source": "Νέα & Ειδήσεις",
+   "title": "Ανασκόπηση 2026 - Ένας χρόνος καταρχήν επαρκής, επιπλέον και απαραίτητος",
+   "summary": "",
+   "link": "https://www.taxheaven.gr/news/75552/anaskophsh-2026-enas-xronos-katarxhn-eparkhs-epipleon-kai-aparaithtos",
+   "date": "2026-12-30"
+  },
+  {
+   "feed": "new",
+   "source": "Νέα & Ειδήσεις",
+   "title": "Ψηφιακό Δελτίο Αποστολής - Παράταση χωρίς οδηγίες, μέχρι την Πρωταπριλιά",
+   "summary": "",
+   "link": "https://www.taxheaven.gr/news/75551/pshfiako-deltio-apostolhs-paratash-xwris-odhgies-mexri-thn-prwtaprilia",
+   "date": "2026-12-30"
+  },
+  {
+   "feed": "new",
+   "source": "Νέα & Ειδήσεις",
    "title": "Παράταση της Β1 φάσης του ψηφιακού δελτίου αποστολής",
    "summary": "",
    "link": "https://www.taxheaven.gr/news/75550/paratash-ths-b1-fashs-toy-pshfiakoy-deltioy-apostolhs",
@@ -60,25 +76,9 @@
   {
    "feed": "new",
    "source": "Νέα & Ειδήσεις",
-   "title": "Επιστολή Ε.Ε.Θ. για εξάμηνη παράταση για το Ψηφιακό Δελτίο Αποστολής - Αίτημα για οδηγό εφαρμογής και περίοδο χωρίς πρόστιμα",
-   "summary": "",
-   "link": "https://www.taxheaven.gr/news/75547/epistolh-eeo-gia-examhnh-paratash-gia-to-pshfiako-deltio-apostolhs-aithma-gia-odhgo-efarmoghs-kai-periodo-xwris-prostima",
-   "date": "2026-12-30"
-  },
-  {
-   "feed": "new",
-   "source": "Νέα & Ειδήσεις",
-   "title": "Νέο πλαίσιο για τις Στρατηγικές Επενδύσεις - Έξι κατηγορίες, νέα κίνητρα, ταχύτερη αδειοδότηση",
-   "summary": "Το νέο θεσμικό πλαίσιο για τις Στρατηγικές Επενδύσεις ενέκρινε σήμερα το Υπουργικό Συμβούλιο, που συνεδρίασε υπό την προεδρία του…",
-   "link": "https://www.taxheaven.gr/news/75546/neo-plaisio-gia-tis-strathgikes-ependyseis-exi-kathgories-nea-kinhtra-taxyterh-adeiodothsh",
-   "date": "2026-12-30"
-  },
-  {
-   "feed": "new",
-   "source": "Νέα & Ειδήσεις",
-   "title": "Καύσιμα από 1.1.2027: πότε απαιτείται τιμολόγιο με τον ΑΦΜ της επιχείρησης και πότε αρκεί η απόδειξη λιανικής",
-   "summary": "",
-   "link": "https://www.taxheaven.gr/news/75545/kaysima-apo-112027-pote-apaiteitai-timologio-me-ton-afm-ths-epixeirhshs-kai-pote-arkei-h-apodeixh-lianikhs",
+   "title": "ΚΕΦίΜ - Ρεκόρ νομοθετικού όγκου και υποχώρηση της ποιότητας της νομοθέτησης το 2026",
+   "summary": "Κατά 81,6% αυξήθηκαν οι σελίδες των νόμων σε σχέση με το 2025 - Μόλις ένας στους 48 νόμους περιλαμβάνει μέτρηση των διοικητικών επιβαρύνσεων",
+   "link": "https://www.taxheaven.gr/news/75548/kefim-rekor-nomooetikoy-ogkoy-kai-ypoxwrhsh-ths-poiothtas-ths-nomooethshs-to-2026",
    "date": "2026-12-30"
   },
   {
@@ -122,5 +122,5 @@
    "date": "2026-12-30"
   }
  ],
- "updated": "2026-12-30 23:39 UTC"
+ "updated": "2026-12-31 06:18 UTC"
 }

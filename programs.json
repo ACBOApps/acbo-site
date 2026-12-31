@@ -18,6 +18,14 @@
    "date": "2026-12-31"
   },
   {
+   "feed": "dypa",
+   "source": "ΔΥΠΑ",
+   "title": "Ειδικό Πρόγραμμα Απασχόλησης για την πρόσληψη ανέργων Ατόμων με Αναπηρία (ΑμεΑ) σε Ο.Τ.Α. Α' και Β' βαθμού",
+   "summary": "",
+   "link": "https://www.dypa.gov.gr/active-employment-policies/eidiko-proghramma-apaskholisis-ghia-tin-proslipsi-1000-anerghon-atomon-me-anapiria-amea-se-orghanismous-topikis-autodiikisis-a-vathmou",
+   "date": "2026-12-31"
+  },
+  {
    "feed": "law",
    "source": "Αποφάσεις & Εγκύκλιοι",
    "title": "Α.1300/2026 - Τροποποίηση της υπό στοιχεία Α.1161/03-08-2026 απόφασης του Διοικητή της Ανεξάρτητης Αρχής Δημοσίων Εσόδων με θέμα «Υποβολή Ενιαίας Αίτησης Ενίσχυσης έτους 2026 για…",
@@ -346,5 +354,5 @@
    "date": "2026-12-03"
   }
  ],
- "updated": "2026-12-29 17:16 UTC"
+ "updated": "2026-12-31 06:18 UTC"
 }
