@@ -4,6 +4,14 @@
   {
    "feed": "new",
    "source": "Νέα & Ειδήσεις",
+   "title": "Λειτουργία ψηφιακών εφαρμογών ΑΑΔΕ - Κλείσιμο έτους",
+   "summary": "",
+   "link": "https://www.taxheaven.gr/news/75562/leitoyrgia-pshfiakwn-efarmogwn-aade-kleisimo-etoys",
+   "date": "2026-12-31"
+  },
+  {
+   "feed": "new",
+   "source": "Νέα & Ειδήσεις",
    "title": "Στο ΕΣΠΑ μέσω vouchers η υποστήριξη παιδιών με αναπηρία ή αναπτυξιακές διαταραχές έως έξι ετών",
    "summary": "Αναμένεται για πρώτη φορά πρόσθετη οικονομική ενίσχυση έως 180 ευρώ μηνιαίως για την κάλυψη αναγκαίων μετακινήσεων παιδιών και συνοδών από…",
    "link": "https://www.taxheaven.gr/news/75560/sto-espa-mesw-vouchers-h-yposthrixh-paidiwn-me-anaphria-h-anaptyxiakes-diataraxes-ews-exi-etwn",
@@ -31,14 +39,6 @@
    "title": "Παράταση προθεσμίας υποβολής ηλεκτρονικών δηλώσεων για γάλα, κρέας και αυγά",
    "summary": "",
    "link": "https://www.taxheaven.gr/news/75557/paratash-prooesmias-ypobolhs-hlektronikwn-dhlwsewn-gia-gala-kreas-kai-ayga",
-   "date": "2026-12-31"
-  },
-  {
-   "feed": "new",
-   "source": "Νέα & Ειδήσεις",
-   "title": "Νέος Μεταλλευτικός Κώδικας μετά από 50 χρόνια",
-   "summary": "Νέοι κανόνες για την αξιοποίηση του ορυκτού πλούτου και τη διαχείριση των ανενεργών μεταλλευτικών χώρων",
-   "link": "https://www.taxheaven.gr/news/75556/neos-metalleytikos-kwdikas-meta-apo-50-xronia",
    "date": "2026-12-31"
   },
   {
@@ -122,5 +122,5 @@
    "date": "2026-12-31"
   }
  ],
- "updated": "2026-12-31 14:41 UTC"
+ "updated": "2026-12-31 21:25 UTC"
 }

@@ -18,14 +18,6 @@
    "date": "2026-12-31"
   },
   {
-   "feed": "dypa",
-   "source": "ΔΥΠΑ",
-   "title": "Ειδικό Πρόγραμμα Απασχόλησης για την πρόσληψη ανέργων Ατόμων με Αναπηρία (ΑμεΑ) σε Ο.Τ.Α. Α' και Β' βαθμού",
-   "summary": "",
-   "link": "https://www.dypa.gov.gr/active-employment-policies/eidiko-proghramma-apaskholisis-ghia-tin-proslipsi-1000-anerghon-atomon-me-anapiria-amea-se-orghanismous-topikis-autodiikisis-a-vathmou",
-   "date": "2026-12-31"
-  },
-  {
    "feed": "new",
    "source": "Νέα & Ειδήσεις",
    "title": "Στο ΕΣΠΑ μέσω vouchers η υποστήριξη παιδιών με αναπηρία ή αναπτυξιακές διαταραχές έως έξι ετών",
@@ -39,6 +31,14 @@
    "title": "75386/29-12-2026 - Καθορισμός διαδικασίας, όρων, προϋποθέσεων και κριτηρίων κατανομής επιδότησης για την εξόφληση ληξιπρόθεσμων υποχρεώσεων των Δημοτικών Επιχειρήσεων Ύδρευσης και…",
    "summary": "Καθορισμός διαδικασίας, όρων, προϋποθέσεων και κριτηρίων κατανομής επιδότησης για την εξόφληση ληξιπρόθεσμων υποχρεώσεων των Δημοτικών Επιχειρήσεων Ύδρευσης και Αποχέτευσης (Δ.Ε.Υ.Α.) προς παρόχους ηλεκτρικής ενέργειας…",
    "link": "https://www.taxheaven.gr/circulars/56628/75386-29-12-2026",
+   "date": "2026-12-31"
+  },
+  {
+   "feed": "dypa",
+   "source": "ΔΥΠΑ",
+   "title": "Ειδικό Πρόγραμμα Απασχόλησης για την πρόσληψη ανέργων Ατόμων με Αναπηρία (ΑμεΑ) σε Ο.Τ.Α. Α' και Β' βαθμού",
+   "summary": "",
+   "link": "https://www.dypa.gov.gr/active-employment-policies/eidiko-proghramma-apaskholisis-ghia-tin-proslipsi-1000-anerghon-atomon-me-anapiria-amea-se-orghanismous-topikis-autodiikisis-a-vathmou",
    "date": "2026-12-31"
   },
   {
@@ -370,5 +370,5 @@
    "date": "2026-12-03"
   }
  ],
- "updated": "2026-12-31 14:41 UTC"
+ "updated": "2026-12-31 21:25 UTC"
 }
